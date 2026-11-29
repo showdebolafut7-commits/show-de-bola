@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -44,7 +43,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -52,34 +50,32 @@
     <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
     
     <div id="pc-reject-modal" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4">
-    <div class="glass max-w-md w-full rounded-2xl p-5 border border-rose-500/40 shadow-2xl space-y-4 fade-in">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-rose-400">Reprovar / Solicitar Nova Foto</h3>
-        <button onclick="pcCloseRejectModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
-      </div>
-      <p class="text-xs text-slate-300">Selecione ou escreva o motivo para orientar o convidado caso ele abra o link novamente:</p>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="pcSetRejectReason('Foto escura ou borrada. Envie uma selfie nítida do rosto.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">📸 Foto escura/borrada</button>
-        <button type="button" onclick="pcSetRejectReason('Foto de rosto não identificada (evite óculos escuros, boné ou fotos de terceiros).')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">🕶️ Rosto coberto/inválido</button>
-        <button type="button" onclick="pcSetRejectReason('Dados cadastrais inconsistentes. Confira endereço e telefone.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">📋 Dados incorretos</button>
-      </div>
-      <textarea id="pc-reject-reason-input" rows="3" placeholder="Descreva o motivo da reprovação..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500"></textarea>
-      <div class="flex gap-2 justify-end">
-        <button onclick="pcCloseRejectModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Cancelar</button>
-        <button onclick="pcConfirmRejectGuest()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow-lg">Confirmar Reprovação</button>
+      <div class="glass max-w-md w-full rounded-2xl p-5 border border-rose-500/40 shadow-2xl space-y-4 fade-in">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-rose-400">Reprovar / Solicitar Nova Foto</h3>
+          <button onclick="pcCloseRejectModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+        <p class="text-xs text-slate-300">Selecione ou escreva o motivo para orientar o convidado caso ele abra o link novamente:</p>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="pcSetRejectReason('Foto escura ou borrada. Envie uma selfie nítida do rosto.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">📸 Foto escura/borrada</button>
+          <button type="button" onclick="pcSetRejectReason('Foto de rosto não identificada (evite óculos escuros, boné ou fotos de terceiros).')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">🕶️ Rosto coberto/inválido</button>
+          <button type="button" onclick="pcSetRejectReason('Dados cadastrais inconsistentes. Confira endereço e telefone.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg border border-slate-700">📋 Dados incorretos</button>
+        </div>
+        <textarea id="pc-reject-reason-input" rows="3" placeholder="Descreva o motivo da reprovação..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-rose-500"></textarea>
+        <div class="flex gap-2 justify-end">
+          <button onclick="pcCloseRejectModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">Cancelar</button>
+          <button onclick="pcConfirmRejectGuest()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white shadow-lg">Confirmar Reprovação</button>
+        </div>
       </div>
     </div>
-
-  </div>
 
     <div id="pc-photo-zoom-modal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[60] modal-backdrop flex items-center justify-center p-4 cursor-zoom-out">
-    <div class="max-w-md w-full bg-slate-900 rounded-2xl p-3 border border-slate-700 text-center space-y-2" onclick="event.stopPropagation()">
-      <img id="pc-zoom-img" src="" alt="Foto Ampliada" class="w-full max-h-[70vh] object-contain rounded-xl bg-black mx-auto" />
-      <div id="pc-zoom-caption" class="text-xs font-bold text-white"></div>
-      <button onclick="document.getElementById('pc-photo-zoom-modal').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Fechar Visualização</button>
+      <div class="max-w-md w-full bg-slate-900 rounded-2xl p-3 border border-slate-700 text-center space-y-2" onclick="event.stopPropagation()">
+        <img id="pc-zoom-img" src="" alt="Foto Ampliada" class="w-full max-h-[70vh] object-contain rounded-xl bg-black mx-auto" />
+        <div id="pc-zoom-caption" class="text-xs font-bold text-white"></div>
+        <button onclick="document.getElementById('pc-photo-zoom-modal').classList.add('hidden')" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">Fechar Visualização</button>
+      </div>
     </div>
-
-  </div>
 
     <!-- ÁREA DE IMPRESSÃO TÉRMICA 80MM (INGRESSOS E FECHAMENTO Z) -->
     <div id="print-area">
@@ -108,48 +104,47 @@
     </div>
 
     <div id="login-screen" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
-    <div class="glass max-w-md w-full rounded-2xl p-6 shadow-2xl border border-slate-700">
-      <div class="text-center mb-5">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 font-extrabold text-2xl mb-3 border border-emerald-500/30">SB</div>
-        <h1 class="text-xl font-bold text-white">SHOW DE BOLA EVENTOS</h1>
-        <p id="login-subtitle" class="text-xs text-slate-400 mt-1">Acesso Restrito — Administração & Caixa Central</p>
-      </div>
-    
-      <div class="space-y-4">
-        <input type="hidden" id="login-role" value="admin" />
-    
-        <div id="login-locked-badge" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center">
-          <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Módulo de Operação</span>
-          <span id="login-role-label" class="text-sm font-extrabold text-emerald-400">ADMINISTRADOR / CAIXA CENTRAL</span>
+      <div class="glass max-w-md w-full rounded-2xl p-6 shadow-2xl border border-slate-700">
+        <div class="text-center mb-5">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-500/20 text-emerald-400 font-extrabold text-2xl mb-3 border border-emerald-500/30">SB</div>
+          <h1 class="text-xl font-bold text-white">SHOW DE BOLA EVENTOS</h1>
+          <p id="login-subtitle" class="text-xs text-slate-400 mt-1">Acesso Restrito — Administração & Caixa Central</p>
         </div>
-    
-        <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3.5 py-2.5 text-center">
-          <span class="text-[10px] uppercase text-slate-400 block">Evento Oficial Selecionado</span>
-          <span id="login-active-event-name" class="text-xs font-bold text-white">CARREGANDO EVENTO...</span>
+      
+        <div class="space-y-4">
+          <input type="hidden" id="login-role" value="admin" />
+      
+          <div id="login-locked-badge" class="bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-center">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Módulo de Operação</span>
+            <span id="login-role-label" class="text-sm font-extrabold text-emerald-400">ADMINISTRADOR / CAIXA CENTRAL</span>
+          </div>
+      
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl px-3.5 py-2.5 text-center">
+            <span class="text-[10px] uppercase text-slate-400 block">Evento Oficial Selecionado</span>
+            <span id="login-active-event-name" class="text-xs font-bold text-white">CARREGANDO EVENTO...</span>
+          </div>
+      
+          <div id="login-mobile-blocked-alert" class="hidden bg-rose-950/80 border border-rose-500/50 rounded-xl p-3 text-center text-xs text-rose-200 font-bold">
+            🔒 ACESSO EXTERNO BLOQUEADO PELO ADMINISTRADOR.<br/>
+            <span class="font-normal text-[11px]">Solicite a liberação no Caixa Central para operar este celular.</span>
+          </div>
+      
+          <div id="login-pdv-box" class="hidden">
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Selecione seu Ponto de Venda</label>
+            <select id="login-pdv-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"></select>
+          </div>
+      
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">PIN de Acesso</label>
+            <input type="password" id="login-pin" inputmode="numeric" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-center text-xl tracking-widest text-white focus:outline-none focus:border-emerald-500" />
+          </div>
+      
+          <button onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-emerald-900/30">
+            ENTRAR NO SISTEMA
+          </button>
         </div>
-    
-        <div id="login-mobile-blocked-alert" class="hidden bg-rose-950/80 border border-rose-500/50 rounded-xl p-3 text-center text-xs text-rose-200 font-bold">
-          🔒 ACESSO EXTERNO BLOQUEADO PELO ADMINISTRADOR.<br/>
-          <span class="font-normal text-[11px]">Solicite a liberação no Caixa Central para operar este celular.</span>
-        </div>
-    
-        <div id="login-pdv-box" class="hidden">
-          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Selecione seu Ponto de Venda</label>
-          <select id="login-pdv-name" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white font-bold focus:outline-none focus:border-emerald-500"></select>
-        </div>
-    
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">PIN de Acesso</label>
-          <input type="password" id="login-pin" inputmode="numeric" onkeydown="if(event.key==='Enter') handleLogin()" placeholder="••••" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-center text-xl tracking-widest text-white focus:outline-none focus:border-emerald-500" />
-        </div>
-    
-        <button onclick="handleLogin()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-emerald-900/30">
-          ENTRAR NO SISTEMA
-        </button>
       </div>
     </div>
-
-  </div>
 
     <!-- PORTAL PÚBLICO: MEU INGRESSO (?modo=meuingresso) -->
     <div id="public-meuingresso-screen" class="hidden min-h-screen bg-slate-950 p-4 pb-16">
@@ -176,1057 +171,1063 @@
       </div>
     </div>
 
+    <!-- COMPRA & PRÉ-CADASTRO ONLINE (?modo=autocadastro) -->
     <div id="public-autocadastro-screen" class="hidden min-h-screen bg-slate-950 p-4 pb-16">
-    <div class="max-w-lg mx-auto">
-      <div class="glass rounded-2xl p-5 mb-4 border border-emerald-500/30 text-center">
-        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold mb-2">COMPRA & PRÉ-CADASTRO ONLINE</span>
-        <h1 class="text-xl font-extrabold text-white">SHOW DE BOLA EVENTOS</h1>
-        <p id="pub-evento-nome" class="text-sm text-emerald-300 font-semibold mt-1"></p>
-        <p id="pub-lote-info" class="text-xs text-amber-300 font-bold mt-1"></p>
-      </div>
-    
-      <div id="pub-blocked-box" class="hidden glass rounded-2xl p-6 text-center border border-rose-500/40 space-y-2">
-        <div class="text-3xl">🔒</div>
-        <h2 class="text-base font-extrabold text-rose-300">VENDA ONLINE ENCERRADA OU PAUSADA</h2>
-        <p class="text-xs text-slate-300">No momento a solicitação antecipada não está liberada pela administração. Procure a bilheteria no local.</p>
-      </div>
-    
-      <div id="pub-form-wrapper" class="glass rounded-2xl p-5 space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Quantos ingressos deseja adquirir? (Até 6)</label>
-          <select id="pub-qtd" onchange="updatePublicExtraNotice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-bold">
-            <option value="1">1 INGRESSO (INDIVIDUAL)</option>
-            <option value="2">2 INGRESSOS (TITULAR + 1 ACOMPANHANTE)</option>
-            <option value="3">3 INGRESSOS (TITULAR + 2 ACOMPANHANTES)</option>
-            <option value="4">4 INGRESSOS (TITULAR + 3 ACOMPANHANTES)</option>
-            <option value="5">5 INGRESSOS (TITULAR + 4 ACOMPANHANTES)</option>
-            <option value="6">6 INGRESSOS (TITULAR + 5 ACOMPANHANTES)</option>
-          </select>
+      <div class="max-w-lg mx-auto">
+        <div class="glass rounded-2xl p-5 mb-4 border border-emerald-500/30 text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold mb-2">COMPRA & PRÉ-CADASTRO ONLINE</span>
+          <h1 class="text-xl font-extrabold text-white">SHOW DE BOLA EVENTOS</h1>
+          <p id="pub-evento-nome" class="text-sm text-emerald-300 font-semibold mt-1"></p>
+          <p id="pub-lote-info" class="text-xs text-amber-300 font-bold mt-1"></p>
         </div>
-    
-        <div class="bg-amber-950/60 border border-amber-500/40 rounded-xl p-3.5 space-y-2 text-xs text-amber-100">
-          <div class="font-extrabold text-amber-300">⚠️ ATENÇÃO — CADASTRO OBRIGATÓRIO:</div>
-          <p id="pub-extra-notice-text" class="leading-relaxed">
-            Ao comprar mais de 1 ingresso, apenas o titular preenche os dados agora. Após a confirmação do pagamento, você receberá no WhatsApp os <strong>links individuais</strong> de cada ingresso para encaminhar aos seus acompanhantes.
-          </p>
-          <p class="leading-relaxed text-amber-200">
-            <strong>Cada portador deve concluir seu próprio cadastro com foto antecipadamente.</strong> Caso o cadastro esteja pendente na hora da chegada, a entrada será bloqueada na leitura do QR Code até a regularização na portaria.
-          </p>
-          <p class="leading-relaxed text-rose-300 font-bold pt-1 border-t border-amber-500/20">
-            🚫 RESTRIÇÕES DE ACESSO: Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento.
-          </p>
+      
+        <div id="pub-blocked-box" class="hidden glass rounded-2xl p-6 text-center border border-rose-500/40 space-y-2">
+          <div class="text-3xl">🔒</div>
+          <h2 class="text-base font-extrabold text-rose-300">VENDA ONLINE ENCERRADA OU PAUSADA</h2>
+          <p class="text-xs text-slate-300">No momento a solicitação antecipada não está liberada pela administração. Procure a bilheteria no local.</p>
         </div>
-    
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-3">
-          <div class="text-xs font-extrabold text-emerald-400 uppercase">DADOS DO TITULAR / COMPRADOR (INGRESSO 1)</div>
-          <div id="pub-fb-1" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
-          <input type="text" id="pub-cpf-1" maxlength="14" oninput="onPubCpfInput(this, 1)" placeholder="SEU CPF (000.000.000-00) *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono" />
-          <input type="text" id="pub-nome-1" oninput="forceUpper(this)" placeholder="SEU NOME COMPLETO *" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+      
+        <div id="pub-form-wrapper" class="glass rounded-2xl p-5 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Quantos ingressos deseja adquirir? (Até 6)</label>
+            <select id="pub-qtd" onchange="updatePublicExtraNotice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-bold">
+              <option value="1">1 INGRESSO (INDIVIDUAL)</option>
+              <option value="2">2 INGRESSOS (TITULAR + 1 ACOMPANHANTE)</option>
+              <option value="3">3 INGRESSOS (TITULAR + 2 ACOMPANHANTES)</option>
+              <option value="4">4 INGRESSOS (TITULAR + 3 ACOMPANHANTES)</option>
+              <option value="5">5 INGRESSOS (TITULAR + 4 ACOMPANHANTES)</option>
+              <option value="6">6 INGRESSOS (TITULAR + 5 ACOMPANHANTES)</option>
+            </select>
+          </div>
+      
+          <div class="bg-amber-950/60 border border-amber-500/40 rounded-xl p-3.5 space-y-2 text-xs text-amber-100">
+            <div class="font-extrabold text-amber-300">⚠️ ATENÇÃO — CADASTRO OBRIGATÓRIO:</div>
+            <p id="pub-extra-notice-text" class="leading-relaxed">
+              Ao comprar mais de 1 ingresso, apenas o titular preenche os dados agora. Após a confirmação do pagamento, você receberá no WhatsApp os <strong>links individuais</strong> de cada ingresso para encaminhar aos seus acompanhantes.
+            </p>
+            <p class="leading-relaxed text-amber-200">
+              <strong>Cada portador deve concluir seu próprio cadastro com foto antecipadamente.</strong> Caso o cadastro esteja pendente na hora da chegada, a entrada será bloqueada na leitura do QR Code até a regularização na portaria.
+            </p>
+            <p class="leading-relaxed text-rose-300 font-bold pt-1 border-t border-amber-500/20">
+              🚫 RESTRIÇÕES DE ACESSO: Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento.
+            </p>
+          </div>
+      
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="text-xs font-extrabold text-emerald-400 uppercase">DADOS DO TITULAR / COMPRADOR (INGRESSO 1)</div>
+            <div id="pub-fb-1" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
+            <input type="text" id="pub-cpf-1" maxlength="14" oninput="onPubCpfInput(this, 1)" placeholder="SEU CPF (000.000.000-00) *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono" />
+            <input type="text" id="pub-nome-1" oninput="forceUpper(this)" placeholder="SEU NOME COMPLETO *" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="pub-genero-1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-semibold">
+                <option value="">GÊNERO *</option>
+                <option value="MASCULINO">MASCULINO</option>
+                <option value="FEMININO">FEMININO</option>
+              </select>
+              <input type="text" id="pub-tel-1" oninput="maskPhone(this)" placeholder="WHATSAPP (16) 99999-9999 *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <label class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
+                📸 TIRAR / ESCOLHER SUA SELFIE OBRIGATÓRIA *
+                <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 1)" class="hidden" />
+              </label>
+              <img id="pub-prev-1" src="" class="hidden w-14 h-14 rounded-lg object-cover border-2 border-emerald-500" />
+            </div>
+          </div>
+      
+          <button onclick="submitPublicOrder()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg">
+            ENVIAR PEDIDO PARA VALIDAÇÃO
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXIBIÇÃO DO INGRESSO DIGITAL OU ATIVAÇÃO PENDENTE (?ingresso=SB-XXXXX) -->
+    <div id="public-ticket-screen" class="hidden min-h-screen bg-slate-950 flex items-center justify-center p-4">
+      <div id="tk-pending-activation-box" class="hidden glass max-w-md w-full rounded-3xl p-6 border border-amber-500/50 space-y-4 shadow-2xl">
+        <div class="text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold mb-2">⚠️ CADASTRO PENDENTE — ATIVAÇÃO OBRIGATÓRIA</span>
+          <h2 class="text-lg font-extrabold text-white" id="act-evento">SHOW DE BOLA EVENTOS</h2>
+          <p class="text-xs text-slate-400 mt-1">Ingresso <strong id="act-codigo" class="text-emerald-400"></strong> • <span id="act-setor"></span></p>
+        </div>
+      
+        <div class="bg-amber-950/50 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 space-y-1">
+          <p>Preencha seus dados e envie sua selfie abaixo para <strong>liberar seu QR Code de entrada</strong>. Sem este cadastro, a portaria bloqueará seu acesso.</p>
+          <p class="text-rose-300 font-bold">🚫 Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento.</p>
+        </div>
+      
+        <div id="act-fb" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
+      
+        <div class="space-y-3">
+          <input type="text" id="act-cpf" maxlength="14" oninput="onActivateCpfInput(this)" placeholder="SEU CPF (000.000.000-00) *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono" />
+          <input type="text" id="act-nome" oninput="forceUpper(this)" placeholder="SEU NOME COMPLETO *" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
           <div class="grid grid-cols-2 gap-2">
-            <select id="pub-genero-1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-semibold">
+            <select id="act-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-semibold">
               <option value="">GÊNERO *</option>
               <option value="MASCULINO">MASCULINO</option>
               <option value="FEMININO">FEMININO</option>
             </select>
-            <input type="text" id="pub-tel-1" oninput="maskPhone(this)" placeholder="WHATSAPP (16) 99999-9999 *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
+            <input type="text" id="act-tel" oninput="maskPhone(this)" placeholder="WHATSAPP (16) 99999-9999 *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
           </div>
-          <div class="flex items-center justify-between gap-2 pt-1">
+      
+          <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
             <label class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
-              📸 TIRAR / ESCOLHER SUA SELFIE OBRIGATÓRIA *
-              <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 1)" class="hidden" />
+              📸 TIRAR SELFIE OBRIGATÓRIA *
+              <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 'act')" class="hidden" />
             </label>
-            <img id="pub-prev-1" src="" class="hidden w-14 h-14 rounded-lg object-cover border-2 border-emerald-500" />
+            <img id="pub-prev-act" src="" class="hidden w-14 h-14 rounded-xl object-cover border-2 border-emerald-500" />
           </div>
+      
+          <button onclick="completePendingTicket()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg text-sm">
+            ✅ CONCLUIR CADASTRO E LIBERAR QR CODE
+          </button>
         </div>
-    
-        <button onclick="submitPublicOrder()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg">
-          ENVIAR PEDIDO PARA VALIDAÇÃO
-        </button>
+      </div>
+      
+      <div id="tk-ready-box" class="hidden glass max-w-sm w-full rounded-3xl p-6 border border-emerald-500/40 text-center shadow-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold mb-3">INGRESSO DIGITAL OFICIAL</span>
+        <h2 class="text-lg font-extrabold text-white" id="tk-evento">SHOW DE BOLA EVENTOS</h2>
+        <p class="text-xs text-slate-400 mb-3" id="tk-data"></p>
+      
+        <div id="tk-validade-banner" class="hidden mb-3 bg-amber-500/20 border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-300"></div>
+      
+        <div class="flex flex-col items-center mb-4">
+          <img id="tk-foto" src="" class="w-24 h-24 rounded-full object-cover border-4 border-emerald-500 shadow-lg mb-2 bg-slate-800" />
+          <h3 class="text-base font-bold text-white" id="tk-nome"></h3>
+          <p class="text-xs text-slate-400" id="tk-cpf"></p>
+          <span class="mt-1 px-2.5 py-0.5 rounded-md bg-slate-800 text-emerald-300 text-xs font-semibold" id="tk-setor"></span>
+        </div>
+      
+        <div class="bg-white p-4 rounded-2xl inline-block mx-auto mb-3 shadow-inner">
+          <div id="tk-qrcode"></div>
+        </div>
+        <div class="text-sm font-mono font-bold tracking-widest text-emerald-400 mb-3" id="tk-codigo"></div>
+        <p class="text-[11px] text-slate-400">Apresente este QR Code na portaria junto com documento oficial com foto.</p>
       </div>
     </div>
 
-  </div>
-
-    <div id="public-ticket-screen" class="hidden min-h-screen bg-slate-950 flex items-center justify-center p-4">
-    <div id="tk-pending-activation-box" class="hidden glass max-w-md w-full rounded-3xl p-6 border border-amber-500/50 space-y-4 shadow-2xl">
-      <div class="text-center">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold mb-2">⚠️ CADASTRO PENDENTE — ATIVAÇÃO OBRIGATÓRIA</span>
-        <h2 class="text-lg font-extrabold text-white" id="act-evento">SHOW DE BOLA EVENTOS</h2>
-        <p class="text-xs text-slate-400 mt-1">Ingresso <strong id="act-codigo" class="text-emerald-400"></strong> • <span id="act-setor"></span></p>
-      </div>
-    
-      <div class="bg-amber-950/50 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200 space-y-1">
-        <p>Preencha seus dados e envie sua selfie abaixo para <strong>liberar seu QR Code de entrada</strong>. Sem este cadastro, a portaria bloqueará seu acesso.</p>
-        <p class="text-rose-300 font-bold">🚫 Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento.</p>
-      </div>
-    
-      <div id="act-fb" class="hidden text-xs p-2.5 rounded-lg font-medium"></div>
-    
-      <div class="space-y-3">
-        <input type="text" id="act-cpf" maxlength="14" oninput="onActivateCpfInput(this)" placeholder="SEU CPF (000.000.000-00) *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono" />
-        <input type="text" id="act-nome" oninput="forceUpper(this)" placeholder="SEU NOME COMPLETO *" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
-        <div class="grid grid-cols-2 gap-2">
-          <select id="act-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-semibold">
-            <option value="">GÊNERO *</option>
-            <option value="MASCULINO">MASCULINO</option>
-            <option value="FEMININO">FEMININO</option>
-          </select>
-          <input type="text" id="act-tel" oninput="maskPhone(this)" placeholder="WHATSAPP (16) 99999-9999 *" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
-        </div>
-    
-        <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-          <label class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
-            📸 TIRAR SELFIE OBRIGATÓRIA *
-            <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 'act')" class="hidden" />
-          </label>
-          <img id="pub-prev-act" src="" class="hidden w-14 h-14 rounded-xl object-cover border-2 border-emerald-500" />
-        </div>
-    
-        <button onclick="completePendingTicket()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg text-sm">
-          ✅ CONCLUIR CADASTRO E LIBERAR QR CODE
-        </button>
-      </div>
-    </div>
-    
-    <div id="tk-ready-box" class="hidden glass max-w-sm w-full rounded-3xl p-6 border border-emerald-500/40 text-center shadow-2xl">
-      <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold mb-3">INGRESSO DIGITAL OFICIAL</span>
-      <h2 class="text-lg font-extrabold text-white" id="tk-evento">SHOW DE BOLA EVENTOS</h2>
-      <p class="text-xs text-slate-400 mb-3" id="tk-data"></p>
-    
-      <div id="tk-validade-banner" class="hidden mb-3 bg-amber-500/20 border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-extrabold text-amber-300"></div>
-    
-      <div class="flex flex-col items-center mb-4">
-        <img id="tk-foto" src="" class="w-24 h-24 rounded-full object-cover border-4 border-emerald-500 shadow-lg mb-2 bg-slate-800" />
-        <h3 class="text-base font-bold text-white" id="tk-nome"></h3>
-        <p class="text-xs text-slate-400" id="tk-cpf"></p>
-        <span class="mt-1 px-2.5 py-0.5 rounded-md bg-slate-800 text-emerald-300 text-xs font-semibold" id="tk-setor"></span>
-      </div>
-    
-      <div class="bg-white p-4 rounded-2xl inline-block mx-auto mb-3 shadow-inner">
-        <div id="tk-qrcode"></div>
-      </div>
-      <div class="text-sm font-mono font-bold tracking-widest text-emerald-400 mb-3" id="tk-codigo"></div>
-      <p class="text-[11px] text-slate-400">Apresente este QR Code na portaria junto com documento oficial com foto.</p>
-    </div>
-
-  </div>
-
+    <!-- PORTAL PÚBLICO: PRÉ-CADASTRO (?modo=precadastro) -->
     <div id="public-precadastro-screen" class="hidden min-h-screen bg-slate-950 p-4 pb-16">
-    <div class="max-w-xl mx-auto space-y-4 fade-in">
-      <div class="glass rounded-2xl p-4 border border-emerald-500/30 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400">SB</div>
-          <div>
-            <h1 class="text-sm sm:text-base font-extrabold text-white">SHOW DE BOLA EVENTOS</h1>
-            <p class="text-[11px] text-slate-400">Portal de Pré-Cadastro & Atualização de Convidados</p>
+      <div class="max-w-xl mx-auto space-y-4 fade-in">
+        <div class="glass rounded-2xl p-4 border border-emerald-500/30 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400">SB</div>
+            <div>
+              <h1 class="text-sm sm:text-base font-extrabold text-white">SHOW DE BOLA EVENTOS</h1>
+              <p class="text-[11px] text-slate-400">Portal de Pré-Cadastro & Atualização de Convidados</p>
+            </div>
           </div>
-        </div>
-        <button onclick="pcResetGuestFlow()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-[11px] font-semibold">
-          Reiniciar
-        </button>
-      </div>
-    
-            <div id="pc-step-cpf" class="glass rounded-2xl p-6 shadow-xl space-y-5">
-        <div class="text-center space-y-1.5">
-          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
-            Credenciamento Antecipado
-          </span>
-          <h2 class="text-xl font-extrabold text-white">Pré-Cadastro ou Atualização</h2>
-          <p class="text-xs text-slate-400 max-w-md mx-auto">
-            Informe seu CPF abaixo. Se você já possui cadastro conosco, carregaremos seus dados para atualização rápida.
-          </p>
-        </div>
-    
-        <div class="space-y-3">
-          <div>
-            <label for="pc-gate-cpf" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Seu CPF *</label>
-            <input type="text" id="pc-gate-cpf" maxlength="14" inputmode="numeric"
-              oninput="pcHandleGateCpfMask(this)"
-              onkeydown="if(event.key==='Enter') pcCheckGuestCpf()"
-              placeholder="000.000.000-00"
-              class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3.5 text-center text-lg font-mono tracking-wider text-white focus:outline-none focus:border-emerald-500 transition" />
-            <p id="pc-gate-cpf-error" class="hidden text-xs text-rose-400 font-semibold mt-1.5 text-center"></p>
-          </div>
-    
-          <button onclick="pcCheckGuestCpf()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl text-sm shadow-lg transition">
-            CONTINUAR →
+          <button onclick="pcResetGuestFlow()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg text-[11px] font-semibold">
+            Reiniciar
           </button>
         </div>
-      </div>
-    
-            <div id="pc-step-verify" class="hidden glass rounded-2xl p-6 shadow-xl space-y-4 fade-in">
-        <div class="text-center space-y-1">
-          <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">
-            CADASTRO LOCALIZADO
-          </span>
-          <h2 class="text-lg font-extrabold text-white">Confirme sua Identidade</h2>
-          <p class="text-xs text-slate-400">
-            Encontramos um cadastro para o CPF <strong id="pc-verify-cpf-display" class="text-white font-mono"></strong> (<span id="pc-verify-masked-name" class="text-emerald-300 font-semibold"></span>).
-          </p>
-        </div>
-    
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
-          <label for="pc-verify-dob" class="block text-xs font-bold text-slate-300 uppercase">Informe sua Data de Nascimento para liberar a edição *</label>
-          <input type="date" id="pc-verify-dob" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-indigo-500" />
-          <p id="pc-verify-dob-error" class="hidden text-xs text-rose-400 font-semibold"></p>
-        </div>
-    
-        <div class="flex gap-2.5">
-          <button onclick="pcResetGuestFlow()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
-            ← Voltar
-          </button>
-          <button onclick="pcConfirmIdentityDob()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs sm:text-sm shadow-lg">
-            CONFIRMAR E CARREGAR DADOS
-          </button>
-        </div>
-      </div>
-    
-            <form id="pc-step-form" onsubmit="pcSubmitGuestForm(event)" class="hidden glass rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 fade-in">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div>
-            <span id="pc-form-mode-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase">
-              NOVO PRÉ-CADASTRO
+      
+        <div id="pc-step-cpf" class="glass rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="text-center space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold uppercase tracking-wider">
+              Credenciamento Antecipado
             </span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">Dados Pessoais & Selfie</h2>
+            <h2 class="text-xl font-extrabold text-white">Pré-Cadastro ou Atualização</h2>
+            <p class="text-xs text-slate-400 max-w-md mx-auto">
+              Informe seu CPF abaixo. Se você já possui cadastro conosco, carregaremos seus dados para atualização rápida.
+            </p>
           </div>
-          <button type="button" onclick="pcResetGuestFlow()" class="text-xs text-slate-400 hover:text-white underline">Trocar CPF</button>
-        </div>
-    
-        <div id="pc-form-previous-rejection" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3 text-xs text-rose-200 space-y-1">
-          <div class="font-extrabold text-rose-300">⚠️ Atenção — Ajuste Solicitado pela Administração:</div>
-          <p id="pc-form-rejection-text"></p>
-        </div>
-    
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nome Completo *</label>
-            <input type="text" id="pc-f-nome" required oninput="forceUpper(this)" placeholder="DIGITE SEU NOME COMPLETO" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
-          </div>
-    
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">CPF (Confirmado)</label>
-            <input type="text" id="pc-f-cpf" readonly class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-400 cursor-not-allowed" />
-          </div>
-    
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Data de Nascimento *</label>
-            <input type="date" id="pc-f-nascimento" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
-          </div>
-    
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Sexo / Gênero *</label>
-            <select id="pc-f-sexo" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
-              <option value="">SELECIONE...</option>
-              <option value="MASCULINO">MASCULINO</option>
-              <option value="FEMININO">FEMININO</option>
-              <option value="OUTRO / PREFIRO NÃO INFORMAR">OUTRO / PREFIRO NÃO INFORMAR</option>
-            </select>
-          </div>
-    
-          <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Telefone com DDD (WhatsApp) *</label>
-            <input type="text" id="pc-f-telefone" required maxlength="15" inputmode="tel" oninput="maskPhone(this)" placeholder="(00) 00000-0000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
-          </div>
-        </div>
-    
-                <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-3.5 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-slate-300 uppercase">Endereço Completo</span>
-            <span id="pc-cep-status" class="text-[11px] text-emerald-400 font-semibold"></span>
-          </div>
-    
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      
+          <div class="space-y-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">CEP *</label>
-              <input type="text" id="pc-f-cep" required maxlength="9" inputmode="numeric" oninput="pcHandleCepInput(this)" placeholder="00000-000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+              <label for="pc-gate-cpf" class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Seu CPF *</label>
+              <input type="text" id="pc-gate-cpf" maxlength="14" inputmode="numeric"
+                oninput="pcHandleGateCpfMask(this)"
+                onkeydown="if(event.key==='Enter') pcCheckGuestCpf()"
+                placeholder="000.000.000-00"
+                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3.5 text-center text-lg font-mono tracking-wider text-white focus:outline-none focus:border-emerald-500 transition" />
+              <p id="pc-gate-cpf-error" class="hidden text-xs text-rose-400 font-semibold mt-1.5 text-center"></p>
             </div>
+      
+            <button onclick="pcCheckGuestCpf()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl text-sm shadow-lg transition">
+              CONTINUAR →
+            </button>
+          </div>
+        </div>
+      
+        <div id="pc-step-verify" class="hidden glass rounded-2xl p-6 shadow-xl space-y-4 fade-in">
+          <div class="text-center space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">
+              CADASTRO LOCALIZADO
+            </span>
+            <h2 class="text-lg font-extrabold text-white">Confirme sua Identidade</h2>
+            <p class="text-xs text-slate-400">
+              Encontramos um cadastro para o CPF <strong id="pc-verify-cpf-display" class="text-white font-mono"></strong> (<span id="pc-verify-masked-name" class="text-emerald-300 font-semibold"></span>).
+            </p>
+          </div>
+      
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+            <label for="pc-verify-dob" class="block text-xs font-bold text-slate-300 uppercase">Informe sua Data de Nascimento para liberar a edição *</label>
+            <input type="date" id="pc-verify-dob" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-indigo-500" />
+            <p id="pc-verify-dob-error" class="hidden text-xs text-rose-400 font-semibold"></p>
+          </div>
+      
+          <div class="flex gap-2.5">
+            <button onclick="pcResetGuestFlow()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">
+              ← Voltar
+            </button>
+            <button onclick="pcConfirmIdentityDob()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 rounded-xl text-xs sm:text-sm shadow-lg">
+              CONFIRMAR E CARREGAR DADOS
+            </button>
+          </div>
+        </div>
+      
+        <form id="pc-step-form" onsubmit="pcSubmitGuestForm(event)" class="hidden glass rounded-2xl p-5 sm:p-6 shadow-xl space-y-4 fade-in">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div>
+              <span id="pc-form-mode-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase">
+                NOVO PRÉ-CADASTRO
+              </span>
+              <h2 class="text-base sm:text-lg font-extrabold text-white mt-1">Dados Pessoais & Selfie</h2>
+            </div>
+            <button type="button" onclick="pcResetGuestFlow()" class="text-xs text-slate-400 hover:text-white underline">Trocar CPF</button>
+          </div>
+      
+          <div id="pc-form-previous-rejection" class="hidden bg-rose-950/60 border border-rose-500/40 rounded-xl p-3 text-xs text-rose-200 space-y-1">
+            <div class="font-extrabold text-rose-300">⚠️ Atenção — Ajuste Solicitado pela Administração:</div>
+            <p id="pc-form-rejection-text"></p>
+          </div>
+      
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="sm:col-span-2">
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Rua / Logradouro *</label>
-              <input type="text" id="pc-f-rua" required oninput="forceUpper(this)" placeholder="RUA, AVENIDA..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nome Completo *</label>
+              <input type="text" id="pc-f-nome" required oninput="forceUpper(this)" placeholder="DIGITE SEU NOME COMPLETO" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
             </div>
-          </div>
-    
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Número *</label>
-              <input type="text" id="pc-f-numero" required oninput="forceUpper(this)" placeholder="Nº" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1">CPF (Confirmado)</label>
+              <input type="text" id="pc-f-cpf" readonly class="w-full bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-slate-400 cursor-not-allowed" />
             </div>
+      
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Complemento</label>
-              <input type="text" id="pc-f-complemento" oninput="forceUpper(this)" placeholder="APTO, BLOCO..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Data de Nascimento *</label>
+              <input type="date" id="pc-f-nascimento" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
             </div>
-            <div class="col-span-2">
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Bairro *</label>
-              <input type="text" id="pc-f-bairro" required oninput="forceUpper(this)" placeholder="BAIRRO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
-            </div>
-          </div>
-    
-          <div class="grid grid-cols-3 gap-3">
-            <div class="col-span-2">
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Cidade *</label>
-              <input type="text" id="pc-f-cidade" required oninput="forceUpper(this)" placeholder="CIDADE" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
-            </div>
+      
             <div>
-              <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">UF *</label>
-              <input type="text" id="pc-f-uf" required maxlength="2" oninput="forceUpper(this)" placeholder="SP" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-emerald-500" />
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Sexo / Gênero *</label>
+              <select id="pc-f-sexo" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="">SELECIONE...</option>
+                <option value="MASCULINO">MASCULINO</option>
+                <option value="FEMININO">FEMININO</option>
+                <option value="OUTRO / PREFIRO NÃO INFORMAR">OUTRO / PREFIRO NÃO INFORMAR</option>
+              </select>
             </div>
-          </div>
-        </div>
-    
-                <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+      
             <div>
-              <span class="text-xs font-extrabold text-white uppercase block">📸 Foto Nítida do Rosto (Selfie Obrigatória) *</span>
-              <span class="text-[11px] text-slate-400">Tire uma foto em local iluminado olhando para a câmera.</span>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="pcOpenSelfieCamera()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl shadow flex items-center gap-1.5">
-                <span>📷 Câmera</span>
-              </button>
-              <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1.5 border border-slate-700">
-                <span>🖼️ Galeria</span>
-                <input type="file" id="pc-selfie-file-input" accept="image/*" onchange="pcHandleSelfieFileUpload(event)" class="hidden" />
-              </label>
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Telefone com DDD (WhatsApp) *</label>
+              <input type="text" id="pc-f-telefone" required maxlength="15" inputmode="tel" oninput="maskPhone(this)" placeholder="(00) 00000-0000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
             </div>
           </div>
-    
-          <div id="pc-selfie-camera-wrapper" class="hidden space-y-2.5 pt-1">
-            <div class="relative rounded-xl overflow-hidden bg-black border border-slate-700 max-h-72 flex items-center justify-center">
-              <video id="pc-selfie-video" autoplay playsinline class="w-full max-h-72 object-cover transform -scale-x-100"></video>
-              <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div class="w-40 h-52 rounded-full border-2 border-dashed border-emerald-400/70"></div>
-              </div>
+      
+          <div class="bg-slate-950/60 border border-slate-800/90 rounded-xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-300 uppercase">Endereço Completo</span>
+              <span id="pc-cep-status" class="text-[11px] text-emerald-400 font-semibold"></span>
             </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="pcCloseSelfieCamera()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Cancelar</button>
-              <button type="button" onclick="pcCaptureSelfieFromVideo()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg">
-                📸 CAPTURAR SELFIE AGORA
-              </button>
-            </div>
-          </div>
-    
-          <div id="pc-selfie-analysis-box" class="hidden rounded-xl p-3 text-xs font-medium"></div>
-    
-          <div id="pc-selfie-preview-wrapper" class="hidden flex items-center gap-3.5 bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
-            <img id="pc-selfie-preview-img" src="" alt="Pré-visualização da Selfie" class="w-20 h-20 rounded-xl object-cover border-2 border-emerald-500 shrink-0 bg-black" />
-            <div class="flex-1 min-w-0 space-y-1">
-              <div class="text-xs font-bold text-emerald-400">✔ Foto verificada e pronta para envio</div>
-              <p class="text-[11px] text-slate-400">Rosto visível e iluminação adequada para identificação na portaria.</p>
-              <button type="button" onclick="pcClearSelfie()" class="text-[11px] text-amber-400 hover:text-amber-300 font-semibold underline">
-                Refazer / Trocar Foto
-              </button>
-            </div>
-          </div>
-        </div>
-    
-        <div id="pc-submit-error-box" class="hidden bg-rose-950/80 border border-rose-500/60 rounded-xl p-3 text-xs text-rose-200 font-semibold"></div>
-    
-        <div class="pt-1">
-          <button type="submit" id="pc-btn-submit-guest" class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition">
-            ENVIAR PRÉ-CADASTRO PARA APROVAÇÃO
-          </button>
-          <p class="text-[11px] text-center text-slate-400 mt-2">
-            Sujeito à validação da administração. Não compartilhe dados falsos.
-          </p>
-        </div>
-      </form>
-    
-            <div id="pc-step-receipt" class="hidden glass rounded-2xl p-6 shadow-xl border border-emerald-500/40 text-center space-y-4 fade-in">
-        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
-          ⏳
-        </div>
-        <div class="space-y-1">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">
-            STATUS: AGUARDANDO APROVAÇÃO
-          </span>
-          <h2 class="text-xl font-extrabold text-white pt-1">Pré-Cadastro Recebido!</h2>
-          <p class="text-xs text-slate-300 max-w-md mx-auto">
-            Seus dados e sua foto foram enviados para a fila de conferência da administração do <strong class="text-white">Show de Bola Eventos</strong>.
-          </p>
-        </div>
-    
-        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-left space-y-2 text-xs">
-          <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
-            <img id="pc-rec-foto" src="" class="w-14 h-14 rounded-xl object-cover border border-emerald-500" />
-            <div>
-              <div id="pc-rec-nome" class="font-extrabold text-white text-sm"></div>
-              <div id="pc-rec-cpf" class="font-mono text-slate-400 text-[11px]"></div>
-              <div id="pc-rec-tipo" class="text-[10px] font-bold text-indigo-300 uppercase mt-0.5"></div>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
-            <div><span class="text-slate-500 block">Protocolo:</span><strong id="pc-rec-protocolo" class="text-emerald-400 font-mono"></strong></div>
-            <div><span class="text-slate-500 block">Data/Hora Envio:</span><strong id="pc-rec-datahora" class="text-slate-200"></strong></div>
-            <div class="col-span-2"><span class="text-slate-500 block">WhatsApp Cadastrado:</span><strong id="pc-rec-tel" class="text-slate-200"></strong></div>
-          </div>
-        </div>
-    
-        <button onclick="pcResetGuestFlow()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs">
-          Fazer Outro Cadastro / Consulta
-        </button>
-      </div>
-    </div>
-
-  </div>
-
-    <div id="main-app" class="hidden flex-1 flex flex-col">
-    <header class="glass sticky top-0 z-30 border-b border-slate-800 px-4 py-3">
-      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400">SB</div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="font-bold text-white text-sm sm:text-base">SHOW DE BOLA EVENTOS</h1>
-              <span id="role-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ADMIN</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-              <span id="cloud-status" class="inline-flex items-center gap-1 text-amber-400">● Conectando nuvem...</span>
-              <span>|</span>
-              <span id="active-event-label" class="text-slate-200 font-semibold">Carregando evento...</span>
-              <span id="active-event-status-pill" class="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-emerald-500/20 text-emerald-300">ATIVO</span>
-            </div>
-          </div>
-        </div>
-    
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="header-mobile-auth-btn" onclick="toggleMobileAccess()" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg border transition">
-            📱 Celulares: LIBERADOS
-          </button>
-    
-          <select id="header-event-select" onchange="changeActiveEvent(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white max-w-[180px] sm:max-w-[240px]"></select>
-    
-          <button id="header-scan-btn" onclick="openScannerModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 shadow">
-            <span>📷 Ler QR</span>
-          </button>
-    
-          <button onclick="logout()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-2.5 py-2 rounded-lg" title="Bloquear Tela">
-            Bloquear
-          </button>
-        </div>
-      </div>
-    
-            <nav id="main-tabs" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto pt-3 mt-2 border-t border-slate-800/80 text-xs font-semibold">
-        <button data-tab="portaria" onclick="switchTab('portaria')" class="tab-btn px-3.5 py-2 rounded-lg bg-emerald-600 text-white whitespace-nowrap">🚪 Portaria Ao Vivo</button>
-        <button data-tab="pdv" onclick="switchTab('pdv')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">🎟️ Bilheteria / Venda PDV</button>
-        <button data-tab="online" onclick="switchTab('online')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap flex items-center gap-1.5">
-          📲 Pedidos Online <span id="badge-online-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">0</span>
-        </button>
-        <button data-tab="precadastros" onclick="switchTab('precadastros')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap flex items-center gap-1.5">
-          📝 Pré-Cadastros <span id="badge-precadastro-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">0</span>
-        </button>
-        <button data-tab="clientes" onclick="switchTab('clientes')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">👥 Base & Fidelidade</button>
-        <button data-tab="relatorios" onclick="switchTab('relatorios')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">📊 Relatórios & Lotes</button>
-        <button data-tab="config" onclick="switchTab('config')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">⚙️ Eventos, Lotes & Config</button>
-      </nav>
-    </header>
-    
-    <main class="max-w-7xl w-full mx-auto p-4 flex-1 space-y-5">
-    
-                        <section id="tab-portaria" class="tab-section space-y-4">
-        <div id="inactive-event-banner" class="hidden bg-amber-950/70 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 font-semibold flex items-center justify-between">
-          <span>⚠️ ESTE EVENTO ESTÁ ENCERRADO / INATIVO (MODO CONSULTA).</span>
-          <button onclick="reactivateCurrentEvent()" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-[11px] font-bold">REATIVAR EVENTO</button>
-        </div>
-
-        <div id="expired-lots-banner" class="hidden bg-rose-950/85 border border-rose-500/50 rounded-xl p-3.5 text-xs text-rose-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="space-y-0.5">
-            <div class="font-extrabold text-rose-300">⏰ TODOS OS LOTES DESTE EVENTO EXPIRARAM OU ESGOTARAM — CELULARES BLOQUEADOS AUTOMATICAMENTE</div>
-            <p class="text-[11px] text-rose-200">Não há nenhum lote vigente no momento. Crie um novo evento ou atualize a validade/cota dos lotes para liberar as vendas e celulares.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="openEditEventLotsModal(window.state.activeEventId)" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">✏️ EDITAR LOTES</button>
-            <button onclick="openNewEventFlowWithPendingCheck()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">+ CRIAR NOVO EVENTO</button>
-          </div>
-        </div>
-    
-        <div id="portaria-rules-strip" class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-          <span>📱 <strong>Regra Celular Porteiro (1ª Entrada):</strong> <span id="strip-rule-first" class="text-emerald-400 font-bold"></span></span>
-          <span>🔄 <strong>Retorno Saída Temp.:</strong> <span id="strip-rule-temp" class="text-amber-300 font-bold"></span></span>
-        </div>
-
-        <!-- BARRA DE LOTAÇÃO MÁXIMA DA CASA -->
-        <div id="capacity-bar-card" class="hidden glass rounded-xl p-3.5 border border-slate-800 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-extrabold text-white uppercase">🏠 Lotação Atual da Casa</span>
-            <span id="capacity-status-text" class="font-extrabold text-emerald-400">0 / 0 (0%)</span>
-          </div>
-          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-            <div id="capacity-progress-fill" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <div id="capacity-alert-msg" class="hidden text-[11px] font-extrabold text-rose-300"></div>
-        </div>
-    
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div class="glass rounded-xl p-3.5">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Na Casa Agora</div>
-            <div class="text-2xl font-extrabold text-emerald-400 mt-0.5" id="stat-presentes">0</div>
-          </div>
-          <div class="glass rounded-xl p-3.5">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Ingressos Ativos</div>
-            <div class="text-2xl font-extrabold text-white mt-0.5" id="stat-emitidos">0</div>
-          </div>
-          <div class="glass rounded-xl p-3.5">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Saída Temporária</div>
-            <div class="text-2xl font-extrabold text-amber-400 mt-0.5" id="stat-temp">0</div>
-          </div>
-          <div class="glass rounded-xl p-3.5">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Checkout Final</div>
-            <div class="text-2xl font-extrabold text-slate-400 mt-0.5" id="stat-saiu">0</div>
-          </div>
-          <div class="glass rounded-xl p-3.5 col-span-2 sm:col-span-1">
-            <div class="text-[11px] text-slate-400 uppercase font-semibold">Não Compareceu / Estorno</div>
-            <div class="text-2xl font-extrabold text-rose-400 mt-0.5" id="stat-nao-veio">0</div>
-          </div>
-        </div>
-    
-        <div class="glass rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-          <div class="flex-1 flex flex-wrap sm:flex-nowrap gap-2">
-            <input type="text" id="portaria-search" oninput="forceUpper(this); renderPortariaList()" placeholder="BUSCAR POR NOME, CPF OU CÓDIGO SB-..." class="upper-input flex-1 min-w-[200px] bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
-            <select id="portaria-filter-status" onchange="renderPortariaList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
-              <option value="todos">TODOS DO EVENTO</option>
-              <option value="pendente">CADASTRO PENDENTE</option>
-              <option value="aguardando">AGUARDANDO ENTRADA</option>
-              <option value="presente">PRESENTES NA CASA</option>
-              <option value="temporaria">SAÍDA TEMPORÁRIA</option>
-              <option value="temporaria_excedida">⏰ SAÍDA TEMP. &gt; 30 MIN</option>
-              <option value="saiu">CHECKOUT FINAL</option>
-              <option value="nao_compareceu">NÃO COMPARECEU</option>
-              <option value="estorno_pendente">ESTORNO PENDENTE</option>
-            </select>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="openScannerModal()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-              📷 VALIDAR QR CODE
-            </button>
-            <button id="btn-checkout-geral" onclick="checkoutGeral()" class="bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl">
-              CHECKOUT GERAL
-            </button>
-          </div>
-        </div>
-    
-        <div id="portaria-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </section>
-    
-                        <section id="tab-pdv" class="tab-section hidden space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-              <div>
-                <h2 class="text-base font-bold text-white">EMISSÃO DE INGRESSO & CADASTRO</h2>
-                <p class="text-xs text-slate-400">Valor calculado automaticamente pelo lote vigente do evento.</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <span id="pdv-current-lot-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold uppercase">1º LOTE • R$ 20,00</span>
-                <span id="pdv-origin-badge" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold uppercase">BALCÃO PORTARIA</span>
-              </div>
-            </div>
-    
-            <div id="pdv-cpf-feedback" class="hidden rounded-xl p-3 text-xs font-medium"></div>
-    
+      
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">CPF DO CONVIDADO *</label>
-                <input type="text" id="pdv-cpf" maxlength="14" oninput="onPdvCpfInput(this)" placeholder="000.000.000-00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono" />
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">CEP *</label>
+                <input type="text" id="pc-f-cep" required maxlength="9" inputmode="numeric" oninput="pcHandleCepInput(this)" placeholder="00000-000" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">GÊNERO *</label>
-                <select id="pdv-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-semibold">
-                  <option value="">SELECIONE...</option>
-                  <option value="MASCULINO">MASCULINO</option>
-                  <option value="FEMININO">FEMININO</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">TELEFONE / WHATSAPP * <span class="text-[10px] text-emerald-400 font-normal">(Busca rápida)</span></label>
-                <input type="text" id="pdv-telefone" maxlength="15" oninput="onPdvPhoneInput(this)" placeholder="(16) 99999-9999" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Rua / Logradouro *</label>
+                <input type="text" id="pc-f-rua" required oninput="forceUpper(this)" placeholder="RUA, AVENIDA..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
-    
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">NOME COMPLETO *</label>
-                <input type="text" id="pdv-nome" oninput="forceUpper(this)" placeholder="NOME COMPLETO DO CONVIDADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Número *</label>
+                <input type="text" id="pc-f-numero" required oninput="forceUpper(this)" placeholder="Nº" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">ENDEREÇO / BAIRRO</label>
-                <input type="text" id="pdv-endereco" oninput="forceUpper(this)" placeholder="RUA, NÚMERO, BAIRRO, CIDADE" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Complemento</label>
+                <input type="text" id="pc-f-complemento" oninput="forceUpper(this)" placeholder="APTO, BLOCO..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Bairro *</label>
+                <input type="text" id="pc-f-bairro" required oninput="forceUpper(this)" placeholder="BAIRRO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
               </div>
             </div>
-    
-                        <div id="pdv-admin-obs-box" class="hidden">
-              <label class="block text-xs font-semibold text-amber-300 mb-1">🔒 OBSERVAÇÕES PRIVADAS DO CLIENTE (APENAS ADMIN)</label>
-              <input type="text" id="pdv-obs-admin" oninput="forceUpper(this)" placeholder="ANOTAÇÕES INTERNAS VISÍVEIS SOMENTE PARA A ADMINISTRAÇÃO..." class="upper-input w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-amber-100" />
+      
+            <div class="grid grid-cols-3 gap-3">
+              <div class="col-span-2">
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Cidade *</label>
+                <input type="text" id="pc-f-cidade" required oninput="forceUpper(this)" placeholder="CIDADE" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">UF *</label>
+                <input type="text" id="pc-f-uf" required maxlength="2" oninput="forceUpper(this)" placeholder="SP" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white text-center focus:outline-none focus:border-emerald-500" />
+              </div>
             </div>
-    
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-slate-200">FOTO DO CONVIDADO (OBRIGATÓRIA) *</span>
-                <div class="flex gap-2">
-                  <button type="button" onclick="startCamera('pdv')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">📷 Câmera</button>
-                  <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
-                    📁 Arquivo
-                    <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 'pdv')" class="hidden" />
-                  </label>
+          </div>
+      
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold text-white uppercase block">📸 Foto Nítida do Rosto (Selfie Obrigatória) *</span>
+                <span class="text-[11px] text-slate-400">Tire uma foto em local iluminado olhando para a câmera.</span>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" onclick="pcOpenSelfieCamera()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl shadow flex items-center gap-1.5">
+                  <span>📷 Câmera</span>
+                </button>
+                <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3 py-2 rounded-xl cursor-pointer flex items-center gap-1.5 border border-slate-700">
+                  <span>🖼️ Galeria</span>
+                  <input type="file" id="pc-selfie-file-input" accept="image/*" onchange="pcHandleSelfieFileUpload(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+      
+            <div id="pc-selfie-camera-wrapper" class="hidden space-y-2.5 pt-1">
+              <div class="relative rounded-xl overflow-hidden bg-black border border-slate-700 max-h-72 flex items-center justify-center">
+                <video id="pc-selfie-video" autoplay playsinline class="w-full max-h-72 object-cover transform -scale-x-100"></video>
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div class="w-40 h-52 rounded-full border-2 border-dashed border-emerald-400/70"></div>
                 </div>
               </div>
-    
-              <div id="pdv-camera-box" class="hidden mb-2 space-y-2">
-                <video id="pdv-video" autoplay playsinline class="w-full max-h-56 object-cover rounded-lg bg-black"></video>
-                <button type="button" onclick="capturePhoto('pdv')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 rounded-lg">📸 CAPTURAR FOTO AGORA</button>
-              </div>
-    
-              <div class="flex items-center gap-3">
-                <img id="pdv-photo-preview" src="" class="hidden w-20 h-20 rounded-xl object-cover border-2 border-emerald-500" />
-                <p id="pdv-photo-status" class="text-xs text-slate-400">Nenhuma foto capturada ainda.</p>
-              </div>
-            </div>
-    
-            <div id="pdv-pricing-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div id="pdv-qtd-box" class="hidden">
-                <label class="block text-xs font-semibold text-slate-300 mb-1">QUANTIDADE *</label>
-                <select id="pdv-qtd" onchange="recalculateCurrentLotPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-bold">
-                  <option value="1">1 INGRESSO</option>
-                  <option value="2">2 INGRESSOS</option>
-                  <option value="3">3 INGRESSOS</option>
-                  <option value="4">4 INGRESSOS</option>
-                  <option value="5">5 INGRESSOS</option>
-                  <option value="6">6 INGRESSOS</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">LOTE / CATEGORIA</label>
-                <input type="text" id="pdv-lote-display" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-emerald-300 font-extrabold" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">VALOR TOTAL (R$)</label>
-                <input type="text" id="pdv-valor-display" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-extrabold" />
-                <input type="hidden" id="pdv-valor" value="20" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">FORMA DE PAGAMENTO</label>
-                <select id="pdv-pagamento" onchange="recalculateCurrentLotPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                  <option value="PIX">PIX</option>
-                  <option value="DINHEIRO">DINHEIRO</option>
-                  <option value="CARTÃO DÉBITO">CARTÃO DÉBITO</option>
-                  <option value="CARTÃO CRÉDITO">CARTÃO CRÉDITO</option>
-                  <option id="opt-cortesia" value="CORTESIA">CORTESIA (ADMIN R$ 0)</option>
-                </select>
-              </div>
-            </div>
-    
-            <div id="pdv-multi-notice" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 space-y-1">
-              <div class="font-extrabold text-amber-300">🎟️ VENDA MÚLTIPLA SELECIONADA:</div>
-              <p id="pdv-multi-notice-text"></p>
-            </div>
-    
-                        <div id="pdv-cortesia-limit-box" class="hidden bg-amber-950/50 border border-amber-500/40 rounded-xl p-3 space-y-1.5">
-              <label class="block text-xs font-bold text-amber-300 uppercase">⏰ Horário Limite de Entrada para esta Cortesia (Opcional)</label>
-              <input type="datetime-local" id="pdv-cortesia-validade" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
-              <p class="text-[11px] text-amber-200/80">Se preenchido, o QR Code será bloqueado automaticamente na portaria após esse horário.</p>
-            </div>
-    
-            <div class="flex flex-wrap gap-2.5 pt-2">
-              <button id="btn-emitir-imprimir" onclick="emitirIngresso(true, false)" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg">
-                🖨️ EMITIR E IMPRIMIR TÉRMICA
-              </button>
-              <button onclick="emitirIngresso(false, true)" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg">
-                📲 EMITIR E ENVIAR WHATSAPP
-              </button>
-            </div>
-          </div>
-    
-          <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 class="text-sm font-bold text-white uppercase">Últimas Vendas deste Ponto</h3>
-              <span id="pdv-my-total" class="text-xs font-extrabold text-emerald-400">R$ 0,00</span>
-            </div>
-            <div id="pdv-recent-sales" class="space-y-2.5 max-h-[500px] overflow-y-auto"></div>
-          </div>
-        </div>
-      </section>
-    
-                        <section id="tab-online" class="tab-section hidden space-y-4">
-        <div class="glass rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-white uppercase">Pedidos Online Recebidos pelo Link WhatsApp</h2>
-            <p class="text-xs text-slate-400">Ao confirmar pagamento, o titular recebe 1 link já liberado e os demais links com <strong>CADASTRO PENDENTE</strong> para enviar aos acompanhantes.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl">
-              🎟️ LINK "MEU INGRESSO" (2ª VIA)
-            </button>
-            <button onclick="copyAutoCadastroLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-              🔗 COPIAR LINK DE COMPRA ONLINE
-            </button>
-          </div>
-        </div>
-        <div id="online-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-      </section>
-    
-                        <section id="tab-precadastros" class="tab-section hidden space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div onclick="pcSetAdminFilter('pendente')" class="glass rounded-2xl p-4 border-l-4 border-l-amber-500 cursor-pointer hover:bg-slate-900/90 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-400 uppercase">Pendentes de Aprovação</span>
-              <span class="text-lg">⏳</span>
-            </div>
-            <div id="pc-count-pendentes" class="text-3xl font-extrabold text-amber-400 mt-1">0</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">Novos envios e atualizações aguardando conferência</p>
-          </div>
-    
-          <div onclick="pcSetAdminFilter('aprovado')" class="glass rounded-2xl p-4 border-l-4 border-l-emerald-500 cursor-pointer hover:bg-slate-900/90 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-400 uppercase">Cadastros Aprovados</span>
-              <span class="text-lg">✅</span>
-            </div>
-            <div id="pc-count-aprovados" class="text-3xl font-extrabold text-emerald-400 mt-1">0</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">Sincronizados automaticamente com a Base de Clientes</p>
-          </div>
-    
-          <div onclick="pcSetAdminFilter('reprovado')" class="glass rounded-2xl p-4 border-l-4 border-l-rose-500 cursor-pointer hover:bg-slate-900/90 transition">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-400 uppercase">Reprovados / Ajuste</span>
-              <span class="text-lg">⛔</span>
-            </div>
-            <div id="pc-count-reprovados" class="text-3xl font-extrabold text-rose-400 mt-1">0</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">Aguardando reenvio de foto ou correção pelo convidado</p>
-          </div>
-        </div>
-    
-        <div class="glass rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div class="flex flex-wrap gap-1.5">
-            <button data-pc-filter="pendente" onclick="pcSetAdminFilter('pendente')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow">
-              ⏳ Pendentes
-            </button>
-            <button data-pc-filter="aprovado" onclick="pcSetAdminFilter('aprovado')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
-              ✅ Aprovados
-            </button>
-            <button data-pc-filter="reprovado" onclick="pcSetAdminFilter('reprovado')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
-              ⛔ Reprovados
-            </button>
-            <button data-pc-filter="todos" onclick="pcSetAdminFilter('todos')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
-              📋 Todos
-            </button>
-          </div>
-    
-          <div class="flex flex-col sm:flex-row gap-2 flex-1 md:max-w-md">
-            <input type="text" id="pc-admin-search-input" oninput="pcRenderAdminCards()" placeholder="Buscar por nome ou CPF..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
-            <button onclick="pcCopyInviteLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl whitespace-nowrap shadow">
-              🔗 Copiar Link Pré-Cadastro
-            </button>
-          </div>
-        </div>
-    
-        <div id="pc-admin-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-      </section>
-    
-                        <section id="tab-clientes" class="tab-section hidden space-y-5">
-                <div class="glass rounded-2xl p-5 border border-emerald-500/30 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div>
-              <h2 class="text-base font-bold text-white uppercase">🎁 Campanhas de Fidelidade & Lista Feminina (Cortesias)</h2>
-              <p class="text-xs text-slate-400">Selecione até 10 clientes fiéis ou convidadas para gerar ingressos cortesia para o evento ativo e disparar no WhatsApp.</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="selectTop10Loyal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl">
-                🏆 Marcar Top 10 Mais Fiéis
-              </button>
-              <button onclick="selectFemaleList()" class="bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3 py-2 rounded-xl">
-                👩 Marcar Lista Feminina
-              </button>
-              <button onclick="clearSelectedPromoClients()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-2 rounded-xl">
-                Limpar Seleção
-              </button>
-            </div>
-          </div>
-    
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-900/90 border border-slate-800 p-3.5 rounded-xl">
-            <div>
-              <label class="block text-[11px] font-bold text-amber-300 uppercase mb-1">⏰ Validade / Hora Limite de Entrada (Opcional)</label>
-              <input type="datetime-local" id="promo-cortesia-validade" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Rótulo da Cortesia no Ingresso</label>
-              <input type="text" id="promo-cortesia-rotulo" oninput="forceUpper(this)" value="CORTESIA VIP / LISTA ESPECIAL" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold" />
-            </div>
-            <button onclick="generateBatchCortesias()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-lg">
-              🎟️ GERAR CORTESIAS PARA SELECIONADOS (<span id="promo-selected-count">0</span>)
-            </button>
-          </div>
-    
-                    <div id="promo-generated-queue" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-emerald-300 uppercase">📲 Cortesias Geradas — Clique para enviar no WhatsApp de cada convidado:</span>
-              <button onclick="document.getElementById('promo-generated-queue').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Fechar</button>
-            </div>
-            <div id="promo-generated-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
-          </div>
-        </div>
-    
-                <div class="glass rounded-xl p-4 flex flex-wrap gap-3 items-center justify-between">
-          <input type="text" id="clientes-search" oninput="forceUpper(this); renderClientesList()" placeholder="PESQUISAR NA BASE GERAL POR NOME, CPF OU TELEFONE..." class="upper-input flex-1 min-w-[240px] bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-          <select id="clientes-genero-filter" onchange="renderClientesList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
-            <option value="todos">TODOS OS GÊNEROS</option>
-            <option value="FEMININO">FEMININO</option>
-            <option value="MASCULINO">MASCULINO</option>
-          </select>
-          <select id="clientes-filter" onchange="renderClientesList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
-            <option value="todos">ORDENAR: MAIS FIÉIS (RANKING)</option>
-            <option value="restritos">APENAS COM RESTRIÇÃO ATIVA</option>
-            <option value="frequentes">FREQUENTES (2+ PRESENÇAS)</option>
-          </select>
-        </div>
-        <div id="clientes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-      </section>
-    
-                        <section id="tab-relatorios" class="tab-section hidden space-y-5">
-                <div class="glass rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <h2 class="text-base font-bold text-white uppercase">Comparativo Histórico de Eventos (Ativos e Inativos)</h2>
-              <p class="text-xs text-slate-400">Compare público presente, não comparecimentos, estornos e faturamento líquido entre todos os eventos.</p>
-            </div>
-            <button onclick="printEventClosureZ()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg">
-              🖨️ IMPRIMIR FECHAMENTO DO EVENTO (80MM)
-            </button>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-300">
-              <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
-                <tr>
-                  <th class="p-2.5">Evento</th>
-                  <th class="p-2.5">Status</th>
-                  <th class="p-2.5">Data Início</th>
-                  <th class="p-2.5">Emitidos</th>
-                  <th class="p-2.5">Presentes</th>
-                  <th class="p-2.5">Não Veio</th>
-                  <th class="p-2.5">Estornos</th>
-                  <th class="p-2.5">Faturamento Líquido</th>
-                </tr>
-              </thead>
-              <tbody id="events-comparison-body" class="divide-y divide-slate-800"></tbody>
-            </table>
-          </div>
-        </div>
-    
-                <div class="glass rounded-2xl p-5 space-y-4">
-          <div class="border-b border-slate-800 pb-3">
-            <h2 class="text-base font-bold text-white uppercase">Vendas por Lote & Faixa de Valor (Evento Selecionado)</h2>
-            <p class="text-xs text-slate-400">Detalhamento automático de quantidade e valor arrecadado em cada lote ou categoria.</p>
-          </div>
-          <div id="lot-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        </div>
-    
-                <div class="glass rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-            <div>
-              <h2 class="text-base font-bold text-white uppercase">Acerto Financeiro por Ponto de Venda (Evento Selecionado)</h2>
-              <p class="text-xs text-slate-400">Conferência de ingressos vendidos e valores arrecadados por loja/vendedor (descontando estornos/cancelados).</p>
-            </div>
-            <button onclick="exportFilteredCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
-              📥 EXPORTAR RELATÓRIO (CSV)
-            </button>
-          </div>
-          <div id="pdv-settlement-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
-    
-                <div class="glass rounded-2xl p-5 space-y-4">
-          <h3 class="text-sm font-bold text-white uppercase">Consulta Detalhada & Filtros Avançados</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">EVENTO</label>
-              <select id="rep-evento" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">DATA INICIAL</label>
-              <input type="date" id="rep-data-ini" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">DATA FINAL</label>
-              <input type="date" id="rep-data-fim" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">PONTO DE VENDA</label>
-              <select id="rep-pdv" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">LOTE / CATEGORIA</label>
-              <select id="rep-lote" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-                <option value="todos">TODOS OS LOTES</option>
-                <option value="1º LOTE">1º LOTE</option>
-                <option value="2º LOTE">2º LOTE</option>
-                <option value="3º LOTE">3º LOTE</option>
-                <option value="VALOR ÚNICO">VALOR ÚNICO</option>
-                <option value="CORTESIA">CORTESIAS</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[10px] text-slate-400 mb-1">GÊNERO / STATUS</label>
-              <select id="rep-status-genero" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
-                <option value="todos">TODOS</option>
-                <option value="FEMININO">GÊNERO: FEMININO</option>
-                <option value="MASCULINO">GÊNERO: MASCULINO</option>
-                <option value="nao_compareceu">STATUS: NÃO COMPARECEU</option>
-                <option value="estorno_pendente">STATUS: ESTORNO PENDENTE</option>
-                <option value="restrito">COM RESTRIÇÃO ATIVA</option>
-              </select>
-            </div>
-          </div>
-    
-          <div id="rep-filtered-summary" class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap gap-4 text-xs font-bold text-emerald-300"></div>
-    
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs text-slate-300">
-              <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
-                <tr>
-                  <th class="p-2.5">Evento</th>
-                  <th class="p-2.5">Convidado</th>
-                  <th class="p-2.5">Gênero</th>
-                  <th class="p-2.5">Origem / PDV</th>
-                  <th class="p-2.5">Lote & Valor</th>
-                  <th class="p-2.5">Entrada / Status</th>
-                  <th class="p-2.5">Freq.</th>
-                </tr>
-              </thead>
-              <tbody id="report-table-body" class="divide-y divide-slate-800"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-    
-                        <section id="tab-config" class="tab-section hidden space-y-5">
-        <div class="glass rounded-2xl p-5 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 class="text-base font-bold text-white uppercase">Controle de Liberação dos Celulares Externos</h2>
-            <p class="text-xs text-slate-400">Autorize ou bloqueie o acesso remoto de Porteiro, Pontos de Venda (PDV) e Auto-Cadastro Online.</p>
-          </div>
-          <button id="cfg-mobile-auth-btn" onclick="toggleMobileAccess()" class="px-5 py-3 rounded-xl font-extrabold text-xs uppercase shadow-lg transition">
-            LIBERAR ACESSO AOS CELULARES
-          </button>
-        </div>
-    
-        <div class="glass rounded-2xl p-5 border border-emerald-500/30 space-y-3">
-          <div>
-            <h2 class="text-base font-bold text-white uppercase">Regras de Validação no Celular do Porteiro (Admin sempre tem acesso livre)</h2>
-            <p class="text-xs text-slate-400">Defina se o celular do porteiro é obrigado a ler o QR Code pela câmera ou se pode liberar com um toque na lista.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
-              <label class="block text-xs font-bold text-emerald-300 uppercase">1ª Entrada (Celular Porteiro):</label>
-              <select id="cfg-rule-first-entry" onchange="savePortariaRules()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-xs text-white font-bold">
-                <option value="true">📷 OBRIGATÓRIO VALIDAR QR CODE / CPF NO CELULAR</option>
-                <option value="false">👆 PERMITIR CLICAR EM "ENTRAR" NA LISTA OU LER QR CODE</option>
-              </select>
-            </div>
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
-              <label class="block text-xs font-bold text-amber-300 uppercase">Retorno de Saída Temporária (Celular Porteiro):</label>
-              <select id="cfg-rule-temp-return" onchange="savePortariaRules()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-xs text-white font-bold">
-                <option value="true">📷 EXIGIR NOVA VALIDAÇÃO DO QR CODE / CPF NO RETORNO</option>
-                <option value="false">👆 PERMITIR RETORNO SOMENTE CLICANDO EM "ENTRAR NOVAMENTE"</option>
-              </select>
-            </div>
-          </div>
-        </div>
-    
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="glass rounded-2xl p-5 space-y-3">
-            <h2 class="text-base font-bold text-white uppercase">Criar Novo Evento & Lotes por Data/Hora</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="sm:col-span-2">
-                <label class="block text-xs text-slate-400 mb-1">NOME DO EVENTO *</label>
-                <input type="text" id="cfg-ev-nome" oninput="forceUpper(this)" placeholder="EX: BAILE SHOW DE BOLA - SÁBADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">LOTAÇÃO MÁXIMA (OPCIONAL)</label>
-                <input type="number" id="cfg-ev-capacidade" min="0" placeholder="EX: 400" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">INÍCIO DO EVENTO</label>
-                <input type="datetime-local" id="cfg-ev-inicio" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">TÉRMINO DO EVENTO</label>
-                <input type="datetime-local" id="cfg-ev-fim" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
-              </div>
-            </div>
-    
-            <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-emerald-400 uppercase">Tabela de Lotes (Data/Hora ou Cota Máxima)</span>
-                <button type="button" onclick="addDynamicLotRow('cfg-dynamic-lots-list')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
-                  + ADICIONAR LOTE
+              <div class="flex gap-2">
+                <button type="button" onclick="pcCloseSelfieCamera()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Cancelar</button>
+                <button type="button" onclick="pcCaptureSelfieFromVideo()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg">
+                  📸 CAPTURAR SELFIE AGORA
                 </button>
               </div>
-              <div class="grid grid-cols-12 gap-1 text-[9px] text-slate-400 font-bold uppercase px-2">
-                <span class="col-span-3">Lote</span>
-                <span class="col-span-2">Valor</span>
-                <span class="col-span-2">Cota Qtd</span>
-                <span class="col-span-4">Válido Até</span>
-                <span class="col-span-1"></span>
-              </div>
-              <div id="cfg-dynamic-lots-list" class="space-y-2"></div>
-              <div class="grid grid-cols-12 gap-2 items-center text-xs pt-1 border-t border-slate-800">
-                <span class="col-span-4 font-bold text-amber-300">PORTARIA APÓS (R$)</span>
-                <input type="number" id="cfg-lote4-val" value="50" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold" />
-                <span class="col-span-5 text-[10px] text-slate-400">Valor após expirar lotes</span>
+            </div>
+      
+            <div id="pc-selfie-analysis-box" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+      
+            <div id="pc-selfie-preview-wrapper" class="hidden flex items-center gap-3.5 bg-slate-900/90 border border-slate-800 p-3 rounded-xl">
+              <img id="pc-selfie-preview-img" src="" alt="Pré-visualização da Selfie" class="w-20 h-20 rounded-xl object-cover border-2 border-emerald-500 shrink-0 bg-black" />
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="text-xs font-bold text-emerald-400">✔ Foto verificada e pronta para envio</div>
+                <p class="text-[11px] text-slate-400">Rosto visível e iluminação adequada para identificação na portaria.</p>
+                <button type="button" onclick="pcClearSelfie()" class="text-[11px] text-amber-400 hover:text-amber-300 font-semibold underline">
+                  Refazer / Trocar Foto
+                </button>
               </div>
             </div>
-    
-            <button onclick="openNewEventFlowWithPendingCheck(true)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
-              + CRIAR E DEFINIR COMO EVENTO OFICIAL ATIVO
+          </div>
+      
+          <div id="pc-submit-error-box" class="hidden bg-rose-950/80 border border-rose-500/60 rounded-xl p-3 text-xs text-rose-200 font-semibold"></div>
+      
+          <div class="pt-1">
+            <button type="submit" id="pc-btn-submit-guest" class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition">
+              ENVIAR PRÉ-CADASTRO PARA APROVAÇÃO
+            </button>
+            <p class="text-[11px] text-center text-slate-400 mt-2">
+              Sujeito à validação da administração. Não compartilhe dados falsos.
+            </p>
+          </div>
+        </form>
+      
+        <div id="pc-step-receipt" class="hidden glass rounded-2xl p-6 shadow-xl border border-emerald-500/40 text-center space-y-4 fade-in">
+          <div class="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mx-auto">
+            ⏳
+          </div>
+          <div class="space-y-1">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-extrabold">
+              STATUS: AGUARDANDO APROVAÇÃO
+            </span>
+            <h2 class="text-xl font-extrabold text-white pt-1">Pré-Cadastro Recebido!</h2>
+            <p class="text-xs text-slate-300 max-w-md mx-auto">
+              Seus dados e sua foto foram enviados para a fila de conferência da administração do <strong class="text-white">Show de Bola Eventos</strong>.
+            </p>
+          </div>
+      
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-left space-y-2 text-xs">
+            <div class="flex items-center gap-3 pb-2 border-b border-slate-800">
+              <img id="pc-rec-foto" src="" class="w-14 h-14 rounded-xl object-cover border border-emerald-500" />
+              <div>
+                <div id="pc-rec-nome" class="font-extrabold text-white text-sm"></div>
+                <div id="pc-rec-cpf" class="font-mono text-slate-400 text-[11px]"></div>
+                <div id="pc-rec-tipo" class="text-[10px] font-bold text-indigo-300 uppercase mt-0.5"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+              <div><span class="text-slate-500 block">Protocolo:</span><strong id="pc-rec-protocolo" class="text-emerald-400 font-mono"></strong></div>
+              <div><span class="text-slate-500 block">Data/Hora Envio:</span><strong id="pc-rec-datahora" class="text-slate-200"></strong></div>
+              <div class="col-span-2"><span class="text-slate-500 block">WhatsApp Cadastrado:</span><strong id="pc-rec-tel" class="text-slate-200"></strong></div>
+            </div>
+          </div>
+      
+          <button onclick="pcResetGuestFlow()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl text-xs">
+            Fazer Outro Cadastro / Consulta
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+      <header class="glass sticky top-0 z-30 border-b border-slate-800 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-extrabold text-emerald-400">SB</div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-bold text-white text-sm sm:text-base">SHOW DE BOLA EVENTOS</h1>
+                <span id="role-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ADMIN</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                <span id="cloud-status" class="inline-flex items-center gap-1 text-amber-400">● Conectando nuvem...</span>
+                <span>|</span>
+                <span id="active-event-label" class="text-slate-200 font-semibold">Carregando evento...</span>
+                <span id="active-event-status-pill" class="px-1.5 py-0.2 rounded text-[9px] font-extrabold bg-emerald-500/20 text-emerald-300">ATIVO</span>
+              </div>
+            </div>
+          </div>
+      
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="header-mobile-auth-btn" onclick="toggleMobileAccess()" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg border transition">
+              📱 Celulares: LIBERADOS
+            </button>
+      
+            <select id="header-event-select" onchange="changeActiveEvent(this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white max-w-[180px] sm:max-w-[240px]"></select>
+      
+            <button id="header-scan-btn" onclick="openScannerModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 shadow">
+              <span>📷 Ler QR</span>
+            </button>
+      
+            <button onclick="logout()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-2.5 py-2 rounded-lg" title="Bloquear Tela">
+              Bloquear
             </button>
           </div>
-    
-          <div class="space-y-5">
-            <div class="glass rounded-2xl p-5 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-white uppercase">Eventos Cadastrados (Editar Lotes / Ativar)</h2>
-              </div>
-              <div id="cfg-events-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
-            </div>
-    
-            <div class="glass rounded-2xl p-5 space-y-3">
-              <h2 class="text-base font-bold text-white uppercase">Pontos de Venda Externos (PDV)</h2>
-              <div class="flex gap-2">
-                <input type="text" id="cfg-pdv-nome" oninput="forceUpper(this)" placeholder="EX: AZÁRIA PERFUMARIA, DROGACENTRO..." class="upper-input flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-                <button onclick="addPdvPoint()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs">ADICIONAR</button>
-              </div>
-              <div id="cfg-pdv-list" class="flex flex-wrap gap-2 pt-1"></div>
-    
-              <div class="border-t border-slate-800 pt-3 flex flex-wrap gap-2">
-                <button onclick="copyRoleLink('porteiro')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Porteiro</button>
-                <button onclick="copyRoleLink('pdv')" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Ponto de Venda</button>
-                <button onclick="pcCopyInviteLink()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Público Pré-Cadastro</button>
-                <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold px-3 py-2 rounded-lg">🎟️ Link "Meu Ingresso" (Bio IG)</button>
-              </div>
-            </div>
-          </div>
-    
-          <div class="glass rounded-2xl p-5 space-y-3 lg:col-span-2">
-            <h2 class="text-base font-bold text-white uppercase">Senhas / PINs de Segurança</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">PIN ADMIN / SUPERVISÃO</label>
-                <input type="text" id="cfg-pin-admin" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">PIN CELULAR PORTEIRO</label>
-                <input type="text" id="cfg-pin-porteiro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-400 mb-1">PIN VENDEDOR EXTERNO (PDV)</label>
-                <input type="text" id="cfg-pin-pdv" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
-              </div>
-            </div>
-            <button onclick="saveSecurityPins()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs">SALVAR NOVOS PINS</button>
-          </div>
         </div>
-      </section>
-    </main>
+      
+        <nav id="main-tabs" class="max-w-7xl mx-auto flex gap-1.5 overflow-x-auto pt-3 mt-2 border-t border-slate-800/80 text-xs font-semibold">
+          <button data-tab="portaria" onclick="switchTab('portaria')" class="tab-btn px-3.5 py-2 rounded-lg bg-emerald-600 text-white whitespace-nowrap">🚪 Portaria Ao Vivo</button>
+          <button data-tab="pdv" onclick="switchTab('pdv')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">🎟️ Bilheteria / Venda PDV</button>
+          <button data-tab="online" onclick="switchTab('online')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap flex items-center gap-1.5">
+            📲 Pedidos Online <span id="badge-online-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">0</span>
+          </button>
+          <button data-tab="precadastros" onclick="switchTab('precadastros')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap flex items-center gap-1.5">
+            📝 Pré-Cadastros <span id="badge-precadastro-count" class="hidden px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">0</span>
+          </button>
+          <button data-tab="clientes" onclick="switchTab('clientes')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">👥 Base & Fidelidade</button>
+          <button data-tab="relatorios" onclick="switchTab('relatorios')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">📊 Relatórios & Lotes</button>
+          <button data-tab="config" onclick="switchTab('config')" class="tab-btn px-3.5 py-2 rounded-lg bg-slate-800/80 text-slate-300 hover:bg-slate-700 whitespace-nowrap">⚙️ Eventos, Lotes & Config</button>
+        </nav>
+      </header>
+      
+      <main class="max-w-7xl w-full mx-auto p-4 flex-1 space-y-5">
+      
+        <!-- ABA 1: PORTARIA AO VIVO -->
+        <section id="tab-portaria" class="tab-section space-y-4">
+          <div id="inactive-event-banner" class="hidden bg-amber-950/70 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 font-semibold flex items-center justify-between">
+            <span>⚠️ ESTE EVENTO ESTÁ ENCERRADO / INATIVO (MODO CONSULTA).</span>
+            <button onclick="reactivateCurrentEvent()" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-[11px] font-bold">REATIVAR EVENTO</button>
+          </div>
 
-  </div>
+          <div id="expired-lots-banner" class="hidden bg-rose-950/85 border border-rose-500/50 rounded-xl p-3.5 text-xs text-rose-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="font-extrabold text-rose-300">⏰ TODOS OS LOTES DESTE EVENTO EXPIRARAM OU ESGOTARAM — CELULARES BLOQUEADOS AUTOMATICAMENTE</div>
+              <p class="text-[11px] text-rose-200">Não há nenhum lote vigente no momento. Crie um novo evento ou atualize a validade/cota dos lotes para liberar as vendas e celulares.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openEditEventLotsModal(window.state.activeEventId)" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">✏️ EDITAR LOTES</button>
+              <button onclick="openNewEventFlowWithPendingCheck()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">+ CRIAR NOVO EVENTO</button>
+            </div>
+          </div>
+      
+          <div id="portaria-rules-strip" class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
+            <span>📱 <strong>Regra Celular Porteiro (1ª Entrada):</strong> <span id="strip-rule-first" class="text-emerald-400 font-bold"></span></span>
+            <span>🔄 <strong>Retorno Saída Temp.:</strong> <span id="strip-rule-temp" class="text-amber-300 font-bold"></span></span>
+          </div>
+
+          <!-- BARRA DE LOTAÇÃO MÁXIMA DA CASA -->
+          <div id="capacity-bar-card" class="hidden glass rounded-xl p-3.5 border border-slate-800 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-extrabold text-white uppercase">🏠 Lotação Atual da Casa</span>
+              <span id="capacity-status-text" class="font-extrabold text-emerald-400">0 / 0 (0%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+              <div id="capacity-progress-fill" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div id="capacity-alert-msg" class="hidden text-[11px] font-extrabold text-rose-300"></div>
+          </div>
+      
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="glass rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Na Casa Agora</div>
+              <div class="text-2xl font-extrabold text-emerald-400 mt-0.5" id="stat-presentes">0</div>
+            </div>
+            <div class="glass rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Ingressos Ativos</div>
+              <div class="text-2xl font-extrabold text-white mt-0.5" id="stat-emitidos">0</div>
+            </div>
+            <div class="glass rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Saída Temporária</div>
+              <div class="text-2xl font-extrabold text-amber-400 mt-0.5" id="stat-temp">0</div>
+            </div>
+            <div class="glass rounded-xl p-3.5">
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Checkout Final</div>
+              <div class="text-2xl font-extrabold text-slate-400 mt-0.5" id="stat-saiu">0</div>
+            </div>
+            <div class="glass rounded-xl p-3.5 col-span-2 sm:col-span-1">
+              <div class="text-[11px] text-slate-400 uppercase font-semibold">Não Compareceu / Estorno</div>
+              <div class="text-2xl font-extrabold text-rose-400 mt-0.5" id="stat-nao-veio">0</div>
+            </div>
+          </div>
+      
+          <div class="glass rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div class="flex-1 flex flex-wrap sm:flex-nowrap gap-2">
+              <input type="text" id="portaria-search" oninput="forceUpper(this); renderPortariaList()" placeholder="BUSCAR POR NOME, CPF OU CÓDIGO SB-..." class="upper-input flex-1 min-w-[200px] bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+              <select id="portaria-filter-status" onchange="renderPortariaList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+                <option value="todos">TODOS DO EVENTO</option>
+                <option value="pendente">CADASTRO PENDENTE</option>
+                <option value="aguardando">AGUARDANDO ENTRADA</option>
+                <option value="presente">PRESENTES NA CASA</option>
+                <option value="temporaria">SAÍDA TEMPORÁRIA</option>
+                <option value="temporaria_excedida">⏰ SAÍDA TEMP. &gt; 30 MIN</option>
+                <option value="saiu">CHECKOUT FINAL</option>
+                <option value="nao_compareceu">NÃO COMPARECEU</option>
+                <option value="estorno_pendente">ESTORNO PENDENTE</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="openScannerModal()" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                📷 VALIDAR QR CODE
+              </button>
+              <button id="btn-checkout-geral" onclick="checkoutGeral()" class="bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl">
+                CHECKOUT GERAL
+              </button>
+            </div>
+          </div>
+      
+          <div id="portaria-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+      
+        <!-- ABA 2: BILHETERIA / VENDA PDV -->
+        <section id="tab-pdv" class="tab-section hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 glass rounded-2xl p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                  <h2 class="text-base font-bold text-white">EMISSÃO DE INGRESSO & CADASTRO</h2>
+                  <p class="text-xs text-slate-400">Valor calculado automaticamente pelo lote vigente do evento.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="pdv-current-lot-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold uppercase">1º LOTE • R$ 20,00</span>
+                  <span id="pdv-origin-badge" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-bold uppercase">BALCÃO PORTARIA</span>
+                </div>
+              </div>
+      
+              <div id="pdv-cpf-feedback" class="hidden rounded-xl p-3 text-xs font-medium"></div>
+      
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">CPF DO CONVIDADO *</label>
+                  <input type="text" id="pdv-cpf" maxlength="14" oninput="onPdvCpfInput(this)" placeholder="000.000.000-00" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">GÊNERO *</label>
+                  <select id="pdv-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-semibold">
+                    <option value="">SELECIONE...</option>
+                    <option value="MASCULINO">MASCULINO</option>
+                    <option value="FEMININO">FEMININO</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">TELEFONE / WHATSAPP * <span class="text-[10px] text-emerald-400 font-normal">(Busca rápida)</span></label>
+                  <input type="text" id="pdv-telefone" maxlength="15" oninput="onPdvPhoneInput(this)" placeholder="(16) 99999-9999" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                </div>
+              </div>
+      
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">NOME COMPLETO *</label>
+                  <input type="text" id="pdv-nome" oninput="forceUpper(this)" placeholder="NOME COMPLETO DO CONVIDADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">ENDEREÇO / BAIRRO</label>
+                  <input type="text" id="pdv-endereco" oninput="forceUpper(this)" placeholder="RUA, NÚMERO, BAIRRO, CIDADE" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                </div>
+              </div>
+      
+              <div id="pdv-admin-obs-box" class="hidden">
+                <label class="block text-xs font-semibold text-amber-300 mb-1">🔒 OBSERVAÇÕES PRIVADAS DO CLIENTE (APENAS ADMIN)</label>
+                <input type="text" id="pdv-obs-admin" oninput="forceUpper(this)" placeholder="ANOTAÇÕES INTERNAS VISÍVEIS SOMENTE PARA A ADMINISTRAÇÃO..." class="upper-input w-full bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-amber-100" />
+              </div>
+      
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-bold text-slate-200">FOTO DO CONVIDADO (OBRIGATÓRIA) *</span>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="startCamera('pdv')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">📷 Câmera</button>
+                    <label class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
+                      📁 Arquivo
+                      <input type="file" accept="image/*" capture="user" onchange="handlePhotoUpload(event, 'pdv')" class="hidden" />
+                    </label>
+                  </div>
+                </div>
+      
+                <div id="pdv-camera-box" class="hidden mb-2 space-y-2">
+                  <video id="pdv-video" autoplay playsinline class="w-full max-h-56 object-cover rounded-lg bg-black"></video>
+                  <button type="button" onclick="capturePhoto('pdv')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2 rounded-lg">📸 CAPTURAR FOTO AGORA</button>
+                </div>
+      
+                <div class="flex items-center gap-3">
+                  <img id="pdv-photo-preview" src="" class="hidden w-20 h-20 rounded-xl object-cover border-2 border-emerald-500" />
+                  <p id="pdv-photo-status" class="text-xs text-slate-400">Nenhuma foto capturada ainda.</p>
+                </div>
+              </div>
+      
+              <div id="pdv-pricing-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div id="pdv-qtd-box" class="hidden">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">QUANTIDADE *</label>
+                  <select id="pdv-qtd" onchange="recalculateCurrentLotPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-bold">
+                    <option value="1">1 INGRESSO</option>
+                    <option value="2">2 INGRESSOS</option>
+                    <option value="3">3 INGRESSOS</option>
+                    <option value="4">4 INGRESSOS</option>
+                    <option value="5">5 INGRESSOS</option>
+                    <option value="6">6 INGRESSOS</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">LOTE / CATEGORIA</label>
+                  <input type="text" id="pdv-lote-display" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-emerald-300 font-extrabold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">VALOR TOTAL (R$)</label>
+                  <input type="text" id="pdv-valor-display" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white font-extrabold" />
+                  <input type="hidden" id="pdv-valor" value="20" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">FORMA DE PAGAMENTO</label>
+                  <select id="pdv-pagamento" onchange="recalculateCurrentLotPrice()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                    <option value="PIX">PIX</option>
+                    <option value="DINHEIRO">DINHEIRO</option>
+                    <option value="CARTÃO DÉBITO">CARTÃO DÉBITO</option>
+                    <option value="CARTÃO CRÉDITO">CARTÃO CRÉDITO</option>
+                    <option id="opt-cortesia" value="CORTESIA">CORTESIA (ADMIN R$ 0)</option>
+                  </select>
+                </div>
+              </div>
+      
+              <div id="pdv-multi-notice" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-200 space-y-1">
+                <div class="font-extrabold text-amber-300">🎟️ VENDA MÚLTIPLA SELECIONADA:</div>
+                <p id="pdv-multi-notice-text"></p>
+              </div>
+      
+              <div id="pdv-cortesia-limit-box" class="hidden bg-amber-950/50 border border-amber-500/40 rounded-xl p-3 space-y-1.5">
+                <label class="block text-xs font-bold text-amber-300 uppercase">⏰ Horário Limite de Entrada para esta Cortesia (Opcional)</label>
+                <input type="datetime-local" id="pdv-cortesia-validade" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+                <p class="text-[11px] text-amber-200/80">Se preenchido, o QR Code será bloqueado automaticamente na portaria após esse horário.</p>
+              </div>
+      
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <button id="btn-emitir-imprimir" onclick="emitirIngresso(true, false)" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg">
+                  🖨️ EMITIR E IMPRIMIR TÉRMICA
+                </button>
+                <button onclick="emitirIngresso(false, true)" class="flex-1 bg-green-600 hover:bg-green-500 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm shadow-lg">
+                  📲 EMITIR E ENVIAR WHATSAPP
+                </button>
+              </div>
+            </div>
+      
+            <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-sm font-bold text-white uppercase">Últimas Vendas deste Ponto</h3>
+                <span id="pdv-my-total" class="text-xs font-extrabold text-emerald-400">R$ 0,00</span>
+              </div>
+              <div id="pdv-recent-sales" class="space-y-2.5 max-h-[500px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </section>
+      
+        <!-- ABA 3: PEDIDOS ONLINE -->
+        <section id="tab-online" class="tab-section hidden space-y-4">
+          <div class="glass rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-white uppercase">Pedidos Online Recebidos pelo Link WhatsApp</h2>
+              <p class="text-xs text-slate-400">Ao confirmar pagamento, o titular recebe 1 link já liberado e os demais links com <strong>CADASTRO PENDENTE</strong> para enviar aos acompanhantes.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl">
+                🎟️ LINK "MEU INGRESSO" (2ª VIA)
+              </button>
+              <button onclick="copyAutoCadastroLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+                🔗 COPIAR LINK DE COMPRA ONLINE
+              </button>
+            </div>
+          </div>
+          <div id="online-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+      
+        <!-- ABA 4: PRÉ-CADASTROS -->
+        <section id="tab-precadastros" class="tab-section hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div onclick="pcSetAdminFilter('pendente')" class="glass rounded-2xl p-4 border-l-4 border-l-amber-500 cursor-pointer hover:bg-slate-900/90 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400 uppercase">Pendentes de Aprovação</span>
+                <span class="text-lg">⏳</span>
+              </div>
+              <div id="pc-count-pendentes" class="text-3xl font-extrabold text-amber-400 mt-1">0</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Novos envios e atualizações aguardando conferência</p>
+            </div>
+      
+            <div onclick="pcSetAdminFilter('aprovado')" class="glass rounded-2xl p-4 border-l-4 border-l-emerald-500 cursor-pointer hover:bg-slate-900/90 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400 uppercase">Cadastros Aprovados</span>
+                <span class="text-lg">✅</span>
+              </div>
+              <div id="pc-count-aprovados" class="text-3xl font-extrabold text-emerald-400 mt-1">0</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Sincronizados automaticamente com a Base de Clientes</p>
+            </div>
+      
+            <div onclick="pcSetAdminFilter('reprovado')" class="glass rounded-2xl p-4 border-l-4 border-l-rose-500 cursor-pointer hover:bg-slate-900/90 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-400 uppercase">Reprovados / Ajuste</span>
+                <span class="text-lg">⛔</span>
+              </div>
+              <div id="pc-count-reprovados" class="text-3xl font-extrabold text-rose-400 mt-1">0</div>
+              <p class="text-[11px] text-slate-400 mt-0.5">Aguardando reenvio de foto ou correção pelo convidado</p>
+            </div>
+          </div>
+      
+          <div class="glass rounded-2xl p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="flex flex-wrap gap-1.5">
+              <button data-pc-filter="pendente" onclick="pcSetAdminFilter('pendente')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow">
+                ⏳ Pendentes
+              </button>
+              <button data-pc-filter="aprovado" onclick="pcSetAdminFilter('aprovado')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                ✅ Aprovados
+              </button>
+              <button data-pc-filter="reprovado" onclick="pcSetAdminFilter('reprovado')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                ⛔ Reprovados
+              </button>
+              <button data-pc-filter="todos" onclick="pcSetAdminFilter('todos')" class="pc-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                📋 Todos
+              </button>
+            </div>
+      
+            <div class="flex flex-col sm:flex-row gap-2 flex-1 md:max-w-md">
+              <input type="text" id="pc-admin-search-input" oninput="pcRenderAdminCards()" placeholder="Buscar por nome ou CPF..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500" />
+              <button onclick="pcCopyInviteLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl whitespace-nowrap shadow">
+                🔗 Copiar Link Pré-Cadastro
+              </button>
+            </div>
+          </div>
+      
+          <div id="pc-admin-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </section>
+      
+        <!-- ABA 5: BASE & FIDELIDADE -->
+        <section id="tab-clientes" class="tab-section hidden space-y-5">
+          <div class="glass rounded-2xl p-5 border border-emerald-500/30 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-base font-bold text-white uppercase">🎁 Campanhas de Fidelidade & Lista Feminina (Cortesias)</h2>
+                <p class="text-xs text-slate-400">Selecione até 10 clientes fiéis ou convidadas para gerar ingressos cortesia para o evento ativo e disparar no WhatsApp.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="selectTop10Loyal()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-xl">
+                  🏆 Marcar Top 10 Mais Fiéis
+                </button>
+                <button onclick="selectFemaleList()" class="bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-3 py-2 rounded-xl">
+                  👩 Marcar Lista Feminina
+                </button>
+                <button onclick="clearSelectedPromoClients()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-3 py-2 rounded-xl">
+                  Limpar Seleção
+                </button>
+              </div>
+            </div>
+      
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-900/90 border border-slate-800 p-3.5 rounded-xl">
+              <div>
+                <label class="block text-[11px] font-bold text-amber-300 uppercase mb-1">⏰ Validade / Hora Limite de Entrada (Opcional)</label>
+                <input type="datetime-local" id="promo-cortesia-validade" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Rótulo da Cortesia no Ingresso</label>
+                <input type="text" id="promo-cortesia-rotulo" oninput="forceUpper(this)" value="CORTESIA VIP / LISTA ESPECIAL" class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold" />
+              </div>
+              <button onclick="generateBatchCortesias()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-lg">
+                🎟️ GERAR CORTESIAS PARA SELECIONADOS (<span id="promo-selected-count">0</span>)
+              </button>
+            </div>
+      
+            <div id="promo-generated-queue" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-emerald-300 uppercase">📲 Cortesias Geradas — Clique para enviar no WhatsApp de cada convidado:</span>
+                <button onclick="document.getElementById('promo-generated-queue').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Fechar</button>
+              </div>
+              <div id="promo-generated-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+            </div>
+          </div>
+      
+          <div class="glass rounded-xl p-4 flex flex-wrap gap-3 items-center justify-between">
+            <input type="text" id="clientes-search" oninput="forceUpper(this); renderClientesList()" placeholder="PESQUISAR NA BASE GERAL POR NOME, CPF OU TELEFONE..." class="upper-input flex-1 min-w-[240px] bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <select id="clientes-genero-filter" onchange="renderClientesList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+              <option value="todos">TODOS OS GÊNEROS</option>
+              <option value="FEMININO">FEMININO</option>
+              <option value="MASCULINO">MASCULINO</option>
+            </select>
+            <select id="clientes-filter" onchange="renderClientesList()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white">
+              <option value="todos">ORDENAR: MAIS FIÉIS (RANKING)</option>
+              <option value="restritos">APENAS COM RESTRIÇÃO ATIVA</option>
+              <option value="frequentes">FREQUENTES (2+ PRESENÇAS)</option>
+            </select>
+          </div>
+          <div id="clientes-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+      
+        <!-- ABA 6: RELATÓRIOS & LOTES -->
+        <section id="tab-relatorios" class="tab-section hidden space-y-5">
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-base font-bold text-white uppercase">Comparativo Histórico de Eventos (Ativos e Inativos)</h2>
+                <p class="text-xs text-slate-400">Compare público presente, não comparecimentos, estornos e faturamento líquido entre todos os eventos.</p>
+              </div>
+              <button onclick="printEventClosureZ()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg">
+                🖨️ IMPRIMIR FECHAMENTO DO EVENTO (80MM)
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-300">
+                <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
+                  <tr>
+                    <th class="p-2.5">Evento</th>
+                    <th class="p-2.5">Status</th>
+                    <th class="p-2.5">Data Início</th>
+                    <th class="p-2.5">Emitidos</th>
+                    <th class="p-2.5">Presentes</th>
+                    <th class="p-2.5">Não Veio</th>
+                    <th class="p-2.5">Estornos</th>
+                    <th class="p-2.5">Faturamento Líquido</th>
+                  </tr>
+                </thead>
+                <tbody id="events-comparison-body" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+      
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <div class="border-b border-slate-800 pb-3">
+              <h2 class="text-base font-bold text-white uppercase">Vendas por Lote & Faixa de Valor (Evento Selecionado)</h2>
+              <p class="text-xs text-slate-400">Detalhamento automático de quantidade e valor arrecadado em cada lote ou categoria.</p>
+            </div>
+            <div id="lot-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+      
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-base font-bold text-white uppercase">Acerto Financeiro por Ponto de Venda (Evento Selecionado)</h2>
+                <p class="text-xs text-slate-400">Conferência de ingressos vendidos e valores arrecadados por loja/vendedor (descontando estornos/cancelados).</p>
+              </div>
+              <button onclick="exportFilteredCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                📥 EXPORTAR RELATÓRIO (CSV)
+              </button>
+            </div>
+            <div id="pdv-settlement-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+      
+          <div class="glass rounded-2xl p-5 space-y-4">
+            <h3 class="text-sm font-bold text-white uppercase">Consulta Detalhada & Filtros Avançados</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">EVENTO</label>
+                <select id="rep-evento" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">DATA INICIAL</label>
+                <input type="date" id="rep-data-ini" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">DATA FINAL</label>
+                <input type="date" id="rep-data-fim" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">PONTO DE VENDA</label>
+                <select id="rep-pdv" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white"></select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">LOTE / CATEGORIA</label>
+                <select id="rep-lote" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                  <option value="todos">TODOS OS LOTES</option>
+                  <option value="1º LOTE">1º LOTE</option>
+                  <option value="2º LOTE">2º LOTE</option>
+                  <option value="3º LOTE">3º LOTE</option>
+                  <option value="VALOR ÚNICO">VALOR ÚNICO</option>
+                  <option value="CORTESIA">CORTESIAS</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-1">GÊNERO / STATUS</label>
+                <select id="rep-status-genero" onchange="renderReportTable()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-white">
+                  <option value="todos">TODOS</option>
+                  <option value="FEMININO">GÊNERO: FEMININO</option>
+                  <option value="MASCULINO">GÊNERO: MASCULINO</option>
+                  <option value="nao_compareceu">STATUS: NÃO COMPARECEU</option>
+                  <option value="estorno_pendente">STATUS: ESTORNO PENDENTE</option>
+                  <option value="restrito">COM RESTRIÇÃO ATIVA</option>
+                </select>
+              </div>
+            </div>
+      
+            <div id="rep-filtered-summary" class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 flex flex-wrap gap-4 text-xs font-bold text-emerald-300"></div>
+      
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-300">
+                <thead class="bg-slate-900 text-slate-400 uppercase text-[10px]">
+                  <tr>
+                    <th class="p-2.5">Evento</th>
+                    <th class="p-2.5">Convidado</th>
+                    <th class="p-2.5">Gênero</th>
+                    <th class="p-2.5">Origem / PDV</th>
+                    <th class="p-2.5">Lote & Valor</th>
+                    <th class="p-2.5">Entrada / Status</th>
+                    <th class="p-2.5">Freq.</th>
+                  </tr>
+                </thead>
+                <tbody id="report-table-body" class="divide-y divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      
+        <!-- ABA 7: EVENTOS, LOTES & CONFIG -->
+        <section id="tab-config" class="tab-section hidden space-y-5">
+          <div class="glass rounded-2xl p-5 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-base font-bold text-white uppercase">Controle de Liberação dos Celulares Externos</h2>
+              <p class="text-xs text-slate-400">Autorize ou bloqueie o acesso remoto de Porteiro, Pontos de Venda (PDV) e Auto-Cadastro Online.</p>
+            </div>
+            <button id="cfg-mobile-auth-btn" onclick="toggleMobileAccess()" class="px-5 py-3 rounded-xl font-extrabold text-xs uppercase shadow-lg transition">
+              LIBERAR ACESSO AOS CELULARES
+            </button>
+          </div>
+      
+          <div class="glass rounded-2xl p-5 border border-emerald-500/30 space-y-3">
+            <div>
+              <h2 class="text-base font-bold text-white uppercase">Regras de Validação no Celular do Porteiro (Admin sempre tem acesso livre)</h2>
+              <p class="text-xs text-slate-400">Defina se o celular do porteiro é obrigado a ler o QR Code pela câmera ou se pode liberar com um toque na lista.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-bold text-emerald-300 uppercase">1ª Entrada (Celular Porteiro):</label>
+                <select id="cfg-rule-first-entry" onchange="savePortariaRules()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-xs text-white font-bold">
+                  <option value="true">📷 OBRIGATÓRIO VALIDAR QR CODE / CPF NO CELULAR</option>
+                  <option value="false">👆 PERMITIR CLICAR EM "ENTRAR" NA LISTA OU LER QR CODE</option>
+                </select>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                <label class="block text-xs font-bold text-amber-300 uppercase">Retorno de Saída Temporária (Celular Porteiro):</label>
+                <select id="cfg-rule-temp-return" onchange="savePortariaRules()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-xs text-white font-bold">
+                  <option value="true">📷 EXIGIR NOVA VALIDAÇÃO DO QR CODE / CPF NO RETORNO</option>
+                  <option value="false">👆 PERMITIR RETORNO SOMENTE CLICANDO EM "ENTRAR NOVAMENTE"</option>
+                </select>
+              </div>
+            </div>
+          </div>
+      
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="glass rounded-2xl p-5 space-y-3">
+              <h2 class="text-base font-bold text-white uppercase">Criar Novo Evento & Lotes por Data/Hora</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs text-slate-400 mb-1">NOME DO EVENTO *</label>
+                  <input type="text" id="cfg-ev-nome" oninput="forceUpper(this)" placeholder="EX: BAILE SHOW DE BOLA - SÁBADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">LOTAÇÃO MÁXIMA (OPCIONAL)</label>
+                  <input type="number" id="cfg-ev-capacidade" min="0" placeholder="EX: 400" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">INÍCIO DO EVENTO</label>
+                  <input type="datetime-local" id="cfg-ev-inicio" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">TÉRMINO DO EVENTO</label>
+                  <input type="datetime-local" id="cfg-ev-fim" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+                </div>
+              </div>
+      
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-emerald-400 uppercase">Tabela de Lotes (Data/Hora ou Cota Máxima)</span>
+                  <button type="button" onclick="addDynamicLotRow('cfg-dynamic-lots-list')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                    + ADICIONAR LOTE
+                  </button>
+                </div>
+                <div class="grid grid-cols-12 gap-1 text-[9px] text-slate-400 font-bold uppercase px-2">
+                  <span class="col-span-3">Lote</span>
+                  <span class="col-span-2">Valor</span>
+                  <span class="col-span-2">Cota Qtd</span>
+                  <span class="col-span-4">Válido Até</span>
+                  <span class="col-span-1"></span>
+                </div>
+                <div id="cfg-dynamic-lots-list" class="space-y-2"></div>
+                <div class="grid grid-cols-12 gap-2 items-center text-xs pt-1 border-t border-slate-800">
+                  <span class="col-span-4 font-bold text-amber-300">PORTARIA APÓS (R$)</span>
+                  <input type="number" id="cfg-lote4-val" value="50" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold" />
+                  <span class="col-span-5 text-[10px] text-slate-400">Valor após expirar lotes</span>
+                </div>
+              </div>
+      
+              <button onclick="openNewEventFlowWithPendingCheck(true)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
+                + CRIAR E DEFINIR COMO EVENTO OFICIAL ATIVO
+              </button>
+            </div>
+      
+            <div class="space-y-5">
+              <div class="glass rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-bold text-white uppercase">Eventos Cadastrados (Editar Lotes / Ativar)</h2>
+                </div>
+                <div id="cfg-events-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+              </div>
+      
+              <div class="glass rounded-2xl p-5 space-y-3">
+                <h2 class="text-base font-bold text-white uppercase">Pontos de Venda Externos (PDV)</h2>
+                <div class="flex gap-2">
+                  <input type="text" id="cfg-pdv-nome" oninput="forceUpper(this)" placeholder="EX: AZÁRIA PERFUMARIA, DROGACENTRO..." class="upper-input flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+                  <button onclick="addPdvPoint()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs">ADICIONAR</button>
+                </div>
+                <div id="cfg-pdv-list" class="flex flex-wrap gap-2 pt-1"></div>
+      
+                <div class="border-t border-slate-800 pt-3 flex flex-wrap gap-2">
+                  <button onclick="copyRoleLink('porteiro')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Porteiro</button>
+                  <button onclick="copyRoleLink('pdv')" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Ponto de Venda</button>
+                  <button onclick="pcCopyInviteLink()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Público Pré-Cadastro</button>
+                  <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold px-3 py-2 rounded-lg">🎟️ Link "Meu Ingresso" (Bio IG)</button>
+                </div>
+              </div>
+            </div>
+      
+            <div class="glass rounded-2xl p-5 space-y-3 lg:col-span-2">
+              <h2 class="text-base font-bold text-white uppercase">Senhas / PINs de Segurança</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">PIN ADMIN / SUPERVISÃO</label>
+                  <input type="text" id="cfg-pin-admin" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">PIN CELULAR PORTEIRO</label>
+                  <input type="text" id="cfg-pin-porteiro" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">PIN VENDEDOR EXTERNO (PDV)</label>
+                  <input type="text" id="cfg-pin-pdv" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono" />
+                </div>
+              </div>
+              <button onclick="saveSecurityPins()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs">SALVAR NOVOS PINS</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
 
     <!-- MODAL DE EDIÇÃO DE EVENTO & LOTES -->
     <div id="edit-event-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
@@ -1317,100 +1318,100 @@
       </div>
     </div>
 
+    <!-- MODAL LEITOR QR CODE -->
     <div id="scanner-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 overflow-y-auto">
-    <div class="glass max-w-md w-full rounded-2xl p-4 border border-slate-700 space-y-3 my-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-white text-sm uppercase">Validar Entrada / QR Code</h3>
-        <button onclick="closeScannerModal()" class="bg-slate-800 text-slate-300 hover:text-white w-8 h-8 rounded-lg font-bold">✕</button>
+      <div class="glass max-w-md w-full rounded-2xl p-4 border border-slate-700 space-y-3 my-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-white text-sm uppercase">Validar Entrada / QR Code</h3>
+          <button onclick="closeScannerModal()" class="bg-slate-800 text-slate-300 hover:text-white w-8 h-8 rounded-lg font-bold">✕</button>
+        </div>
+      
+        <div id="qr-reader" class="w-full max-h-60 rounded-xl overflow-hidden bg-black"></div>
+      
+        <div id="scanner-pause-banner" class="hidden bg-emerald-500/20 border border-emerald-500/40 rounded-lg py-1.5 px-3 text-center text-[11px] font-bold text-emerald-300">
+          ⏸ Leitura concluída — retornando à portaria...
+        </div>
+      
+        <div class="flex items-center gap-2 w-full">
+          <input type="text" id="manual-code-input" oninput="forceUpper(this)" placeholder="CÓDIGO SB-... OU CPF" class="upper-input min-w-0 flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white" />
+          <button onclick="validateCode(document.getElementById('manual-code-input').value, true)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">VALIDAR</button>
+        </div>
+      
+        <div id="scan-result-box" class="hidden rounded-2xl p-4 text-center space-y-2 border"></div>
       </div>
-    
-      <div id="qr-reader" class="w-full max-h-60 rounded-xl overflow-hidden bg-black"></div>
-    
-      <div id="scanner-pause-banner" class="hidden bg-emerald-500/20 border border-emerald-500/40 rounded-lg py-1.5 px-3 text-center text-[11px] font-bold text-emerald-300">
-        ⏸ Leitura concluída — retornando à portaria...
-      </div>
-    
-      <div class="flex items-center gap-2 w-full">
-        <input type="text" id="manual-code-input" oninput="forceUpper(this)" placeholder="CÓDIGO SB-... OU CPF" class="upper-input min-w-0 flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white" />
-        <button onclick="validateCode(document.getElementById('manual-code-input').value, true)" class="shrink-0 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">VALIDAR</button>
-      </div>
-    
-      <div id="scan-result-box" class="hidden rounded-2xl p-4 text-center space-y-2 border"></div>
     </div>
 
-  </div>
-
+    <!-- MODAL EDIÇÃO DE CLIENTE -->
     <div id="edit-client-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <div class="glass max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3 my-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-white text-base uppercase">Editar Cadastro & Restrição</h3>
-        <button onclick="document.getElementById('edit-client-modal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
-      </div>
-      <input type="hidden" id="edit-c-cpf" />
-      <div class="grid grid-cols-3 gap-2">
-        <div class="col-span-2">
-          <label class="block text-xs text-slate-400 mb-1">NOME COMPLETO</label>
-          <input type="text" id="edit-c-nome" oninput="forceUpper(this)" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+      <div class="glass max-w-md w-full rounded-2xl p-5 border border-slate-700 space-y-3 my-auto">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-white text-base uppercase">Editar Cadastro & Restrição</h3>
+          <button onclick="document.getElementById('edit-client-modal').classList.add('hidden')" class="text-slate-400 hover:text-white">✕</button>
         </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">GÊNERO</label>
-          <select id="edit-c-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white font-bold">
-            <option value="">NÃO INF.</option>
-            <option value="MASCULINO">MASCULINO</option>
-            <option value="FEMININO">FEMININO</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">TELEFONE / WHATSAPP</label>
-        <input type="text" id="edit-c-telefone" oninput="maskPhone(this)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-      </div>
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">ENDEREÇO</label>
-        <input type="text" id="edit-c-endereco" oninput="forceUpper(this)" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
-      </div>
-    
-            <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 space-y-1">
-        <label class="block text-[11px] font-bold text-amber-300 uppercase">🔒 Observações Privadas (Visível Apenas para Admin)</label>
-        <textarea id="edit-c-obs" rows="2" oninput="forceUpper(this)" placeholder="ANOTAÇÕES INTERNAS SOBRE ESTE CLIENTE..." class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-amber-100"></textarea>
-      </div>
-    
-      <div class="bg-rose-950/40 border border-rose-500/30 rounded-xl p-3.5 space-y-2.5">
-        <label class="flex items-center gap-2 text-xs font-bold text-rose-300 cursor-pointer">
-          <input type="checkbox" id="edit-c-restrito" onchange="toggleRestrictionFields()" class="rounded" />
-          APLICAR RESTRIÇÃO DE ACESSO NA PORTARIA
-        </label>
-    
-        <div id="edit-restriction-details" class="space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] text-rose-200 uppercase mb-1">DATA DO REGISTRO *</label>
-              <input type="date" id="edit-c-data-rest" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
-            </div>
-            <div>
-              <label class="block text-[10px] text-rose-200 uppercase mb-1">PRAZO (EM MESES) *</label>
-              <select id="edit-c-meses" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
-                <option value="1">1 MÊS</option>
-                <option value="2">2 MESES</option>
-                <option value="3">3 MESES</option>
-                <option value="6">6 MESES</option>
-                <option value="12">12 MESES (1 ANO)</option>
-                <option value="24">24 MESES (2 ANOS)</option>
-                <option value="0">INDETERMINADO / PERMANENTE</option>
-              </select>
-            </div>
+        <input type="hidden" id="edit-c-cpf" />
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">NOME COMPLETO</label>
+            <input type="text" id="edit-c-nome" oninput="forceUpper(this)" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
           </div>
           <div>
-            <label class="block text-[10px] text-rose-200 uppercase mb-1">MOTIVO OBRIGATÓRIO DA RESTRIÇÃO *</label>
-            <input type="text" id="edit-c-motivo" oninput="forceUpper(this)" placeholder="DESCREVA O MOTIVO DA RESTRIÇÃO..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+            <label class="block text-xs text-slate-400 mb-1">GÊNERO</label>
+            <select id="edit-c-genero" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white font-bold">
+              <option value="">NÃO INF.</option>
+              <option value="MASCULINO">MASCULINO</option>
+              <option value="FEMININO">FEMININO</option>
+            </select>
           </div>
         </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">TELEFONE / WHATSAPP</label>
+          <input type="text" id="edit-c-telefone" oninput="maskPhone(this)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ENDEREÇO</label>
+          <input type="text" id="edit-c-endereco" oninput="forceUpper(this)" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+      
+        <div class="bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 space-y-1">
+          <label class="block text-[11px] font-bold text-amber-300 uppercase">🔒 Observações Privadas (Visível Apenas para Admin)</label>
+          <textarea id="edit-c-obs" rows="2" oninput="forceUpper(this)" placeholder="ANOTAÇÕES INTERNAS SOBRE ESTE CLIENTE..." class="upper-input w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-amber-100"></textarea>
+        </div>
+      
+        <div class="bg-rose-950/40 border border-rose-500/30 rounded-xl p-3.5 space-y-2.5">
+          <label class="flex items-center gap-2 text-xs font-bold text-rose-300 cursor-pointer">
+            <input type="checkbox" id="edit-c-restrito" onchange="toggleRestrictionFields()" class="rounded" />
+            APLICAR RESTRIÇÃO DE ACESSO NA PORTARIA
+          </label>
+      
+          <div id="edit-restriction-details" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-rose-200 uppercase mb-1">DATA DO REGISTRO *</label>
+                <input type="date" id="edit-c-data-rest" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-rose-200 uppercase mb-1">PRAZO (EM MESES) *</label>
+                <select id="edit-c-meses" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold">
+                  <option value="1">1 MÊS</option>
+                  <option value="2">2 MESES</option>
+                  <option value="3">3 MESES</option>
+                  <option value="6">6 MESES</option>
+                  <option value="12">12 MESES (1 ANO)</option>
+                  <option value="24">24 MESES (2 ANOS)</option>
+                  <option value="0">INDETERMINADO / PERMANENTE</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-rose-200 uppercase mb-1">MOTIVO OBRIGATÓRIO DA RESTRIÇÃO *</label>
+              <input type="text" id="edit-c-motivo" oninput="forceUpper(this)" placeholder="DESCREVA O MOTIVO DA RESTRIÇÃO..." class="upper-input w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+        </div>
+      
+        <button onclick="saveClientEdit()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">SALVAR ALTERAÇÕES</button>
       </div>
-    
-      <button onclick="saveClientEdit()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">SALVAR ALTERAÇÕES</button>
     </div>
-
-  </div>
 
     <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -1614,7 +1615,7 @@
 
     function isValidCPF(cpf) {
       const d = cleanDigits(cpf);
-      if (d.length !== 11 || /^(\d){10}$/.test(d)) return false;
+      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
       let sum = 0;
       for (let i = 0; i < 9; i++) sum += parseInt(d[i]) * (10 - i);
       let rev = 11 - (sum % 11);
@@ -2811,12 +2812,8 @@
       if (!phoneDigits.startsWith('55')) phoneDigits = '55' + phoneDigits;
 
       const baseUrl = window.location.href.split('?')[0];
-      const linksTxt = generatedList.map(g => `• *${g.label}:*
-${baseUrl}?ingresso=${g.codigo}`).join('
-
-');
-      const valTxt = validadeEntrada ? `
-⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${validadeEntrada.replace('T', ' ')}` : '';
+      const linksTxt = generatedList.map(g => `• *${g.label}:*\n${baseUrl}?ingresso=${g.codigo}`).join('\n\n');
+      const valTxt = validadeEntrada ? `\n⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${validadeEntrada.replace('T', ' ')}` : '';
       const msg = [
         `*${toUpperClean(ev?.nome || 'SHOW DE BOLA EVENTOS')} — ${generatedList.length} INGRESSOS CONFIRMADOS!* 🎟️`,
         `🏷️ *CATEGORIA/LOTE:* ${toUpperClean(setor)}${valTxt}`,
@@ -2826,8 +2823,7 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
         '⚠️ *IMPORTANTE:* Encaminhe cada link marcado como *CADASTRO PENDENTE* ao respectivo acompanhante para preencher CPF, Nome e Selfie antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.',
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('
-');
+      ].join('\n');
 
       window.open(`https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -2950,8 +2946,7 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
       const baseUrl = window.location.href.split('?')[0];
       const ticketLink = `${baseUrl}?ingresso=${ticket.codigo}`;
       const statusTxt = ticket.cadastroPendente ? '⚠️ *CADASTRO PENDENTE* — PREENCHA SEUS DADOS E SELFIE NO LINK ABAIXO:' : '📲 *ACESSE SEU QR CODE COM FOTO:*';
-      const valTxt = ticket.validadeEntrada ? `
-⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${ticket.validadeEntrada.replace('T', ' ')}` : '';
+      const valTxt = ticket.validadeEntrada ? `\n⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${ticket.validadeEntrada.replace('T', ' ')}` : '';
       const msg = [
         `OLÁ *${toUpperClean(ticket.nome)}*! SEU INGRESSO PARA *${toUpperClean(ev.nome || 'SHOW DE BOLA EVENTOS')}* ESTÁ CONFIRMADO!`,
         '',
@@ -2960,8 +2955,7 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
         `${statusTxt} ${ticketLink}`,
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('
-');
+      ].join('\n');
       const waUrl = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank');
     }
@@ -3142,16 +3136,12 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
       }
 
       if (newStatus === 'saiu') {
-        const ok = confirm(`CONFIRMAR CHECKOUT FINAL (SAÍDA DEFINITIVA) DE ${toUpperClean(ticket.nome)}?
-
-O INGRESSO SERÁ ENCERRADO E NÃO PODERÁ MAIS ENTRAR.`);
+        const ok = confirm(`CONFIRMAR CHECKOUT FINAL (SAÍDA DEFINITIVA) DE ${toUpperClean(ticket.nome)}?\n\nO INGRESSO SERÁ ENCERRADO E NÃO PODERÁ MAIS ENTRAR.`);
         if (!ok) return;
       }
 
       if (newStatus === 'nao_compareceu') {
-        const ok = confirm(`REGISTRAR QUE ${toUpperClean(ticket.nome)} PAGOU MAS NÃO COMPARECEU AO EVENTO?
-
-O VALOR CONTINUARÁ CONTABILIZADO NO CAIXA.`);
+        const ok = confirm(`REGISTRAR QUE ${toUpperClean(ticket.nome)} PAGOU MAS NÃO COMPARECEU AO EVENTO?\n\nO VALOR CONTINUARÁ CONTABILIZADO NO CAIXA.`);
         if (!ok) return;
       }
 
@@ -3200,9 +3190,7 @@ O VALOR CONTINUARÁ CONTABILIZADO NO CAIXA.`);
     async function deleteTicketAdmin(codigo) {
       const ticket = window.state.tickets.find(t => t.codigo === codigo);
       if (!ticket) return;
-      const ok = confirm(`EXCLUIR DEFINITIVAMENTE O INGRESSO ${codigo} (${toUpperClean(ticket.nome)})?
-
-Use esta opção apenas para testes ou emissão feita por engano (abate do caixa).`);
+      const ok = confirm(`EXCLUIR DEFINITIVAMENTE O INGRESSO ${codigo} (${toUpperClean(ticket.nome)})?\n\nUse esta opção apenas para testes ou emissão feita por engano (abate do caixa).`);
       if (!ok) return;
       await window.dbOps.deleteDoc(window.dbOps.doc(window.dbOps.db, 'sb_tickets', codigo));
     }
@@ -3216,9 +3204,7 @@ Use esta opção apenas para testes ou emissão feita por engano (abate do caixa
         await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_tickets', t.codigo), { status: 'saiu', saidaHora: now });
       }
 
-      const shouldInactivate = confirm(`CHECKOUT CONCLUÍDO PARA ${presentes.length} CONVIDADO(S).
-
-DESEJA INATIVAR (ENCERRAR) ESTE EVENTO AGORA? (ELE PERMANECERÁ SALVO PARA CONSULTAS E RELATÓRIOS COMPARATIVOS)`);
+      const shouldInactivate = confirm(`CHECKOUT CONCLUÍDO PARA ${presentes.length} CONVIDADO(S).\n\nDESEJA INATIVAR (ENCERRAR) ESTE EVENTO AGORA? (ELE PERMANECERÁ SALVO PARA CONSULTAS E RELATÓRIOS COMPARATIVOS)`);
       if (shouldInactivate) {
         await toggleEventActiveStatus(window.state.activeEventId, false);
       }
@@ -3397,14 +3383,9 @@ DESEJA INATIVAR (ENCERRAR) ESTE EVENTO AGORA? (ELE PERMANECERÁ SALVO PARA CONSU
       await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), { status: 'aprovado' });
 
       const baseUrl = window.location.href.split('?')[0];
-      const linksTxt = generatedList.map(g => `• *${g.label}:*
-${baseUrl}?ingresso=${g.codigo}`).join('
-
-');
+      const linksTxt = generatedList.map(g => `• *${g.label}:*\n${baseUrl}?ingresso=${g.codigo}`).join('\n\n');
       const warningTxt = qtd > 1
-        ? '
-
-⚠️ *IMPORTANTE:* Encaminhe cada link acima para o respectivo acompanhante. Os ingressos marcados como *CADASTRO PENDENTE* exigem preenchimento de CPF, Nome e Selfie pelo próprio link antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.'
+        ? '\n\n⚠️ *IMPORTANTE:* Encaminhe cada link acima para o respectivo acompanhante. Os ingressos marcados como *CADASTRO PENDENTE* exigem preenchimento de CPF, Nome e Selfie pelo próprio link antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.'
         : '';
       const msg = [
         '*SHOW DE BOLA EVENTOS — INGRESSOS LIBERADOS!* 🎟️',
@@ -3413,8 +3394,7 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
         linksTxt + warningTxt,
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('
-');
+      ].join('\n');
 
       let phoneDigits = cleanDigits(order.telefone);
       if (!phoneDigits.startsWith('55')) phoneDigits = '55' + phoneDigits;
@@ -4117,15 +4097,13 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
       const evMap = {};
       window.state.events.forEach(e => { evMap[e.id] = toUpperClean(e.nome); });
 
-      let csv = 'EVENTO;CODIGO;NOME;GENERO;CPF;PONTO_DE_VENDA;LOTE;VALOR;PAGAMENTO;DATA_EMISSAO;HORA_ENTRADA;STATUS;FREQUENCIA_HISTORICA;RESTRICAO
-';
+      let csv = 'EVENTO;CODIGO;NOME;GENERO;CPF;PONTO_DE_VENDA;LOTE;VALOR;PAGAMENTO;DATA_EMISSAO;HORA_ENTRADA;STATUS;FREQUENCIA_HISTORICA;RESTRICAO\n';
       rows.forEach(t => {
         const cli = window.state.clients[t.cpf] || {};
         const gen = toUpperClean(t.genero || cli.genero || '');
-        csv += `"${evMap[t.eventId] || ''}";${t.codigo};"${toUpperClean(t.nome)}";"${gen}";${t.cpf ? formatCPF(t.cpf) : 'PENDENTE'};"${toUpperClean(t.origem)}";${toUpperClean(t.setor)};${Number(t.valor).toFixed(2)};${toUpperClean(t.pagamento)};"${t.emissao || ''}";"${t.entradaHora || ''}";${toUpperClean(t.cadastroPendente ? 'PENDENTE' : t.status)};${cli.frequencia || 0};${cli.restrito ? 'SIM' : 'NAO'}
-`;
+        csv += `"${evMap[t.eventId] || ''}";${t.codigo};"${toUpperClean(t.nome)}";"${gen}";${t.cpf ? formatCPF(t.cpf) : 'PENDENTE'};"${toUpperClean(t.origem)}";${toUpperClean(t.setor)};${Number(t.valor).toFixed(2)};${toUpperClean(t.pagamento)};"${t.emissao || ''}";"${t.entradaHora || ''}";${toUpperClean(t.cadastroPendente ? 'PENDENTE' : t.status)};${cli.frequencia || 0};${cli.restrito ? 'SIM' : 'NAO'}\n`;
       });
-      const blob = new Blob(["﻿" + csv], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `relatorio-completo-show-de-bola.csv`;
@@ -4855,11 +4833,7 @@ ${baseUrl}?ingresso=${g.codigo}`).join('
       if (g.status === 'aprovado') {
         msg = `Olá *${g.nome}*! ✅ Seu pré-cadastro no *Show de Bola Eventos* foi *APROVADO*! Seu acesso já está agilizado em nosso sistema.`;
       } else if (g.status === 'reprovado') {
-        msg = `Olá *${g.nome}*! ⚠️ Precisamos de um ajuste no seu pré-cadastro do *Show de Bola Eventos*.
-
-*Motivo:* ${g.rejectionReason}
-
-Acesse o link para atualizar sua foto/dados: ${linkEdit}`;
+        msg = `Olá *${g.nome}*! ⚠️ Precisamos de um ajuste no seu pré-cadastro do *Show de Bola Eventos*.\n\n*Motivo:* ${g.rejectionReason}\n\nAcesse o link para atualizar sua foto/dados: ${linkEdit}`;
       } else {
         msg = `Olá *${g.nome}*! Recebemos seu pré-cadastro no *Show de Bola Eventos* (Protocolo ${g.protocolo}). Em breve confirmaremos a aprovação!`;
       }
