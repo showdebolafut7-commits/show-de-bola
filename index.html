@@ -81,27 +81,31 @@
 
   </div>
 
+    <!-- ÁREA DE IMPRESSÃO TÉRMICA 80MM (INGRESSOS E FECHAMENTO Z) -->
     <div id="print-area">
-    <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-      <strong style="font-size:15px;">SHOW DE BOLA EVENTOS</strong><br/>
-      <span id="p-evento" style="font-size:12px; font-weight:bold;"></span><br/>
-      <span id="p-data-evento" style="font-size:10px;"></span>
-    </div>
-    <div style="margin-bottom:6px; font-size:11px;">
-      <strong>PORTADOR:</strong> <span id="p-nome"></span><br/>
-      <strong>CPF:</strong> <span id="p-cpf"></span><br/>
-      <strong>LOTE/SETOR:</strong> <span id="p-setor"></span> | <strong>VALOR:</strong> <span id="p-valor"></span><br/>
-      <span id="p-validade-linha" style="display:none; font-weight:bold;"></span>
-      <strong>ORIGEM:</strong> <span id="p-origem"></span><br/>
-      <strong>EMISSÃO:</strong> <span id="p-emissao"></span>
-    </div>
-    <div id="p-qrcode" style="display:flex; justify-content:center; margin:8px 0;"></div>
-    <div style="text-align:center; font-weight:bold; font-size:13px; letter-spacing:1px;" id="p-codigo"></div>
-    <div style="text-align:center; font-size:9px; border-top:1px dashed #000; margin-top:6px; padding-top:4px;">
-      APRESENTE ESTE INGRESSO E DOCUMENTO COM FOTO NA PORTARIA.<br/>USO INDIVIDUAL E INTRANSFERÍVEL.
-    </div>
+      <div id="print-ticket-view">
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong style="font-size:15px;">SHOW DE BOLA EVENTOS</strong><br/>
+          <span id="p-evento" style="font-size:12px; font-weight:bold;"></span><br/>
+          <span id="p-data-evento" style="font-size:10px;"></span>
+        </div>
+        <div style="margin-bottom:6px; font-size:11px;">
+          <strong>PORTADOR:</strong> <span id="p-nome"></span><br/>
+          <strong>CPF:</strong> <span id="p-cpf"></span><br/>
+          <strong>LOTE/SETOR:</strong> <span id="p-setor"></span> | <strong>VALOR:</strong> <span id="p-valor"></span><br/>
+          <span id="p-validade-linha" style="display:none; font-weight:bold;"></span>
+          <strong>ORIGEM:</strong> <span id="p-origem"></span><br/>
+          <strong>EMISSÃO:</strong> <span id="p-emissao"></span>
+        </div>
+        <div id="p-qrcode" style="display:flex; justify-content:center; margin:8px 0;"></div>
+        <div style="text-align:center; font-weight:bold; font-size:13px; letter-spacing:1px;" id="p-codigo"></div>
+        <div style="text-align:center; font-size:9px; border-top:1px dashed #000; margin-top:6px; padding-top:4px;">
+          APRESENTE ESTE INGRESSO E DOCUMENTO COM FOTO NA PORTARIA.<br/>USO INDIVIDUAL E INTRANSFERÍVEL.
+        </div>
+      </div>
 
-  </div>
+      <div id="print-closure-view" style="display:none; font-size:11px;"></div>
+    </div>
 
     <div id="login-screen" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
     <div class="glass max-w-md w-full rounded-2xl p-6 shadow-2xl border border-slate-700">
@@ -147,6 +151,31 @@
 
   </div>
 
+    <!-- PORTAL PÚBLICO: MEU INGRESSO (?modo=meuingresso) -->
+    <div id="public-meuingresso-screen" class="hidden min-h-screen bg-slate-950 p-4 pb-16">
+      <div class="max-w-md mx-auto space-y-4 fade-in pt-4">
+        <div class="glass rounded-2xl p-5 border border-emerald-500/30 text-center space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-extrabold uppercase">2ª VIA & CONSULTA RÁPIDA</span>
+          <h1 class="text-xl font-extrabold text-white">MEUS INGRESSOS</h1>
+          <p class="text-xs text-slate-400">Digite seu CPF para localizar todos os seus ingressos emitidos no <strong class="text-white">Show de Bola Eventos</strong>.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <label class="block text-xs font-bold text-slate-300 uppercase">Informe seu CPF *</label>
+          <input type="text" id="mi-cpf-input" maxlength="14" inputmode="numeric"
+            oninput="this.value = formatCPF(this.value)"
+            onkeydown="if(event.key==='Enter') searchMyTickets()"
+            placeholder="000.000.000-00"
+            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3.5 text-center text-lg font-mono tracking-wider text-white focus:outline-none focus:border-emerald-500" />
+          <button onclick="searchMyTickets()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg">
+            🔍 BUSCAR MEUS INGRESSOS
+          </button>
+        </div>
+
+        <div id="mi-results-container" class="space-y-3"></div>
+      </div>
+    </div>
+
     <div id="public-autocadastro-screen" class="hidden min-h-screen bg-slate-950 p-4 pb-16">
     <div class="max-w-lg mx-auto">
       <div class="glass rounded-2xl p-5 mb-4 border border-emerald-500/30 text-center">
@@ -154,9 +183,6 @@
         <h1 class="text-xl font-extrabold text-white">SHOW DE BOLA EVENTOS</h1>
         <p id="pub-evento-nome" class="text-sm text-emerald-300 font-semibold mt-1"></p>
         <p id="pub-lote-info" class="text-xs text-amber-300 font-bold mt-1"></p>
-        <div id="pub-pagbank-badge" class="hidden mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300 text-[11px] font-bold">
-          💳 PAGAMENTO ONLINE AUTOMÁTICO (PIX, CARTÃO OU BOLETO)
-        </div>
       </div>
     
       <div id="pub-blocked-box" class="hidden glass rounded-2xl p-6 text-center border border-rose-500/40 space-y-2">
@@ -204,7 +230,6 @@
             </select>
             <input type="text" id="pub-tel-1" oninput="maskPhone(this)" placeholder="WHATSAPP (16) 99999-9999 *" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
           </div>
-          <input type="email" id="pub-email-1" placeholder="SEU E-MAIL (OPCIONAL P/ RECIBO)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white" />
           <div class="flex items-center justify-between gap-2 pt-1">
             <label class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
               📸 TIRAR / ESCOLHER SUA SELFIE OBRIGATÓRIA *
@@ -214,7 +239,7 @@
           </div>
         </div>
     
-        <button id="btn-submit-public-order" onclick="submitPublicOrder()" class="w-full bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl shadow-lg">
+        <button onclick="submitPublicOrder()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl shadow-lg">
           ENVIAR PEDIDO PARA VALIDAÇÃO
         </button>
       </div>
@@ -564,10 +589,6 @@
         </div>
     
         <div class="flex flex-wrap items-center gap-2">
-          <button id="header-pagbank-btn" onclick="togglePagBankOnline()" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg border transition">
-            💳 PagBank: DESLIGADO
-          </button>
-
           <button id="header-mobile-auth-btn" onclick="toggleMobileAccess()" class="hidden text-[11px] font-bold px-3 py-1.5 rounded-lg border transition">
             📱 Celulares: LIBERADOS
           </button>
@@ -606,10 +627,33 @@
           <span>⚠️ ESTE EVENTO ESTÁ ENCERRADO / INATIVO (MODO CONSULTA).</span>
           <button onclick="reactivateCurrentEvent()" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg text-[11px] font-bold">REATIVAR EVENTO</button>
         </div>
+
+        <div id="expired-lots-banner" class="hidden bg-rose-950/85 border border-rose-500/50 rounded-xl p-3.5 text-xs text-rose-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-0.5">
+            <div class="font-extrabold text-rose-300">⏰ TODOS OS LOTES DESTE EVENTO EXPIRARAM OU ESGOTARAM — CELULARES BLOQUEADOS AUTOMATICAMENTE</div>
+            <p class="text-[11px] text-rose-200">Não há nenhum lote vigente no momento. Crie um novo evento ou atualize a validade/cota dos lotes para liberar as vendas e celulares.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openEditEventLotsModal(window.state.activeEventId)" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">✏️ EDITAR LOTES</button>
+            <button onclick="openNewEventFlowWithPendingCheck()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-lg text-[11px] font-bold">+ CRIAR NOVO EVENTO</button>
+          </div>
+        </div>
     
         <div id="portaria-rules-strip" class="bg-slate-900/90 border border-slate-800 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
           <span>📱 <strong>Regra Celular Porteiro (1ª Entrada):</strong> <span id="strip-rule-first" class="text-emerald-400 font-bold"></span></span>
           <span>🔄 <strong>Retorno Saída Temp.:</strong> <span id="strip-rule-temp" class="text-amber-300 font-bold"></span></span>
+        </div>
+
+        <!-- BARRA DE LOTAÇÃO MÁXIMA DA CASA -->
+        <div id="capacity-bar-card" class="hidden glass rounded-xl p-3.5 border border-slate-800 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-white uppercase">🏠 Lotação Atual da Casa</span>
+            <span id="capacity-status-text" class="font-extrabold text-emerald-400">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="capacity-progress-fill" class="h-full bg-emerald-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div id="capacity-alert-msg" class="hidden text-[11px] font-extrabold text-rose-300"></div>
         </div>
     
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -644,6 +688,7 @@
               <option value="aguardando">AGUARDANDO ENTRADA</option>
               <option value="presente">PRESENTES NA CASA</option>
               <option value="temporaria">SAÍDA TEMPORÁRIA</option>
+              <option value="temporaria_excedida">⏰ SAÍDA TEMP. &gt; 30 MIN</option>
               <option value="saiu">CHECKOUT FINAL</option>
               <option value="nao_compareceu">NÃO COMPARECEU</option>
               <option value="estorno_pendente">ESTORNO PENDENTE</option>
@@ -692,8 +737,8 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">TELEFONE / WHATSAPP *</label>
-                <input type="text" id="pdv-telefone" maxlength="15" oninput="maskPhone(this)" placeholder="(16) 99999-9999" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+                <label class="block text-xs font-semibold text-slate-300 mb-1">TELEFONE / WHATSAPP * <span class="text-[10px] text-emerald-400 font-normal">(Busca rápida)</span></label>
+                <input type="text" id="pdv-telefone" maxlength="15" oninput="onPdvPhoneInput(this)" placeholder="(16) 99999-9999" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
               </div>
             </div>
     
@@ -803,12 +848,17 @@
                         <section id="tab-online" class="tab-section hidden space-y-4">
         <div class="glass rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-white uppercase">Pedidos Online Recebidos pelo Link WhatsApp / PagBank</h2>
-            <p class="text-xs text-slate-400">Com PagBank ligado, os pedidos pagos são liberados automaticamente. Você também pode verificar o status ou aprovar manualmente.</p>
+            <h2 class="text-base font-bold text-white uppercase">Pedidos Online Recebidos pelo Link WhatsApp</h2>
+            <p class="text-xs text-slate-400">Ao confirmar pagamento, o titular recebe 1 link já liberado e os demais links com <strong>CADASTRO PENDENTE</strong> para enviar aos acompanhantes.</p>
           </div>
-          <button onclick="copyAutoCadastroLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
-            🔗 COPIAR LINK DE COMPRA ONLINE
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3.5 py-2.5 rounded-xl">
+              🎟️ LINK "MEU INGRESSO" (2ª VIA)
+            </button>
+            <button onclick="copyAutoCadastroLink()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+              🔗 COPIAR LINK DE COMPRA ONLINE
+            </button>
+          </div>
         </div>
         <div id="online-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
@@ -931,9 +981,14 @@
     
                         <section id="tab-relatorios" class="tab-section hidden space-y-5">
                 <div class="glass rounded-2xl p-5 space-y-4">
-          <div class="border-b border-slate-800 pb-3">
-            <h2 class="text-base font-bold text-white uppercase">Comparativo Histórico de Eventos (Ativos e Inativos)</h2>
-            <p class="text-xs text-slate-400">Compare público presente, não comparecimentos, estornos e faturamento líquido entre todos os eventos.</p>
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h2 class="text-base font-bold text-white uppercase">Comparativo Histórico de Eventos (Ativos e Inativos)</h2>
+              <p class="text-xs text-slate-400">Compare público presente, não comparecimentos, estornos e faturamento líquido entre todos os eventos.</p>
+            </div>
+            <button onclick="printEventClosureZ()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-lg">
+              🖨️ IMPRIMIR FECHAMENTO DO EVENTO (80MM)
+            </button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-300">
@@ -1040,29 +1095,14 @@
       </section>
     
                         <section id="tab-config" class="tab-section hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="glass rounded-2xl p-5 border border-sky-500/40 flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1 flex-1 min-w-[200px]">
-              <div class="flex items-center gap-2">
-                <h2 class="text-base font-bold text-white uppercase">💳 Pagamento Online Automático (PagBank)</h2>
-                <span id="cfg-pagbank-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-400">DESLIGADO</span>
-              </div>
-              <p class="text-xs text-slate-400">Quando <strong>LIGADO</strong>, o link de Compra Online cobra automaticamente via PagBank (PIX, Cartão ou Boleto) e libera os ingressos sem aprovação manual.</p>
-            </div>
-            <button id="cfg-pagbank-toggle-btn" onclick="togglePagBankOnline()" class="px-5 py-3 rounded-xl font-extrabold text-xs uppercase shadow-lg transition">
-              LIGAR PAGBANK ONLINE
-            </button>
+        <div class="glass rounded-2xl p-5 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-white uppercase">Controle de Liberação dos Celulares Externos</h2>
+            <p class="text-xs text-slate-400">Autorize ou bloqueie o acesso remoto de Porteiro, Pontos de Venda (PDV) e Auto-Cadastro Online.</p>
           </div>
-
-          <div class="glass rounded-2xl p-5 border border-indigo-500/30 flex flex-wrap items-center justify-between gap-4">
-            <div class="space-y-1 flex-1 min-w-[200px]">
-              <h2 class="text-base font-bold text-white uppercase">📱 Liberação dos Celulares Externos</h2>
-              <p class="text-xs text-slate-400">Autorize ou bloqueie o acesso remoto de Porteiro, Pontos de Venda (PDV) e Auto-Cadastro Online.</p>
-            </div>
-            <button id="cfg-mobile-auth-btn" onclick="toggleMobileAccess()" class="px-5 py-3 rounded-xl font-extrabold text-xs uppercase shadow-lg transition">
-              LIBERAR ACESSO AOS CELULARES
-            </button>
-          </div>
+          <button id="cfg-mobile-auth-btn" onclick="toggleMobileAccess()" class="px-5 py-3 rounded-xl font-extrabold text-xs uppercase shadow-lg transition">
+            LIBERAR ACESSO AOS CELULARES
+          </button>
         </div>
     
         <div class="glass rounded-2xl p-5 border border-emerald-500/30 space-y-3">
@@ -1091,9 +1131,15 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="glass rounded-2xl p-5 space-y-3">
             <h2 class="text-base font-bold text-white uppercase">Criar Novo Evento & Lotes por Data/Hora</h2>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">NOME DO EVENTO *</label>
-              <input type="text" id="cfg-ev-nome" oninput="forceUpper(this)" placeholder="EX: BAILE SHOW DE BOLA - SÁBADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-slate-400 mb-1">NOME DO EVENTO *</label>
+                <input type="text" id="cfg-ev-nome" oninput="forceUpper(this)" placeholder="EX: BAILE SHOW DE BOLA - SÁBADO" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">LOTAÇÃO MÁXIMA (OPCIONAL)</label>
+                <input type="number" id="cfg-ev-capacidade" min="0" placeholder="EX: 400" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold" />
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -1107,38 +1153,38 @@
             </div>
     
             <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
-              <div class="text-xs font-bold text-emerald-400 uppercase">Tabela de Lotes e Horários Limite</div>
-              <div class="grid grid-cols-12 gap-2 items-center text-xs">
-                <span class="col-span-3 font-bold text-slate-300">1º LOTE (R$)</span>
-                <input type="number" id="cfg-lote1-val" value="20" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-bold" />
-                <input type="datetime-local" id="cfg-lote1-ate" title="Válido até data/hora" class="col-span-6 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-400 uppercase">Tabela de Lotes (Data/Hora ou Cota Máxima)</span>
+                <button type="button" onclick="addDynamicLotRow('cfg-dynamic-lots-list')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                  + ADICIONAR LOTE
+                </button>
               </div>
-              <div class="grid grid-cols-12 gap-2 items-center text-xs">
-                <span class="col-span-3 font-bold text-slate-300">2º LOTE (R$)</span>
-                <input type="number" id="cfg-lote2-val" value="30" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-bold" />
-                <input type="datetime-local" id="cfg-lote2-ate" title="Válido até data/hora" class="col-span-6 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" />
+              <div class="grid grid-cols-12 gap-1 text-[9px] text-slate-400 font-bold uppercase px-2">
+                <span class="col-span-3">Lote</span>
+                <span class="col-span-2">Valor</span>
+                <span class="col-span-2">Cota Qtd</span>
+                <span class="col-span-4">Válido Até</span>
+                <span class="col-span-1"></span>
               </div>
-              <div class="grid grid-cols-12 gap-2 items-center text-xs">
-                <span class="col-span-3 font-bold text-slate-300">3º LOTE (R$)</span>
-                <input type="number" id="cfg-lote3-val" value="40" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-bold" />
-                <input type="datetime-local" id="cfg-lote3-ate" title="Válido até data/hora" class="col-span-6 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-white" />
-              </div>
-              <div class="grid grid-cols-12 gap-2 items-center text-xs">
-                <span class="col-span-3 font-bold text-amber-300">ÚNICO APÓS</span>
+              <div id="cfg-dynamic-lots-list" class="space-y-2"></div>
+              <div class="grid grid-cols-12 gap-2 items-center text-xs pt-1 border-t border-slate-800">
+                <span class="col-span-4 font-bold text-amber-300">PORTARIA APÓS (R$)</span>
                 <input type="number" id="cfg-lote4-val" value="50" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold" />
-                <span class="col-span-6 text-[11px] text-slate-400">Valor automático após 3º lote</span>
+                <span class="col-span-5 text-[10px] text-slate-400">Valor após expirar lotes</span>
               </div>
             </div>
     
-            <button onclick="createNewEvent()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
+            <button onclick="openNewEventFlowWithPendingCheck(true)" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
               + CRIAR E DEFINIR COMO EVENTO OFICIAL ATIVO
             </button>
           </div>
     
           <div class="space-y-5">
             <div class="glass rounded-2xl p-5 space-y-3">
-              <h2 class="text-base font-bold text-white uppercase">Eventos Cadastrados (Ativar / Inativar)</h2>
-              <div id="cfg-events-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-white uppercase">Eventos Cadastrados (Editar Lotes / Ativar)</h2>
+              </div>
+              <div id="cfg-events-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
             </div>
     
             <div class="glass rounded-2xl p-5 space-y-3">
@@ -1153,6 +1199,7 @@
                 <button onclick="copyRoleLink('porteiro')" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Porteiro</button>
                 <button onclick="copyRoleLink('pdv')" class="bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Exclusivo Ponto de Venda</button>
                 <button onclick="pcCopyInviteLink()" class="bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-2 rounded-lg">📋 Link Público Pré-Cadastro</button>
+                <button onclick="copyMeuIngressoLink()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold px-3 py-2 rounded-lg">🎟️ Link "Meu Ingresso" (Bio IG)</button>
               </div>
             </div>
           </div>
@@ -1180,6 +1227,95 @@
     </main>
 
   </div>
+
+    <!-- MODAL DE EDIÇÃO DE EVENTO & LOTES -->
+    <div id="edit-event-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+      <div class="glass max-w-xl w-full rounded-2xl p-5 border border-indigo-500/40 space-y-4 my-auto shadow-2xl fade-in">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-extrabold text-white text-base uppercase">✏️ Editar Evento & Validade dos Lotes</h3>
+            <p class="text-[11px] text-slate-400">Adicione, remova ou altere preços, cotas de quantidade e datas limite de cada lote em tempo real.</p>
+          </div>
+          <button onclick="closeEditEventModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+        <input type="hidden" id="edit-ev-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-400 mb-1">NOME DO EVENTO *</label>
+            <input type="text" id="edit-ev-nome" oninput="forceUpper(this)" class="upper-input w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">LOTAÇÃO MÁXIMA</label>
+            <input type="number" id="edit-ev-capacidade" min="0" placeholder="EX: 400" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">INÍCIO DO EVENTO</label>
+            <input type="datetime-local" id="edit-ev-inicio" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">TÉRMINO DO EVENTO</label>
+            <input type="datetime-local" id="edit-ev-fim" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+        </div>
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-400 uppercase">Lotes & Validade (Cota Qtd ou Data/Hora Limite)</span>
+            <button type="button" onclick="addDynamicLotRow('edit-dynamic-lots-list')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">
+              + ADICIONAR LOTE
+            </button>
+          </div>
+          <div class="grid grid-cols-12 gap-1 text-[9px] text-slate-400 font-bold uppercase px-2">
+            <span class="col-span-3">Lote</span>
+            <span class="col-span-2">Valor</span>
+            <span class="col-span-2">Cota Qtd</span>
+            <span class="col-span-4">Válido Até</span>
+            <span class="col-span-1"></span>
+          </div>
+          <div id="edit-dynamic-lots-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          <div class="grid grid-cols-12 gap-2 items-center text-xs pt-2 border-t border-slate-800">
+            <span class="col-span-4 font-bold text-amber-300">PORTARIA APÓS (R$)</span>
+            <input type="number" id="edit-ev-lote4-val" step="0.01" class="col-span-3 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold" />
+            <span class="col-span-5 text-[10px] text-slate-400">Valor após expirar lotes</span>
+          </div>
+        </div>
+        <div class="flex gap-2 justify-end pt-1">
+          <button onclick="closeEditEventModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Cancelar</button>
+          <button onclick="saveEditedEventLots()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white shadow-lg">💾 SALVAR ALTERAÇÕES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE ALERTA: SEM LOTE VÁLIDO & CHECKOUTS PENDENTES -->
+    <div id="lot-alert-modal" class="hidden fixed inset-0 z-[55] modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+      <div class="glass max-w-lg w-full rounded-2xl p-5 border border-amber-500/50 space-y-4 my-auto shadow-2xl fade-in">
+        <div class="flex items-start justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-extrabold uppercase mb-1">⚠️ ATENÇÃO OPERACIONAL</span>
+            <h3 id="lot-alert-title" class="font-extrabold text-white text-base uppercase">Nenhum Lote Válido Ativo!</h3>
+          </div>
+          <button onclick="closeLotAlertModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+
+        <div id="lot-alert-body" class="text-xs text-slate-200 space-y-3 leading-relaxed"></div>
+
+        <div id="lot-alert-pending-box" class="hidden bg-rose-950/70 border border-rose-500/50 rounded-xl p-3.5 space-y-2">
+          <div class="text-xs font-extrabold text-rose-300 uppercase">🚨 Checkouts Pendentes no Evento Encerrado:</div>
+          <p id="lot-alert-pending-summary" class="text-xs text-rose-100"></p>
+          <div id="lot-alert-pending-names" class="max-h-28 overflow-y-auto text-[11px] text-rose-200/90 space-y-1 bg-slate-950/60 p-2 rounded-lg"></div>
+          <button onclick="resolvePendingCheckoutsBeforeNewEvent()" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl text-xs shadow">
+            ✅ DAR CHECKOUT GERAL AGORA E IR CRIAR NOVO EVENTO
+          </button>
+        </div>
+
+        <div id="lot-alert-actions" class="flex flex-wrap gap-2 justify-end pt-1">
+          <button onclick="closeLotAlertModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300">Fechar</button>
+          <button onclick="closeLotAlertModal(); openEditEventLotsModal(window.state.activeEventId)" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white">✏️ Editar Validade dos Lotes</button>
+          <button onclick="goToCreateNewEventWithCheck()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-extrabold text-white shadow-lg">+ Criar Novo Evento</button>
+        </div>
+      </div>
+    </div>
 
     <div id="scanner-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 overflow-y-auto">
     <div class="glass max-w-md w-full rounded-2xl p-4 border border-slate-700 space-y-3 my-auto">
@@ -1302,7 +1438,6 @@
       clients: {},
       tickets: [],
       onlineOrders: [],
-      allOnlineOrders: [],
       preCadastros: [],
       selectedPromoCpfs: new Set(),
       config: {
@@ -1310,7 +1445,6 @@
         pinPorteiro: '2222',
         pinPdv: '3333',
         mobileAuthorized: true,
-        pagbankEnabled: false,
         requireQrFirstEntry: true,
         requireQrTempReturn: true,
         officialEventId: null,
@@ -1322,7 +1456,10 @@
       html5Qr: null,
       scanCooldown: false,
       autoCloseTimer: null,
-      activeStream: null
+      activeStream: null,
+      lastAutoBlockedLotKey: null,
+      startupLotAlertShown: false,
+      capacityAlertShownForEvent: null
     };
     
     function initRealtimeSync() {
@@ -1342,7 +1479,6 @@
         populatePdvSelectors();
         populatePinInputs();
         updateMobileAuthUI();
-        updatePagBankUI();
         updatePortariaRulesUI();
         renderEventSelectors();
         renderAllViews();
@@ -1360,8 +1496,14 @@
           const defaultEv = {
             nome: 'EVENTO INAUGURAL SHOW DE BOLA',
             ativo: true,
+            capacidadeMaxima: 0,
             inicio: new Date().toISOString().slice(0, 16),
             fim: new Date(Date.now() + 6 * 3600 * 1000).toISOString().slice(0, 16),
+            lotes: [
+              { nome: '1º LOTE', valor: 20, validoAte: '', limiteQtd: 0 },
+              { nome: '2º LOTE', valor: 30, validoAte: '', limiteQtd: 0 },
+              { nome: '3º LOTE', valor: 40, validoAte: '', limiteQtd: 0 }
+            ],
             lote1Val: 20, lote1Ate: '',
             lote2Val: 30, lote2Ate: '',
             lote3Val: 40, lote3Ate: '',
@@ -1384,6 +1526,7 @@
         renderEventSelectors();
         renderAllViews();
         checkUrlModes();
+        checkLotExpirationAndAutoBlock(false);
       });
     
       onSnapshot(collection(db, 'sb_clients'), (snap) => {
@@ -1407,12 +1550,11 @@
         window.state.tickets = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAllViews();
         checkUrlModes();
+        checkLotExpirationAndAutoBlock(false);
       });
     
       onSnapshot(collection(db, 'sb_online_orders'), (snap) => {
-        const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        window.state.allOnlineOrders = all;
-        window.state.onlineOrders = all.filter(o => o.status === 'pendente' || o.status === 'aguardando_pagbank');
+        window.state.onlineOrders = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(o => o.status === 'pendente');
         const badge = document.getElementById('badge-online-count');
         if (window.state.onlineOrders.length > 0) {
           badge.textContent = window.state.onlineOrders.length;
@@ -1440,8 +1582,15 @@
       });
     }
     
-    window.dbOps = { setDoc, doc, getDoc, updateDoc, deleteDoc, db };
+    window.dbOps = { setDoc, doc, updateDoc, deleteDoc, db };
     initRealtimeSync();
+
+    // Atualiza contadores de tempo decorrido na portaria a cada 30 segundos
+    setInterval(() => {
+      if (window.state.role && document.getElementById('tab-portaria') && !document.getElementById('tab-portaria').classList.contains('hidden')) {
+        renderPortariaList();
+      }
+    }, 30000);
 
   </script>
 
@@ -1465,7 +1614,7 @@
 
     function isValidCPF(cpf) {
       const d = cleanDigits(cpf);
-      if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+      if (d.length !== 11 || /^(\d){10}$/.test(d)) return false;
       let sum = 0;
       for (let i = 0; i < 9; i++) sum += parseInt(d[i]) * (10 - i);
       let rev = 11 - (sum % 11);
@@ -1491,19 +1640,302 @@
       return d.toISOString().slice(0, 10);
     }
 
+    // =========================================================
+    // GESTÃO DINÂMICA DE LOTES (DATA/HORA + COTA DE QUANTIDADE)
+    // =========================================================
+    function getNormalizedEventLots(ev) {
+      if (!ev) return [];
+      if (Array.isArray(ev.lotes) && ev.lotes.length > 0) {
+        return ev.lotes.map((l, idx) => ({
+          nome: toUpperClean(l.nome || `${idx + 1}º LOTE`),
+          valor: Number(l.valor ?? 0),
+          validoAte: l.validoAte || '',
+          limiteQtd: parseInt(l.limiteQtd) || 0
+        }));
+      }
+      const legacy = [];
+      if (ev.lote1Val !== undefined || ev.lote1Ate) legacy.push({ nome: '1º LOTE', valor: Number(ev.lote1Val ?? 20), validoAte: ev.lote1Ate || '', limiteQtd: 0 });
+      if (ev.lote2Val !== undefined || ev.lote2Ate) legacy.push({ nome: '2º LOTE', valor: Number(ev.lote2Val ?? 30), validoAte: ev.lote2Ate || '', limiteQtd: 0 });
+      if (ev.lote3Val !== undefined || ev.lote3Ate) legacy.push({ nome: '3º LOTE', valor: Number(ev.lote3Val ?? 40), validoAte: ev.lote3Ate || '', limiteQtd: 0 });
+      return legacy.length > 0 ? legacy : [{ nome: '1º LOTE', valor: 20, validoAte: '', limiteQtd: 0 }];
+    }
+
+    function addDynamicLotRow(containerId, lotData = null) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const nextNum = container.children.length + 1;
+      const nome = lotData ? toUpperClean(lotData.nome) : `${nextNum}º LOTE`;
+      const valor = lotData && lotData.valor !== undefined ? lotData.valor : (nextNum * 10 + 10);
+      const limiteQtd = lotData && lotData.limiteQtd ? lotData.limiteQtd : '';
+      const validoAte = lotData ? (lotData.validoAte || '') : '';
+
+      const row = document.createElement('div');
+      row.className = 'lot-row-item grid grid-cols-12 gap-1.5 items-center text-xs bg-slate-950/70 p-2 rounded-lg border border-slate-800';
+      row.innerHTML = `
+        <input type="text" oninput="forceUpper(this)" value="${nome}" placeholder="NOME LOTE" class="lot-nome upper-input col-span-3 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white font-bold text-[11px]" />
+        <input type="number" value="${valor}" step="0.01" placeholder="R$" class="lot-valor col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-emerald-300 font-bold text-[11px]" />
+        <input type="number" value="${limiteQtd}" min="0" placeholder="Qtd (0=∞)" title="Limite máximo de ingressos neste lote (0 = ilimitado)" class="lot-limite col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1.5 text-indigo-300 font-bold text-[11px]" />
+        <input type="datetime-local" value="${validoAte}" title="Válido até data/hora" class="lot-validade col-span-4 bg-slate-900 border border-slate-700 rounded-lg px-1.5 py-1.5 text-[10px] text-white" />
+        <button type="button" onclick="removeDynamicLotRow(this, '${containerId}')" class="col-span-1 text-rose-400 hover:text-rose-300 font-extrabold text-center text-sm" title="Remover lote">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeDynamicLotRow(btn, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      if (container.children.length <= 1) {
+        return alert('O EVENTO PRECISA TER PELO MENOS 1 LOTE CADASTRADO.');
+      }
+      btn.closest('.lot-row-item').remove();
+    }
+
+    function readDynamicLotsFromContainer(containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return [];
+      const rows = Array.from(container.querySelectorAll('.lot-row-item'));
+      return rows.map((row, idx) => ({
+        nome: toUpperClean(row.querySelector('.lot-nome')?.value) || `${idx + 1}º LOTE`,
+        valor: parseFloat(row.querySelector('.lot-valor')?.value) || 0,
+        limiteQtd: parseInt(row.querySelector('.lot-limite')?.value) || 0,
+        validoAte: row.querySelector('.lot-validade')?.value || ''
+      }));
+    }
+
+    function initDefaultCreateLots() {
+      const container = document.getElementById('cfg-dynamic-lots-list');
+      if (!container || container.children.length > 0) return;
+      addDynamicLotRow('cfg-dynamic-lots-list', { nome: '1º LOTE', valor: 20, limiteQtd: 0, validoAte: '' });
+      addDynamicLotRow('cfg-dynamic-lots-list', { nome: '2º LOTE', valor: 30, limiteQtd: 0, validoAte: '' });
+      addDynamicLotRow('cfg-dynamic-lots-list', { nome: '3º LOTE', valor: 40, limiteQtd: 0, validoAte: '' });
+    }
+
     function getCurrentLotForEvent(ev) {
-      if (!ev) return { label: 'LOTE PADRÃO', price: 20 };
+      if (!ev) return { label: 'SEM LOTE ATIVO', price: 0, expired: true, validUntil: '' };
       const now = new Date();
-      const l1Val = Number(ev.lote1Val ?? 20);
-      const l2Val = Number(ev.lote2Val ?? 30);
-      const l3Val = Number(ev.lote3Val ?? 40);
+      const lots = getNormalizedEventLots(ev);
       const l4Val = Number(ev.lote4Val ?? 50);
 
-      if (ev.lote1Ate && now <= new Date(ev.lote1Ate)) return { label: '1º LOTE', price: l1Val };
-      if (ev.lote2Ate && now <= new Date(ev.lote2Ate)) return { label: '2º LOTE', price: l2Val };
-      if (ev.lote3Ate && now <= new Date(ev.lote3Ate)) return { label: '3º LOTE', price: l3Val };
-      if (!ev.lote1Ate && !ev.lote2Ate && !ev.lote3Ate) return { label: '1º LOTE', price: l1Val };
-      return { label: 'VALOR ÚNICO / PORTARIA', price: l4Val };
+      // Conta ingressos válidos já vendidos por nome de lote neste evento (descontando cortesias/cancelados)
+      const evValidTickets = (window.state.tickets || []).filter(
+        t => t.eventId === ev.id && t.status !== 'cancelado' && t.status !== 'estorno_pendente' && toUpperClean(t.pagamento) !== 'CORTESIA'
+      );
+
+      for (const lot of lots) {
+        const soldInLot = evValidTickets.filter(t => toUpperClean(t.setor) === lot.nome).length;
+        const soldOutByQuota = lot.limiteQtd > 0 && soldInLot >= lot.limiteQtd;
+        const expiredByDate = lot.validoAte && now > new Date(lot.validoAte);
+
+        if (!soldOutByQuota && !expiredByDate) {
+          const remaining = lot.limiteQtd > 0 ? Math.max(0, lot.limiteQtd - soldInLot) : null;
+          return {
+            label: lot.nome,
+            price: lot.valor,
+            expired: false,
+            validUntil: lot.validoAte || '',
+            remaining,
+            soldInLot,
+            limiteQtd: lot.limiteQtd
+          };
+        }
+      }
+
+      const lastLot = lots[lots.length - 1];
+      return {
+        label: 'LOTES EXPIRADOS / PORTARIA',
+        price: l4Val,
+        expired: true,
+        lastExpiredAt: lastLot?.validoAte || ''
+      };
+    }
+
+    function isEventWithoutValidLot(ev) {
+      if (!ev) return true;
+      if (ev.ativo === false) return true;
+      const lotInfo = getCurrentLotForEvent(ev);
+      return !!lotInfo.expired;
+    }
+
+    function getPendingCheckoutsForEvent(eventId) {
+      if (!eventId) return [];
+      return (window.state.tickets || []).filter(
+        t => t.eventId === eventId && (t.status === 'presente' || t.status === 'temporaria')
+      );
+    }
+
+    async function checkLotExpirationAndAutoBlock(forceShowModal = false) {
+      const officialId = window.state.config.officialEventId || window.state.activeEventId;
+      const ev = window.state.events.find(e => e.id === officialId);
+      const expiredBanner = document.getElementById('expired-lots-banner');
+
+      if (!ev) {
+        if (expiredBanner) expiredBanner.classList.add('hidden');
+        return;
+      }
+
+      const lotStatus = getCurrentLotForEvent(ev);
+      const noValidLot = isEventWithoutValidLot(ev);
+
+      if (expiredBanner) {
+        expiredBanner.classList.toggle('hidden', !(window.state.role === 'admin' && lotStatus.expired && ev.ativo !== false));
+      }
+
+      if (lotStatus.expired && ev.ativo !== false) {
+        const expKey = `${ev.id}_${lotStatus.lastExpiredAt || 'expired'}`;
+        if (window.state.config.mobileAuthorized !== false && window.state.lastAutoBlockedLotKey !== expKey) {
+          window.state.lastAutoBlockedLotKey = expKey;
+          try {
+            await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_system', 'config'), {
+              mobileAuthorized: false
+            });
+            if (window.state.role === 'admin') {
+              pcShowToast('🔒 Todos os lotes expiraram/esgotaram! Celulares externos bloqueados automaticamente.', 'error');
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (window.state.role === 'admin' && noValidLot && (forceShowModal || !window.state.startupLotAlertShown)) {
+        window.state.startupLotAlertShown = true;
+        showNoValidLotAlertModal(ev, lotStatus);
+      }
+    }
+
+    function showNoValidLotAlertModal(ev, lotStatus) {
+      const modal = document.getElementById('lot-alert-modal');
+      const titleEl = document.getElementById('lot-alert-title');
+      const bodyEl = document.getElementById('lot-alert-body');
+      const pendingBox = document.getElementById('lot-alert-pending-box');
+      const pendingSummary = document.getElementById('lot-alert-pending-summary');
+      const pendingNames = document.getElementById('lot-alert-pending-names');
+      if (!modal) return;
+
+      const reasonTxt = ev.ativo === false
+        ? `O evento oficial <strong>${toUpperClean(ev.nome)}</strong> está <strong>INATIVO / ENCERRADO</strong>.`
+        : `Todos os lotes do evento <strong>${toUpperClean(ev.nome)}</strong> expiraram ou atingiram a cota máxima${lotStatus.lastExpiredAt ? ` em <strong>${lotStatus.lastExpiredAt.replace('T', ' ')}</strong>` : ''} e <strong>os celulares externos foram bloqueados automaticamente</strong>.`;
+
+      titleEl.textContent = 'Nenhum Lote Válido Ativo — Crie um Novo!';
+      bodyEl.innerHTML = `
+        <p>${reasonTxt}</p>
+        <p class="text-slate-300">Para liberar novas vendas e o acesso dos celulares (Porteiro e PDV), crie um novo evento com lotes válidos ou estenda a validade/cota dos lotes atuais.</p>
+      `;
+
+      const pendingCheckouts = getPendingCheckoutsForEvent(ev.id);
+      if (pendingCheckouts.length > 0) {
+        pendingBox.classList.remove('hidden');
+        pendingSummary.innerHTML = `Existem <strong>${pendingCheckouts.length} convidado(s)</strong> ainda sem checkout final (<strong>NA CASA</strong> ou em <strong>SAÍDA TEMPORÁRIA</strong>) neste evento encerrado. Finalize os checkouts antes de criar o próximo evento:`;
+        pendingNames.innerHTML = pendingCheckouts.map(t =>
+          `<div>• <strong>${toUpperClean(t.nome)}</strong> (${t.codigo}) — ${t.status === 'temporaria' ? 'SAÍDA TEMPORÁRIA' : 'NA CASA'}</div>`
+        ).join('');
+      } else {
+        pendingBox.classList.add('hidden');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeLotAlertModal() {
+      const modal = document.getElementById('lot-alert-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function resolvePendingCheckoutsBeforeNewEvent() {
+      const evId = window.state.activeEventId;
+      const pending = getPendingCheckoutsForEvent(evId);
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      for (const t of pending) {
+        await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_tickets', t.codigo), {
+          status: 'saiu',
+          saidaHora: now
+        });
+      }
+      await toggleEventActiveStatus(evId, false);
+      closeLotAlertModal();
+      pcShowToast(`✅ Checkout concluído para ${pending.length} convidado(s) e evento encerrado!`, 'success');
+      switchTab('config');
+      setTimeout(() => document.getElementById('cfg-ev-nome')?.focus(), 150);
+    }
+
+    function goToCreateNewEventWithCheck() {
+      const ev = window.state.events.find(e => e.id === window.state.activeEventId);
+      const pending = ev ? getPendingCheckoutsForEvent(ev.id) : [];
+      if (pending.length > 0) {
+        showNoValidLotAlertModal(ev, getCurrentLotForEvent(ev));
+        return;
+      }
+      closeLotAlertModal();
+      switchTab('config');
+      setTimeout(() => document.getElementById('cfg-ev-nome')?.focus(), 150);
+    }
+
+    async function openNewEventFlowWithPendingCheck(isSubmittingCreateForm = false) {
+      const currentEv = window.state.events.find(e => e.id === window.state.activeEventId);
+      const pending = currentEv ? getPendingCheckoutsForEvent(currentEv.id) : [];
+
+      if (pending.length > 0) {
+        showNoValidLotAlertModal(currentEv, getCurrentLotForEvent(currentEv));
+        return;
+      }
+
+      if (isSubmittingCreateForm) {
+        await createNewEvent();
+      } else {
+        switchTab('config');
+        setTimeout(() => document.getElementById('cfg-ev-nome')?.focus(), 150);
+      }
+    }
+
+    function openEditEventLotsModal(evId) {
+      const ev = window.state.events.find(e => e.id === evId);
+      if (!ev) return;
+      document.getElementById('edit-ev-id').value = ev.id;
+      document.getElementById('edit-ev-nome').value = toUpperClean(ev.nome);
+      document.getElementById('edit-ev-capacidade').value = ev.capacidadeMaxima || '';
+      document.getElementById('edit-ev-inicio').value = ev.inicio || '';
+      document.getElementById('edit-ev-fim').value = ev.fim || '';
+      document.getElementById('edit-ev-lote4-val').value = ev.lote4Val ?? 50;
+
+      const listEl = document.getElementById('edit-dynamic-lots-list');
+      listEl.innerHTML = '';
+      const lots = getNormalizedEventLots(ev);
+      lots.forEach(l => addDynamicLotRow('edit-dynamic-lots-list', l));
+
+      document.getElementById('edit-event-modal').classList.remove('hidden');
+    }
+
+    function closeEditEventModal() {
+      document.getElementById('edit-event-modal').classList.add('hidden');
+    }
+
+    async function saveEditedEventLots() {
+      const evId = document.getElementById('edit-ev-id').value;
+      const nome = toUpperClean(document.getElementById('edit-ev-nome').value);
+      if (!nome) return alert('INFORME O NOME DO EVENTO.');
+
+      const lotes = readDynamicLotsFromContainer('edit-dynamic-lots-list');
+      if (lotes.length === 0) return alert('ADICIONE PELO MENOS 1 LOTE.');
+
+      const capacidadeMaxima = parseInt(document.getElementById('edit-ev-capacidade').value) || 0;
+      const lote4Val = parseFloat(document.getElementById('edit-ev-lote4-val').value) || 50;
+      const updates = {
+        nome,
+        capacidadeMaxima,
+        inicio: document.getElementById('edit-ev-inicio').value,
+        fim: document.getElementById('edit-ev-fim').value,
+        lotes,
+        lote1Val: lotes[0]?.valor ?? 20,
+        lote1Ate: lotes[0]?.validoAte ?? '',
+        lote2Val: lotes[1]?.valor ?? lotes[0]?.valor ?? 30,
+        lote2Ate: lotes[1]?.validoAte ?? '',
+        lote3Val: lotes[2]?.valor ?? lotes[1]?.valor ?? 40,
+        lote3Ate: lotes[2]?.validoAte ?? '',
+        lote4Val
+      };
+
+      await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_events', evId), updates);
+      closeEditEventModal();
+      window.state.lastAutoBlockedLotKey = null;
+      pcShowToast('✅ Evento, capacidade e lotes atualizados com sucesso!', 'success');
     }
 
     function recalculateCurrentLotPrice() {
@@ -1525,7 +1957,13 @@
       const multiBox = document.getElementById('pdv-multi-notice');
       const multiTxt = document.getElementById('pdv-multi-notice-text');
 
-      if (badge) badge.textContent = `${finalLabel} • R$ ${unitPrice.toFixed(2)}/UN`;
+      if (badge) {
+        const restTxt = (!isCortesia && !lot.expired && lot.remaining !== null) ? ` • RESTAM ${lot.remaining}` : '';
+        badge.textContent = `${finalLabel} • R$ ${unitPrice.toFixed(2)}/UN${restTxt}`;
+        badge.className = (!isCortesia && lot.expired)
+          ? 'px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-extrabold uppercase'
+          : 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-extrabold uppercase';
+      }
       if (dispLote) dispLote.value = finalLabel;
       if (dispVal) dispVal.value = qtd > 1 ? `R$ ${totalPrice.toFixed(2)} (${qtd}x)` : `R$ ${unitPrice.toFixed(2)}`;
       if (hiddenVal) hiddenVal.value = unitPrice;
@@ -1595,62 +2033,6 @@
       });
     }
 
-    // =========================================================
-    // CONTROLE LIGA / DESLIGA PAGBANK ONLINE
-    // =========================================================
-    function updatePagBankUI() {
-      const enabled = window.state.config.pagbankEnabled === true;
-
-      const headerBtn = document.getElementById('header-pagbank-btn');
-      const cfgBtn = document.getElementById('cfg-pagbank-toggle-btn');
-      const cfgPill = document.getElementById('cfg-pagbank-status-pill');
-
-      if (headerBtn) {
-        headerBtn.textContent = enabled ? '💳 PagBank: LIGADO' : '💳 PagBank: DESLIGADO';
-        headerBtn.className = enabled
-          ? 'text-[11px] font-bold px-3 py-1.5 rounded-lg border bg-sky-500/20 text-sky-300 border-sky-500/40'
-          : 'text-[11px] font-bold px-3 py-1.5 rounded-lg border bg-slate-800 text-slate-400 border-slate-700';
-      }
-
-      if (cfgPill) {
-        cfgPill.textContent = enabled ? 'LIGADO (AUTOMÁTICO)' : 'DESLIGADO (MANUAL WA)';
-        cfgPill.className = enabled
-          ? 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-          : 'px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-400';
-      }
-
-      if (cfgBtn) {
-        cfgBtn.textContent = enabled ? '✅ PAGBANK LIGADO (CLIQUE P/ DESLIGAR)' : '⚡ LIGAR PAGBANK ONLINE';
-        cfgBtn.className = enabled
-          ? 'px-5 py-3 rounded-xl font-extrabold text-xs uppercase bg-sky-600 hover:bg-sky-500 text-white shadow-lg'
-          : 'px-5 py-3 rounded-xl font-extrabold text-xs uppercase bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 shadow-lg';
-      }
-
-      // Atualiza também a tela pública caso esteja aberta
-      const pubBadge = document.getElementById('pub-pagbank-badge');
-      const pubBtn = document.getElementById('btn-submit-public-order');
-      if (pubBadge) pubBadge.classList.toggle('hidden', !enabled);
-      if (pubBtn && !pubBtn.disabled) {
-        pubBtn.textContent = enabled
-          ? '💳 PROSSEGUIR PARA PAGAMENTO ONLINE (PAGBANK)'
-          : 'ENVIAR PEDIDO PARA VALIDAÇÃO';
-      }
-    }
-
-    async function togglePagBankOnline() {
-      const current = window.state.config.pagbankEnabled === true;
-      const next = !current;
-      await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_system', 'config'), {
-        pagbankEnabled: next
-      });
-      pcShowToast(
-        next
-          ? '💳 PagBank LIGADO! O link online agora cobra automaticamente via PIX/Cartão.'
-          : '📲 PagBank DESLIGADO. Pedidos online voltaram para aprovação manual no WhatsApp.',
-        'info'
-      );
-    }
-
     function updateMobileAuthUI() {
       const auth = window.state.config.mobileAuthorized !== false;
       const ev = window.state.events.find(e => e.id === (window.state.config.officialEventId || window.state.activeEventId));
@@ -1700,15 +2082,16 @@
       const modo = params.get('modo');
       const ingressoCode = params.get('ingresso');
       const perfilParam = params.get('perfil');
-      const retornoPagBank = params.get('retorno_pagbank');
-      const orderIdParam = params.get('order_id');
 
-      // Retorno automático do Checkout PagBank
-      if (retornoPagBank === '1' && orderIdParam) {
+      if (modo === 'meuingresso') {
         urlChecked = true;
         document.getElementById('login-screen').classList.add('hidden');
-        document.getElementById('public-autocadastro-screen').classList.remove('hidden');
-        handlePagBankReturn(orderIdParam);
+        document.getElementById('public-meuingresso-screen').classList.remove('hidden');
+        const cpfPre = cleanDigits(params.get('cpf') || '');
+        if (cpfPre.length === 11) {
+          document.getElementById('mi-cpf-input').value = formatCPF(cpfPre);
+          setTimeout(() => searchMyTickets(), 350);
+        }
         return;
       }
 
@@ -1735,13 +2118,12 @@
         window.state.activeEventId = officialId;
         const ev = window.state.events.find(e => e.id === officialId);
         const lot = getCurrentLotForEvent(ev);
-        const auth = window.state.config.mobileAuthorized !== false && (!ev || ev.ativo !== false);
+        const auth = window.state.config.mobileAuthorized !== false && (!ev || ev.ativo !== false) && !lot.expired;
 
         document.getElementById('pub-evento-nome').textContent = ev ? toUpperClean(ev.nome) : 'PRÓXIMO EVENTO';
-        document.getElementById('pub-lote-info').textContent = `${lot.label} VIGENTE: R$ ${lot.price.toFixed(2)} POR INGRESSO`;
+        document.getElementById('pub-lote-info').textContent = lot.expired ? 'LOTES ENCERRADOS' : `${lot.label} VIGENTE: R$ ${lot.price.toFixed(2)} POR INGRESSO`;
         document.getElementById('pub-blocked-box').classList.toggle('hidden', auth);
         document.getElementById('pub-form-wrapper').classList.toggle('hidden', !auth);
-        updatePagBankUI();
         updatePublicExtraNotice();
         return;
       }
@@ -1759,6 +2141,59 @@
 
       urlChecked = true;
       configureLockedLoginScreen(perfilParam);
+    }
+
+    // =========================================================
+    // CONSULTA PÚBLICA: MEU INGRESSO (?modo=meuingresso)
+    // =========================================================
+    function searchMyTickets() {
+      const cpf = cleanDigits(document.getElementById('mi-cpf-input').value);
+      const container = document.getElementById('mi-results-container');
+      if (!isValidCPF(cpf)) {
+        container.innerHTML = `<div class="glass rounded-2xl p-4 text-center text-xs font-bold text-rose-300 border border-rose-500/40">❌ CPF inválido. Verifique os 11 dígitos.</div>`;
+        return;
+      }
+
+      const activeEventIds = new Set(window.state.events.filter(e => e.ativo !== false).map(e => e.id));
+      const myTickets = window.state.tickets.filter(t => t.cpf === cpf && t.status !== 'cancelado' && t.status !== 'estorno_pendente');
+
+      if (myTickets.length === 0) {
+        container.innerHTML = `
+          <div class="glass rounded-2xl p-6 text-center space-y-2 border border-slate-800">
+            <div class="text-2xl">🎟️</div>
+            <p class="text-sm font-bold text-white">Nenhum ingresso encontrado para este CPF</p>
+            <p class="text-xs text-slate-400">Se você recebeu um ingresso de acompanhante, abra o link individual enviado por quem comprou para ativá-lo primeiro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const baseUrl = window.location.href.split('?')[0];
+      container.innerHTML = myTickets.map(tk => {
+        const ev = window.state.events.find(e => e.id === tk.eventId) || {};
+        const isEvActive = activeEventIds.has(tk.eventId);
+        const statusLabels = {
+          aguardando: '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">PRONTO P/ ENTRADA ✔</span>',
+          presente: '<span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 text-[10px] font-extrabold">JÁ ENTROU NA CASA</span>',
+          temporaria: '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-extrabold">SAÍDA TEMPORÁRIA</span>',
+          saiu: '<span class="px-2 py-0.5 rounded bg-slate-700 text-slate-300 text-[10px] font-extrabold">UTILIZADO / ENCERRADO</span>'
+        };
+        return `
+          <div class="glass rounded-2xl p-4 border ${isEvActive ? 'border-emerald-500/40' : 'border-slate-800 opacity-75'} space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-emerald-400 uppercase">${toUpperClean(ev.nome || 'EVENTO SHOW DE BOLA')}</div>
+                <div class="text-sm font-extrabold text-white mt-0.5">${toUpperClean(tk.nome)}</div>
+                <div class="text-xs text-slate-400 font-mono mt-0.5">${tk.codigo} • ${toUpperClean(tk.setor)}</div>
+              </div>
+              ${statusLabels[tk.status] || ''}
+            </div>
+            <a href="${baseUrl}?ingresso=${tk.codigo}" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs shadow">
+              📲 ABRIR QR CODE DO INGRESSO
+            </a>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderPublicTicketOrActivation(tk) {
@@ -1858,6 +2293,9 @@
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('main-app').classList.remove('hidden');
       applyRolePermissions();
+      if (role === 'admin') {
+        checkLotExpirationAndAutoBlock(true);
+      }
     }
 
     function logout() {
@@ -1879,7 +2317,6 @@
         document.getElementById('btn-checkout-geral').classList.add('hidden');
         document.getElementById('header-event-select').disabled = true;
         document.getElementById('header-mobile-auth-btn').classList.add('hidden');
-        document.getElementById('header-pagbank-btn').classList.add('hidden');
         document.getElementById('header-scan-btn').classList.remove('hidden');
         document.getElementById('pdv-admin-obs-box').classList.add('hidden');
         switchTab('portaria');
@@ -1890,7 +2327,6 @@
         document.getElementById('btn-emitir-imprimir').classList.add('hidden');
         document.getElementById('header-scan-btn').classList.add('hidden');
         document.getElementById('header-mobile-auth-btn').classList.add('hidden');
-        document.getElementById('header-pagbank-btn').classList.add('hidden');
         document.getElementById('header-event-select').disabled = true;
         document.getElementById('opt-cortesia').disabled = true;
         document.getElementById('pdv-admin-obs-box').classList.add('hidden');
@@ -1906,7 +2342,6 @@
         document.getElementById('btn-checkout-geral').classList.remove('hidden');
         document.getElementById('header-scan-btn').classList.remove('hidden');
         document.getElementById('header-mobile-auth-btn').classList.remove('hidden');
-        document.getElementById('header-pagbank-btn').classList.remove('hidden');
         document.getElementById('header-event-select').disabled = false;
         document.getElementById('opt-cortesia').disabled = false;
         document.getElementById('pdv-admin-obs-box').classList.remove('hidden');
@@ -1964,6 +2399,7 @@
       const banner = document.getElementById('inactive-event-banner');
       if (banner) banner.classList.toggle('hidden', !isInactive);
 
+      initDefaultCreateLots();
       renderConfigEventsList();
       recalculateCurrentLotPrice();
     }
@@ -1975,34 +2411,44 @@
       }
       renderEventSelectors();
       renderAllViews();
+      checkLotExpirationAndAutoBlock(false);
     }
 
     async function createNewEvent() {
       const nome = toUpperClean(document.getElementById('cfg-ev-nome').value);
+      const capacidadeMaxima = parseInt(document.getElementById('cfg-ev-capacidade').value) || 0;
       const inicio = document.getElementById('cfg-ev-inicio').value;
       const fim = document.getElementById('cfg-ev-fim').value;
       if (!nome) return alert('INFORME O NOME DO EVENTO.');
+
+      const lotes = readDynamicLotsFromContainer('cfg-dynamic-lots-list');
+      if (lotes.length === 0) return alert('ADICIONE PELO MENOS 1 LOTE.');
+      const lote4Val = parseFloat(document.getElementById('cfg-lote4-val').value) || 50;
 
       const id = 'ev_' + Date.now();
       const evData = {
         nome,
         ativo: true,
+        capacidadeMaxima,
         inicio,
         fim,
-        lote1Val: parseFloat(document.getElementById('cfg-lote1-val').value) || 20,
-        lote1Ate: document.getElementById('cfg-lote1-ate').value,
-        lote2Val: parseFloat(document.getElementById('cfg-lote2-val').value) || 30,
-        lote2Ate: document.getElementById('cfg-lote2-ate').value,
-        lote3Val: parseFloat(document.getElementById('cfg-lote3-val').value) || 40,
-        lote3Ate: document.getElementById('cfg-lote3-ate').value,
-        lote4Val: parseFloat(document.getElementById('cfg-lote4-val').value) || 50
+        lotes,
+        lote1Val: lotes[0]?.valor ?? 20,
+        lote1Ate: lotes[0]?.validoAte ?? '',
+        lote2Val: lotes[1]?.valor ?? lotes[0]?.valor ?? 30,
+        lote2Ate: lotes[1]?.validoAte ?? '',
+        lote3Val: lotes[2]?.valor ?? lotes[1]?.valor ?? 40,
+        lote3Ate: lotes[2]?.validoAte ?? '',
+        lote4Val
       };
 
       await window.dbOps.setDoc(window.dbOps.doc(window.dbOps.db, 'sb_events', id), evData);
       await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_system', 'config'), { officialEventId: id });
       window.state.activeEventId = id;
+      window.state.lastAutoBlockedLotKey = null;
       document.getElementById('cfg-ev-nome').value = '';
-      alert('EVENTO CRIADO E DEFINIDO COMO OFICIAL PARA TODA A EQUIPE!');
+      document.getElementById('cfg-ev-capacidade').value = '';
+      pcShowToast('✅ Evento criado e definido como oficial para toda a equipe!', 'success');
     }
 
     async function toggleEventActiveStatus(evId, newStatus) {
@@ -2018,15 +2464,32 @@
       if (!box) return;
       box.innerHTML = window.state.events.map(e => {
         const isAtivo = e.ativo !== false;
+        const lots = getNormalizedEventLots(e);
+        const curLot = getCurrentLotForEvent(e);
+        const lotsSummary = lots.map(l => {
+          const valStr = l.validoAte ? ` até ${l.validoAte.replace('T', ' ').slice(5)}` : '';
+          const qtdStr = l.limiteQtd > 0 ? ` [${l.limiteQtd} un]` : '';
+          return `${l.nome}: R$${l.valor}${qtdStr}${valStr}`;
+        }).join(' • ');
+        const capStr = e.capacidadeMaxima > 0 ? ` • Cap. Máx: ${e.capacidadeMaxima}` : '';
+
         return `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold text-white truncate">${toUpperClean(e.nome)}</div>
-              <div class="text-[10px] text-slate-400">Lotes: R$${e.lote1Val||20} / R$${e.lote2Val||30} / R$${e.lote3Val||40} / R$${e.lote4Val||50}</div>
+          <div class="bg-slate-900 border ${curLot.expired && isAtivo ? 'border-rose-500/50' : 'border-slate-800'} rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-white truncate">${toUpperClean(e.nome)}</span>
+                ${curLot.expired && isAtivo ? '<span class="px-1.5 py-0.2 rounded bg-rose-500/20 text-rose-300 text-[9px] font-extrabold">LOTES EXPIRADOS</span>' : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 leading-snug">${lotsSummary} • Portaria: R$${e.lote4Val || 50}${capStr}</div>
             </div>
-            <button onclick="toggleEventActiveStatus('${e.id}', ${!isAtivo})" class="shrink-0 px-2.5 py-1.5 rounded-lg font-bold text-[10px] ${isAtivo ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
-              ${isAtivo ? 'ATIVO (INATIVAR)' : 'INATIVO (REATIVAR)'}
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="openEditEventLotsModal('${e.id}')" class="px-2.5 py-1.5 rounded-lg font-bold text-[10px] bg-indigo-600/25 hover:bg-indigo-600/40 text-indigo-300 border border-indigo-500/30">
+                ✏️ EDITAR LOTES
+              </button>
+              <button onclick="toggleEventActiveStatus('${e.id}', ${!isAtivo})" class="px-2.5 py-1.5 rounded-lg font-bold text-[10px] ${isAtivo ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                ${isAtivo ? 'ATIVO (INATIVAR)' : 'INATIVO (REATIVAR)'}
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2072,6 +2535,36 @@
       alert('PINS ATUALIZADOS COM SUCESSO!');
     }
 
+    function fillPdvFromClientRecord(existing, sourceLabel = '') {
+      document.getElementById('pdv-cpf').value = formatCPF(existing.cpf);
+      document.getElementById('pdv-nome').value = toUpperClean(existing.nome);
+      document.getElementById('pdv-genero').value = toUpperClean(existing.genero || '');
+      document.getElementById('pdv-telefone').value = existing.telefone || '';
+      document.getElementById('pdv-endereco').value = toUpperClean(existing.endereco);
+      if (document.getElementById('pdv-obs-admin')) {
+        document.getElementById('pdv-obs-admin').value = toUpperClean(existing.observacoesAdmin || '');
+      }
+      if (existing.foto) {
+        window.state.pdvPhotoBase64 = existing.foto;
+        const prev = document.getElementById('pdv-photo-preview');
+        prev.src = existing.foto;
+        prev.classList.remove('hidden');
+        document.getElementById('pdv-photo-status').textContent = 'FOTO JÁ CADASTRADA CARREGADA AUTOMATICAMENTE ✔';
+      }
+
+      const fb = document.getElementById('pdv-cpf-feedback');
+      if (existing.restrito) {
+        playBeep(false);
+        const prazoTxt = existing.restricaoAte ? ` (ATÉ ${existing.restricaoAte})` : ' (INDETERMINADA)';
+        fb.className = 'rounded-xl p-3 text-xs font-bold bg-rose-600/30 text-rose-200 border border-rose-500';
+        fb.textContent = `🚨 ALERTA DE RESTRIÇÃO${prazoTxt}: ${toUpperClean(existing.motivoRestricao) || 'CLIENTE BLOQUEADO!'}`;
+      } else {
+        fb.className = 'rounded-xl p-3 text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        fb.textContent = `✔ CLIENTE LOCALIZADO${sourceLabel}! FREQUÊNCIA HISTÓRICA: ${existing.frequencia || 0} EVENTO(S).`;
+      }
+      fb.classList.remove('hidden');
+    }
+
     function onPdvCpfInput(el) {
       el.value = formatCPF(el.value);
       const digits = cleanDigits(el.value);
@@ -2091,35 +2584,23 @@
 
       const existing = window.state.clients[digits];
       if (existing) {
-        document.getElementById('pdv-nome').value = toUpperClean(existing.nome);
-        document.getElementById('pdv-genero').value = toUpperClean(existing.genero || '');
-        document.getElementById('pdv-telefone').value = existing.telefone || '';
-        document.getElementById('pdv-endereco').value = toUpperClean(existing.endereco);
-        if (document.getElementById('pdv-obs-admin')) {
-          document.getElementById('pdv-obs-admin').value = toUpperClean(existing.observacoesAdmin || '');
-        }
-        if (existing.foto) {
-          window.state.pdvPhotoBase64 = existing.foto;
-          const prev = document.getElementById('pdv-photo-preview');
-          prev.src = existing.foto;
-          prev.classList.remove('hidden');
-          document.getElementById('pdv-photo-status').textContent = 'FOTO JÁ CADASTRADA CARREGADA AUTOMATICAMENTE ✔';
-        }
-
-        if (existing.restrito) {
-          playBeep(false);
-          const prazoTxt = existing.restricaoAte ? ` (ATÉ ${existing.restricaoAte})` : ' (INDETERMINADA)';
-          fb.className = 'rounded-xl p-3 text-xs font-bold bg-rose-600/30 text-rose-200 border border-rose-500';
-          fb.textContent = `🚨 ALERTA DE RESTRIÇÃO${prazoTxt}: ${toUpperClean(existing.motivoRestricao) || 'CLIENTE BLOQUEADO!'}`;
-        } else {
-          fb.className = 'rounded-xl p-3 text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-          fb.textContent = `✔ CLIENTE JÁ CADASTRADO LOCALIZADO! FREQUÊNCIA HISTÓRICA: ${existing.frequencia || 0} EVENTO(S).`;
-        }
-        fb.classList.remove('hidden');
+        fillPdvFromClientRecord(existing);
       } else {
         fb.className = 'rounded-xl p-3 text-xs font-medium bg-indigo-500/20 text-indigo-300 border border-indigo-500/30';
         fb.textContent = '🆕 NOVO CLIENTE. PREENCHA OS DADOS E CAPTURE A FOTO OBRIGATÓRIA.';
         fb.classList.remove('hidden');
+      }
+    }
+
+    function onPdvPhoneInput(el) {
+      maskPhone(el);
+      const digits = cleanDigits(el.value);
+      const currentCpf = cleanDigits(document.getElementById('pdv-cpf').value);
+      if (digits.length >= 10 && currentCpf.length < 11) {
+        const match = Object.values(window.state.clients).find(c => cleanDigits(c.telefone) === digits);
+        if (match) {
+          fillPdvFromClientRecord(match, ' PELO TELEFONE');
+        }
       }
     }
 
@@ -2330,8 +2811,12 @@
       if (!phoneDigits.startsWith('55')) phoneDigits = '55' + phoneDigits;
 
       const baseUrl = window.location.href.split('?')[0];
-      const linksTxt = generatedList.map(g => `• *${g.label}:*\n${baseUrl}?ingresso=${g.codigo}`).join('\n\n');
-      const valTxt = validadeEntrada ? `\n⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${validadeEntrada.replace('T', ' ')}` : '';
+      const linksTxt = generatedList.map(g => `• *${g.label}:*
+${baseUrl}?ingresso=${g.codigo}`).join('
+
+');
+      const valTxt = validadeEntrada ? `
+⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${validadeEntrada.replace('T', ' ')}` : '';
       const msg = [
         `*${toUpperClean(ev?.nome || 'SHOW DE BOLA EVENTOS')} — ${generatedList.length} INGRESSOS CONFIRMADOS!* 🎟️`,
         `🏷️ *CATEGORIA/LOTE:* ${toUpperClean(setor)}${valTxt}`,
@@ -2341,17 +2826,21 @@
         '⚠️ *IMPORTANTE:* Encaminhe cada link marcado como *CADASTRO PENDENTE* ao respectivo acompanhante para preencher CPF, Nome e Selfie antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.',
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('\n');
+      ].join('
+');
 
       window.open(`https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function printThermalTicket(ticket) {
+      document.getElementById('print-ticket-view').style.display = 'block';
+      document.getElementById('print-closure-view').style.display = 'none';
+
       const ev = window.state.events.find(e => e.id === ticket.eventId) || {};
       document.getElementById('p-evento').textContent = toUpperClean(ev.nome || 'SHOW DE BOLA EVENTOS');
       document.getElementById('p-data-evento').textContent = ev.inicio ? `INÍCIO: ${ev.inicio.replace('T', ' ')}` : '';
       document.getElementById('p-nome').textContent = toUpperClean(ticket.nome);
-      document.getElementById('p-cpf').textContent = formatCPF(ticket.cpf).replace(/^(\d{3})\.(\d{3})/, '***.***');
+      document.getElementById('p-cpf').textContent = ticket.cpf ? formatCPF(ticket.cpf).replace(/^(\d{3})\.(\d{3})/, '***.***') : 'CADASTRO PENDENTE';
       document.getElementById('p-setor').textContent = toUpperClean(ticket.setor);
       document.getElementById('p-valor').textContent = `R$ ${Number(ticket.valor).toFixed(2)}`;
       document.getElementById('p-origem').textContent = `${toUpperClean(ticket.origem)} (${toUpperClean(ticket.pagamento)})`;
@@ -2373,6 +2862,81 @@
       setTimeout(() => window.print(), 250);
     }
 
+    // =========================================================
+    // FECHAMENTO DE CAIXA Z EM 1 CLIQUE (IMPRESSÃO TÉRMICA 80MM)
+    // =========================================================
+    function printEventClosureZ() {
+      const ev = window.state.events.find(e => e.id === window.state.activeEventId);
+      if (!ev) return;
+
+      const allEvTickets = window.state.tickets.filter(t => t.eventId === ev.id);
+      const validTickets = allEvTickets.filter(t => t.status !== 'cancelado' && t.status !== 'estorno_pendente');
+      const cortesias = validTickets.filter(t => toUpperClean(t.pagamento) === 'CORTESIA');
+      const pagos = validTickets.filter(t => toUpperClean(t.pagamento) !== 'CORTESIA');
+      const estornos = allEvTickets.filter(t => t.status === 'estorno_pendente' || t.status === 'cancelado');
+
+      const totalBruto = pagos.reduce((s, t) => s + (Number(t.valor) || 0), 0);
+      const totalEstornado = estornos.reduce((s, t) => s + (Number(t.valor) || 0), 0);
+
+      const byPay = {};
+      pagos.forEach(t => {
+        const k = toUpperClean(t.pagamento || 'OUTROS');
+        if (!byPay[k]) byPay[k] = { qtd: 0, val: 0 };
+        byPay[k].qtd += 1;
+        byPay[k].val += Number(t.valor) || 0;
+      });
+
+      const byPdv = {};
+      pagos.forEach(t => {
+        const k = toUpperClean(t.origem || 'BALCÃO PORTARIA');
+        if (!byPdv[k]) byPdv[k] = { qtd: 0, val: 0 };
+        byPdv[k].qtd += 1;
+        byPdv[k].val += Number(t.valor) || 0;
+      });
+
+      const presentesTotal = validTickets.filter(t => ['presente', 'temporaria', 'saiu'].includes(t.status)).length;
+      const naCasaAgora = validTickets.filter(t => t.status === 'presente').length;
+
+      const payLines = Object.entries(byPay).map(([k, v]) => `${k}: ${v.qtd}x | R$ ${v.val.toFixed(2)}`).join('<br/>') || 'Nenhuma venda paga';
+      const pdvLines = Object.entries(byPdv).map(([k, v]) => `${k}: ${v.qtd}x | R$ ${v.val.toFixed(2)}`).join('<br/>') || 'Nenhum ponto';
+
+      document.getElementById('print-ticket-view').style.display = 'none';
+      const closureEl = document.getElementById('print-closure-view');
+      closureEl.style.display = 'block';
+      closureEl.innerHTML = `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong style="font-size:14px;">SHOW DE BOLA EVENTOS</strong><br/>
+          <strong>FECHAMENTO DE CAIXA (RESUMO Z)</strong><br/>
+          <span style="font-size:11px;">${toUpperClean(ev.nome)}</span><br/>
+          <span style="font-size:9px;">EMISSÃO: ${new Date().toLocaleString('pt-BR')}</span>
+        </div>
+        <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>RESUMO DE PÚBLICO</strong><br/>
+          PAGANTES ATIVOS: ${pagos.length}<br/>
+          CORTESIAS EMITIDAS: ${cortesias.length}<br/>
+          TOTAL QUE ENTROU: ${presentesTotal}<br/>
+          NA CASA AGORA: ${naCasaAgora}<br/>
+          ESTORNOS/CANCELADOS: ${estornos.length} (R$ ${totalEstornado.toFixed(2)})
+        </div>
+        <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>POR FORMA DE PAGAMENTO</strong><br/>
+          ${payLines}
+        </div>
+        <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <strong>POR PONTO DE VENDA (PDV)</strong><br/>
+          ${pdvLines}
+        </div>
+        <div style="text-align:center; font-size:13px; font-weight:bold; padding:4px 0;">
+          TOTAL LÍQUIDO: R$ ${totalBruto.toFixed(2)}
+        </div>
+        <div style="text-align:center; font-size:9px; border-top:1px dashed #000; margin-top:6px; padding-top:4px;">
+          CONFERÊNCIA INTERNA — ADMINISTRAÇÃO
+        </div>
+      `;
+
+      setTimeout(() => window.print(), 250);
+    }
+
     function sendTicketWhatsApp(ticket, telefone) {
       let phoneDigits = cleanDigits(telefone);
       if (!phoneDigits) {
@@ -2386,7 +2950,8 @@
       const baseUrl = window.location.href.split('?')[0];
       const ticketLink = `${baseUrl}?ingresso=${ticket.codigo}`;
       const statusTxt = ticket.cadastroPendente ? '⚠️ *CADASTRO PENDENTE* — PREENCHA SEUS DADOS E SELFIE NO LINK ABAIXO:' : '📲 *ACESSE SEU QR CODE COM FOTO:*';
-      const valTxt = ticket.validadeEntrada ? `\n⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${ticket.validadeEntrada.replace('T', ' ')}` : '';
+      const valTxt = ticket.validadeEntrada ? `
+⏰ *ENTRADA VÁLIDA SOMENTE ATÉ:* ${ticket.validadeEntrada.replace('T', ' ')}` : '';
       const msg = [
         `OLÁ *${toUpperClean(ticket.nome)}*! SEU INGRESSO PARA *${toUpperClean(ev.nome || 'SHOW DE BOLA EVENTOS')}* ESTÁ CONFIRMADO!`,
         '',
@@ -2395,7 +2960,8 @@
         `${statusTxt} ${ticketLink}`,
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('\n');
+      ].join('
+');
       const waUrl = `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(msg)}`;
       window.open(waUrl, '_blank');
     }
@@ -2403,7 +2969,7 @@
     function copyTicketLinkOnly(codigo) {
       const baseUrl = window.location.href.split('?')[0];
       navigator.clipboard.writeText(`${baseUrl}?ingresso=${codigo}`);
-      alert(`LINK DO INGRESSO ${codigo} COPIADO!`);
+      pcShowToast(`🔗 Link do ingresso ${codigo} copiado!`, 'success');
     }
 
     function openScannerModal() {
@@ -2576,12 +3142,16 @@
       }
 
       if (newStatus === 'saiu') {
-        const ok = confirm(`CONFIRMAR CHECKOUT FINAL (SAÍDA DEFINITIVA) DE ${toUpperClean(ticket.nome)}?\n\nO INGRESSO SERÁ ENCERRADO E NÃO PODERÁ MAIS ENTRAR.`);
+        const ok = confirm(`CONFIRMAR CHECKOUT FINAL (SAÍDA DEFINITIVA) DE ${toUpperClean(ticket.nome)}?
+
+O INGRESSO SERÁ ENCERRADO E NÃO PODERÁ MAIS ENTRAR.`);
         if (!ok) return;
       }
 
       if (newStatus === 'nao_compareceu') {
-        const ok = confirm(`REGISTRAR QUE ${toUpperClean(ticket.nome)} PAGOU MAS NÃO COMPARECEU AO EVENTO?\n\nO VALOR CONTINUARÁ CONTABILIZADO NO CAIXA.`);
+        const ok = confirm(`REGISTRAR QUE ${toUpperClean(ticket.nome)} PAGOU MAS NÃO COMPARECEU AO EVENTO?
+
+O VALOR CONTINUARÁ CONTABILIZADO NO CAIXA.`);
         if (!ok) return;
       }
 
@@ -2630,7 +3200,9 @@
     async function deleteTicketAdmin(codigo) {
       const ticket = window.state.tickets.find(t => t.codigo === codigo);
       if (!ticket) return;
-      const ok = confirm(`EXCLUIR DEFINITIVAMENTE O INGRESSO ${codigo} (${toUpperClean(ticket.nome)})?\n\nUse esta opção apenas para testes ou emissão feita por engano (abate do caixa).`);
+      const ok = confirm(`EXCLUIR DEFINITIVAMENTE O INGRESSO ${codigo} (${toUpperClean(ticket.nome)})?
+
+Use esta opção apenas para testes ou emissão feita por engano (abate do caixa).`);
       if (!ok) return;
       await window.dbOps.deleteDoc(window.dbOps.doc(window.dbOps.db, 'sb_tickets', codigo));
     }
@@ -2644,7 +3216,9 @@
         await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_tickets', t.codigo), { status: 'saiu', saidaHora: now });
       }
 
-      const shouldInactivate = confirm(`CHECKOUT CONCLUÍDO PARA ${presentes.length} CONVIDADO(S).\n\nDESEJA INATIVAR (ENCERRAR) ESTE EVENTO AGORA? (ELE PERMANECERÁ SALVO PARA CONSULTAS E RELATÓRIOS COMPARATIVOS)`);
+      const shouldInactivate = confirm(`CHECKOUT CONCLUÍDO PARA ${presentes.length} CONVIDADO(S).
+
+DESEJA INATIVAR (ENCERRAR) ESTE EVENTO AGORA? (ELE PERMANECERÁ SALVO PARA CONSULTAS E RELATÓRIOS COMPARATIVOS)`);
       if (shouldInactivate) {
         await toggleEventActiveStatus(window.state.activeEventId, false);
       }
@@ -2673,18 +3247,26 @@
         return;
       }
       const existing = window.state.clients[digits];
-      if (existing) {
-        if (existing.restrito) {
+      const approvedPre = (window.state.preCadastros || []).find(g => g.cpf === digits && g.status === 'aprovado');
+      const source = existing || approvedPre;
+
+      if (source) {
+        if (existing && existing.restrito) {
           fb.className = 'text-xs p-2.5 rounded-lg font-bold bg-rose-500/20 text-rose-300';
           fb.textContent = '⛔ ESTE CPF POSSUI RESTRIÇÃO DE ACESSO CIVIL, CRIMINAL OU LOCAL E NÃO PODE SOLICITAR INGRESSO.';
           fb.classList.remove('hidden');
           return;
         }
-        const parts = toUpperClean(existing.nome).split(' ');
+        const parts = toUpperClean(source.nome).split(' ');
         const maskedName = parts[0] + (parts[1] ? ` ${parts[1][0]}.` : '');
-        document.getElementById(`pub-nome-${idx}`).value = toUpperClean(existing.nome);
-        if (existing.genero) document.getElementById(`pub-genero-${idx}`).value = toUpperClean(existing.genero);
-        window.state.pubPhotos[idx] = existing.foto;
+        document.getElementById(`pub-nome-${idx}`).value = toUpperClean(source.nome);
+        const genVal = toUpperClean(source.genero || source.sexo || '');
+        if (genVal) document.getElementById(`pub-genero-${idx}`).value = genVal;
+        if (source.foto) {
+          window.state.pubPhotos[idx] = source.foto;
+          const prev = document.getElementById(`pub-prev-${idx}`);
+          if (prev) { prev.src = source.foto; prev.classList.remove('hidden'); }
+        }
         fb.className = 'text-xs p-2.5 rounded-lg font-bold bg-emerald-500/20 text-emerald-300';
         fb.textContent = `✔ CADASTRO LOCALIZADO (${maskedName}) — FOTO JÁ VERIFICADA NO SISTEMA!`;
         fb.classList.remove('hidden');
@@ -2693,16 +3275,12 @@
       }
     }
 
-    // =========================================================
-    // COMPRA ONLINE & INTEGRAÇÃO PAGBANK (CHECKOUT & STATUS)
-    // =========================================================
     async function submitPublicOrder() {
       const qtd = parseInt(document.getElementById('pub-qtd').value) || 1;
       const cpf = cleanDigits(document.getElementById('pub-cpf-1').value);
       const nome = toUpperClean(document.getElementById('pub-nome-1').value);
       const genero = toUpperClean(document.getElementById('pub-genero-1').value);
       const tel = cleanDigits(document.getElementById('pub-tel-1').value);
-      const email = (document.getElementById('pub-email-1')?.value || '').trim().toLowerCase();
       const foto = window.state.pubPhotos[1];
 
       if (!isValidCPF(cpf)) return alert('INFORME UM CPF VÁLIDO PARA O TITULAR.');
@@ -2716,73 +3294,18 @@
 
       const ev = window.state.events.find(e => e.id === window.state.activeEventId);
       const lot = getCurrentLotForEvent(ev);
-      const pagbankOn = window.state.config.pagbankEnabled === true;
-
-      const btn = document.getElementById('btn-submit-public-order');
-      btn.disabled = true;
-      btn.textContent = pagbankOn ? '⏳ GERANDO LINK DE PAGAMENTO PAGBANK...' : '⏳ ENVIANDO PEDIDO...';
 
       const orderId = 'ord_' + Date.now();
-      const orderData = {
+      await window.dbOps.setDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), {
         eventId: window.state.activeEventId,
         quantidade: qtd,
         telefone: document.getElementById('pub-tel-1').value,
-        email,
         loteAplicado: lot.label,
         valorUnitario: lot.price,
         titular: { cpf, nome, genero, foto },
-        status: pagbankOn ? 'aguardando_pagbank' : 'pendente',
-        pagbankEnabled: pagbankOn,
+        status: 'pendente',
         createdAt: new Date().toLocaleString('pt-BR')
-      };
-
-      await window.dbOps.setDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), orderData);
-
-      // Fluxo Automático PagBank
-      if (pagbankOn) {
-        try {
-          const baseUrl = window.location.href.split('?')[0];
-          const returnUrl = `${baseUrl}?retorno_pagbank=1&order_id=${orderId}`;
-          const res = await fetch('/.netlify/functions/pagbank-checkout', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              orderId,
-              eventoNome: toUpperClean(ev?.nome || 'SHOW DE BOLA EVENTOS'),
-              loteLabel: lot.label,
-              quantidade: qtd,
-              valorUnitario: lot.price,
-              cliente: {
-                nome,
-                cpf,
-                telefone: tel,
-                email: email || `cliente.${cpf}@showdebola.com.br`
-              },
-              returnUrl
-            })
-          });
-
-          const data = await res.json();
-          if (!res.ok || !data.payUrl) {
-            throw new Error(data.error || 'Falha ao criar checkout no PagBank.');
-          }
-
-          await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), {
-            pagbankCheckoutId: data.checkoutId || '',
-            pagbankPayUrl: data.payUrl
-          });
-
-          window.location.href = data.payUrl;
-          return;
-        } catch (err) {
-          console.error(err);
-          await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), {
-            status: 'pendente',
-            pagbankErro: err.message
-          });
-          alert('Não foi possível abrir o checkout automático do PagBank agora. Seu pedido foi enviado para confirmação manual pela nossa equipe!');
-        }
-      }
+      });
 
       const extrasInfo = qtd > 1
         ? `<p class="text-xs text-amber-300 font-semibold">Você receberá 1 link já liberado no seu nome e <strong>${qtd - 1} link(s) com CADASTRO PENDENTE</strong> para enviar aos seus acompanhantes preencherem CPF e selfie antes do evento.</p>`
@@ -2798,86 +3321,9 @@
       `;
     }
 
-    async function handlePagBankReturn(orderId) {
-      const container = document.getElementById('public-autocadastro-screen');
-      container.innerHTML = `
-        <div class="max-w-md mx-auto mt-10 glass rounded-2xl p-6 text-center border border-sky-500/40 space-y-4">
-          <div class="text-4xl animate-pulse">💳</div>
-          <h2 class="text-lg font-extrabold text-white">CONFERINDO PAGAMENTO NO PAGBANK...</h2>
-          <p class="text-xs text-slate-300">Aguarde alguns segundos enquanto validamos sua transação e geramos seus QR Codes.</p>
-        </div>
-      `;
-
-      try {
-        const orderSnap = await window.dbOps.getDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId));
-        if (!orderSnap.exists()) {
-          container.innerHTML = `<div class="max-w-md mx-auto mt-10 glass rounded-2xl p-6 text-center border border-rose-500/40 text-xs text-rose-200">Pedido não localizado.</div>`;
-          return;
-        }
-        const order = { id: orderSnap.id, ...orderSnap.data() };
-
-        // Se já foi aprovado e possui tickets salvos no pedido, exibe diretamente
-        if (order.status === 'aprovado' && Array.isArray(order.generatedTickets)) {
-          renderPagBankSuccessLinks(container, order, order.generatedTickets);
-          return;
-        }
-
-        const res = await fetch(`/.netlify/functions/pagbank-status?orderId=${encodeURIComponent(orderId)}&checkoutId=${encodeURIComponent(order.pagbankCheckoutId || '')}`);
-        const statusData = await res.json();
-
-        if (statusData.paid === true) {
-          const generatedList = await fulfillOnlineOrderTickets(order, 'PAGBANK ONLINE');
-          renderPagBankSuccessLinks(container, order, generatedList);
-        } else {
-          const payAgainBtn = order.pagbankPayUrl
-            ? `<a href="${order.pagbankPayUrl}" class="block w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-3 rounded-xl text-xs">💳 ABRIR TELA DE PAGAMENTO NOVAMENTE</a>`
-            : '';
-          container.innerHTML = `
-            <div class="max-w-md mx-auto mt-10 glass rounded-2xl p-6 text-center border border-amber-500/40 space-y-4">
-              <div class="text-4xl">⏳</div>
-              <h2 class="text-lg font-extrabold text-amber-300">PAGAMENTO AINDA PENDENTE</h2>
-              <p class="text-xs text-slate-300">Status atual no PagBank: <strong>${toUpperClean(statusData.status || 'AGUARDANDO')}</strong>. Se você acabou de pagar via PIX ou Boleto, clique em atualizar abaixo.</p>
-              <button onclick="handlePagBankReturn('${orderId}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-xs">
-                🔄 ATUALIZAR STATUS DO PAGAMENTO
-              </button>
-              ${payAgainBtn}
-            </div>
-          `;
-        }
-      } catch (err) {
-        container.innerHTML = `
-          <div class="max-w-md mx-auto mt-10 glass rounded-2xl p-6 text-center border border-rose-500/40 space-y-3">
-            <div class="text-3xl">⚠️</div>
-            <h2 class="text-base font-extrabold text-rose-300">ERRO AO CONSULTAR PAGAMENTO</h2>
-            <p class="text-xs text-slate-300">Tente atualizar a página em instantes.</p>
-            <button onclick="handlePagBankReturn('${orderId}')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-xs">TENTAR NOVAMENTE</button>
-          </div>
-        `;
-      }
-    }
-
-    function renderPagBankSuccessLinks(container, order, generatedList) {
-      const baseUrl = window.location.href.split('?')[0];
-      const linksHtml = generatedList.map(g => `
-        <div class="bg-slate-900 border border-slate-700 rounded-xl p-3 text-left space-y-1.5">
-          <div class="text-xs font-extrabold text-emerald-300">${g.label}</div>
-          <a href="${baseUrl}?ingresso=${g.codigo}" target="_blank" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg text-xs">
-            🎟️ ABRIR INGRESSO (${g.codigo})
-          </a>
-        </div>
-      `).join('');
-
-      container.innerHTML = `
-        <div class="max-w-md mx-auto mt-8 glass rounded-2xl p-6 text-center border border-emerald-500/40 space-y-4">
-          <div class="text-4xl">🎉</div>
-          <h2 class="text-lg font-extrabold text-white">PAGAMENTO CONFIRMADO!</h2>
-          <p class="text-xs text-slate-300">Seus ingressos já estão liberados. Encaminhe os links de acompanhantes para que cada um preencha CPF e selfie antes do evento:</p>
-          <div class="space-y-2.5">${linksHtml}</div>
-        </div>
-      `;
-    }
-
-    async function fulfillOnlineOrderTickets(order, pagamentoLabel = 'PIX ONLINE') {
+    async function approveOnlineOrder(orderId) {
+      const order = window.state.onlineOrders.find(o => o.id === orderId);
+      if (!order) return;
       const ev = window.state.events.find(e => e.id === order.eventId);
       const fallbackLot = getCurrentLotForEvent(ev);
       const valorUnit = Number(order.valorUnitario ?? fallbackLot.price);
@@ -2910,8 +3356,8 @@
         genero: toUpperClean(tit.genero || ''),
         setor: loteLabel,
         valor: valorUnit,
-        pagamento: pagamentoLabel,
-        origem: 'VENDA ONLINE',
+        pagamento: 'PIX ONLINE',
+        origem: 'VENDA ONLINE WHATSAPP',
         cadastroPendente: false,
         status: 'aguardando',
         dataEmissaoIso: todayIso,
@@ -2933,8 +3379,8 @@
           genero: '',
           setor: loteLabel,
           valor: valorUnit,
-          pagamento: pagamentoLabel,
-          origem: 'VENDA ONLINE',
+          pagamento: 'PIX ONLINE',
+          origem: 'VENDA ONLINE WHATSAPP',
           cadastroPendente: true,
           compradorTitular: toUpperClean(tit.nome),
           status: 'aguardando',
@@ -2948,40 +3394,17 @@
         generatedList.push({ label: `INGRESSO ${i} (⚠️ CADASTRO PENDENTE)`, codigo: codExtra });
       }
 
-      await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', order.id), {
-        status: 'aprovado',
-        generatedTickets: generatedList,
-        approvedAt: new Date().toLocaleString('pt-BR')
-      });
+      await window.dbOps.updateDoc(window.dbOps.doc(window.dbOps.db, 'sb_online_orders', orderId), { status: 'aprovado' });
 
-      return generatedList;
-    }
-
-    async function checkAdminPagBankOrderStatus(orderId) {
-      const order = window.state.onlineOrders.find(o => o.id === orderId);
-      if (!order) return;
-      try {
-        pcShowToast('Consultando PagBank...', 'info');
-        const res = await fetch(`/.netlify/functions/pagbank-status?orderId=${encodeURIComponent(orderId)}&checkoutId=${encodeURIComponent(order.pagbankCheckoutId || '')}`);
-        const statusData = await res.json();
-        if (statusData.paid === true) {
-          const generatedList = await fulfillOnlineOrderTickets(order, 'PAGBANK ONLINE');
-          pcShowToast('✅ Pagamento confirmado no PagBank! Ingressos liberados.', 'success');
-          openWhatsAppForGeneratedOrder(order, generatedList);
-        } else {
-          alert(`Status atual no PagBank: ${toUpperClean(statusData.status || 'AGUARDANDO PAGAMENTO')}.`);
-        }
-      } catch (e) {
-        alert('Erro ao consultar status no PagBank.');
-      }
-    }
-
-    function openWhatsAppForGeneratedOrder(order, generatedList) {
-      const qtd = generatedList.length;
       const baseUrl = window.location.href.split('?')[0];
-      const linksTxt = generatedList.map(g => `• *${g.label}:*\n${baseUrl}?ingresso=${g.codigo}`).join('\n\n');
+      const linksTxt = generatedList.map(g => `• *${g.label}:*
+${baseUrl}?ingresso=${g.codigo}`).join('
+
+');
       const warningTxt = qtd > 1
-        ? '\n\n⚠️ *IMPORTANTE:* Encaminhe cada link acima para o respectivo acompanhante. Os ingressos marcados como *CADASTRO PENDENTE* exigem preenchimento de CPF, Nome e Selfie pelo próprio link antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.'
+        ? '
+
+⚠️ *IMPORTANTE:* Encaminhe cada link acima para o respectivo acompanhante. Os ingressos marcados como *CADASTRO PENDENTE* exigem preenchimento de CPF, Nome e Selfie pelo próprio link antes do evento. Sem o cadastro concluído, o QR Code ficará *bloqueado na portaria*.'
         : '';
       const msg = [
         '*SHOW DE BOLA EVENTOS — INGRESSOS LIBERADOS!* 🎟️',
@@ -2990,21 +3413,18 @@
         linksTxt + warningTxt,
         '',
         '🚫 _Clientes com restrição de acesso civil, criminal ou local não poderão ingressar no evento._'
-      ].join('\n');
+      ].join('
+');
 
       let phoneDigits = cleanDigits(order.telefone);
       if (!phoneDigits.startsWith('55')) phoneDigits = '55' + phoneDigits;
       window.open(`https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    async function approveOnlineOrder(orderId) {
-      const order = window.state.onlineOrders.find(o => o.id === orderId);
-      if (!order) return;
-      const generatedList = await fulfillOnlineOrderTickets(order, 'PIX ONLINE');
-      openWhatsAppForGeneratedOrder(order, generatedList);
-    }
-
-    function onActivateCpfInput(el) {
+    // =========================================================
+    // INTEGRAÇÃO PRÉ-CADASTRO -> ATIVAÇÃO DE INGRESSO PENDENTE
+    // =========================================================
+    async function onActivateCpfInput(el) {
       el.value = formatCPF(el.value);
       const digits = cleanDigits(el.value);
       const fb = document.getElementById('act-fb');
@@ -3015,23 +3435,43 @@
         fb.classList.remove('hidden');
         return;
       }
+
       const existing = window.state.clients[digits];
-      if (existing) {
-        if (existing.restrito) {
+      const approvedPre = (window.state.preCadastros || []).find(g => g.cpf === digits && g.status === 'aprovado');
+      const source = existing || approvedPre;
+
+      if (source) {
+        if (existing && existing.restrito) {
           fb.className = 'text-xs p-2.5 rounded-lg font-bold bg-rose-500/20 text-rose-300';
           fb.textContent = '⛔ ESTE CPF POSSUI RESTRIÇÃO DE ACESSO CIVIL, CRIMINAL OU LOCAL E NÃO PODE SER CADASTRADO.';
           fb.classList.remove('hidden');
           return;
         }
-        document.getElementById('act-nome').value = toUpperClean(existing.nome);
-        if (existing.genero) document.getElementById('act-genero').value = toUpperClean(existing.genero);
-        document.getElementById('act-tel').value = existing.telefone || '';
-        if (existing.foto) {
-          window.state.pubPhotos['act'] = existing.foto;
+
+        const nome = toUpperClean(source.nome);
+        const genero = toUpperClean(source.genero || source.sexo || '');
+        const tel = source.telefone || '';
+        const foto = source.foto || '';
+
+        document.getElementById('act-nome').value = nome;
+        if (genero) document.getElementById('act-genero').value = genero;
+        document.getElementById('act-tel').value = tel;
+        if (foto) {
+          window.state.pubPhotos['act'] = foto;
           const prev = document.getElementById('pub-prev-act');
-          prev.src = existing.foto;
+          prev.src = foto;
           prev.classList.remove('hidden');
         }
+
+        // Se já possui cadastro aprovado com foto e dados completos, ativa o QR Code na hora!
+        if (nome && genero && foto && window.state.activatingTicketCode) {
+          fb.className = 'text-xs p-2.5 rounded-lg font-bold bg-emerald-500/20 text-emerald-300';
+          fb.textContent = '⚡ PRÉ-CADASTRO APROVADO LOCALIZADO! LIBERANDO SEU QR CODE AUTOMATICAMENTE...';
+          fb.classList.remove('hidden');
+          await completePendingTicket(true);
+          return;
+        }
+
         fb.className = 'text-xs p-2.5 rounded-lg font-bold bg-emerald-500/20 text-emerald-300';
         fb.textContent = '✔ CADASTRO ENCONTRADO! CONFIRA SEUS DADOS E CLIQUE EM CONCLUIR.';
         fb.classList.remove('hidden');
@@ -3040,7 +3480,7 @@
       }
     }
 
-    async function completePendingTicket() {
+    async function completePendingTicket(isAutoActivated = false) {
       const code = window.state.activatingTicketCode;
       if (!code) return;
       const cpf = cleanDigits(document.getElementById('act-cpf').value);
@@ -3052,7 +3492,7 @@
       if (!isValidCPF(cpf)) return alert('INFORME UM CPF VÁLIDO.');
       if (!nome) return alert('INFORME SEU NOME COMPLETO.');
       if (!genero) return alert('SELECIONE SEU GÊNERO.');
-      if (cleanDigits(tel).length < 10) return alert('INFORME SEU WHATSAPP.');
+      if (!isAutoActivated && cleanDigits(tel).length < 10) return alert('INFORME SEU WHATSAPP.');
       if (!foto) return alert('A SELFIE É OBRIGATÓRIA PARA LIBERAR SEU INGRESSO.');
 
       const existing = window.state.clients[cpf];
@@ -3061,10 +3501,11 @@
       }
 
       await window.dbOps.setDoc(window.dbOps.doc(window.dbOps.db, 'sb_clients', cpf), {
+        ...(existing || {}),
         cpf,
         nome,
         genero,
-        telefone: tel,
+        telefone: tel || existing?.telefone || '',
         endereco: existing ? toUpperClean(existing.endereco) : '',
         observacoesAdmin: existing?.observacoesAdmin || '',
         foto,
@@ -3097,12 +3538,51 @@
     }
 
     function renderPortariaList() {
+      const ev = window.state.events.find(e => e.id === window.state.activeEventId);
       const evTickets = window.state.tickets.filter(t => t.eventId === window.state.activeEventId);
-      document.getElementById('stat-presentes').textContent = evTickets.filter(t => t.status === 'presente').length;
+      const presentesCount = evTickets.filter(t => t.status === 'presente').length;
+
+      document.getElementById('stat-presentes').textContent = presentesCount;
       document.getElementById('stat-emitidos').textContent = evTickets.filter(t => t.status !== 'cancelado').length;
       document.getElementById('stat-temp').textContent = evTickets.filter(t => t.status === 'temporaria').length;
       document.getElementById('stat-saiu').textContent = evTickets.filter(t => t.status === 'saiu').length;
       document.getElementById('stat-nao-veio').textContent = evTickets.filter(t => t.status === 'nao_compareceu' || t.status === 'estorno_pendente').length;
+
+      // Barra de Lotação Máxima da Casa
+      const capCard = document.getElementById('capacity-bar-card');
+      const maxCap = ev ? (parseInt(ev.capacidadeMaxima) || 0) : 0;
+      if (capCard && maxCap > 0) {
+        capCard.classList.remove('hidden');
+        const pct = Math.min(100, Math.round((presentesCount / maxCap) * 100));
+        const fill = document.getElementById('capacity-progress-fill');
+        const txt = document.getElementById('capacity-status-text');
+        const alertMsg = document.getElementById('capacity-alert-msg');
+
+        fill.style.width = `${pct}%`;
+        txt.textContent = `${presentesCount} / ${maxCap} PESSOAS (${pct}%)`;
+
+        if (presentesCount >= maxCap) {
+          fill.className = 'h-full bg-rose-500 transition-all duration-500';
+          txt.className = 'font-extrabold text-rose-400';
+          alertMsg.textContent = '🚨 ATENÇÃO: LOTAÇÃO MÁXIMA DA CASA ATINGIDA!';
+          alertMsg.classList.remove('hidden');
+          if (window.state.capacityAlertShownForEvent !== `${ev.id}_full`) {
+            window.state.capacityAlertShownForEvent = `${ev.id}_full`;
+            playBeep(false);
+          }
+        } else if (pct >= 85) {
+          fill.className = 'h-full bg-amber-500 transition-all duration-500';
+          txt.className = 'font-extrabold text-amber-300';
+          alertMsg.textContent = `⚠️ ALERTA DE CAPACIDADE: ${pct}% DA LOTAÇÃO OCUPADA (${maxCap - presentesCount} VAGAS RESTANTES).`;
+          alertMsg.classList.remove('hidden');
+        } else {
+          fill.className = 'h-full bg-emerald-500 transition-all duration-500';
+          txt.className = 'font-extrabold text-emerald-400';
+          alertMsg.classList.add('hidden');
+        }
+      } else if (capCard) {
+        capCard.classList.add('hidden');
+      }
 
       const q = toUpperClean(document.getElementById('portaria-search').value);
       const st = document.getElementById('portaria-filter-status').value;
@@ -3112,7 +3592,13 @@
 
       const filtered = evTickets.filter(t => {
         if (st === 'pendente' && !t.cadastroPendente) return false;
-        if (st !== 'todos' && st !== 'pendente' && t.status !== st) return false;
+        if (st === 'temporaria_excedida') {
+          if (t.status !== 'temporaria' || !t.saidaTempTs) return false;
+          const mins = Math.floor((Date.now() - t.saidaTempTs) / 60000);
+          if (mins <= 30) return false;
+        } else if (st !== 'todos' && st !== 'pendente' && t.status !== st) {
+          return false;
+        }
         if (!q) return true;
         return toUpperClean(t.nome).includes(q) || (t.cpf || '').includes(cleanDigits(q)) || toUpperClean(t.codigo).includes(q);
       });
@@ -3125,10 +3611,15 @@
 
       container.innerHTML = filtered.map(t => {
         const cli = window.state.clients[t.cpf] || {};
+        const minsOut = (t.status === 'temporaria' && t.saidaTempTs) ? Math.max(1, Math.floor((Date.now() - t.saidaTempTs) / 60000)) : 0;
+        const isTempOverdue = t.status === 'temporaria' && minsOut > 30;
+
         const badges = {
           aguardando: '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">AGUARDANDO</span>',
           presente: '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">NA CASA ✔</span>',
-          temporaria: '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">SAÍDA TEMP.</span>',
+          temporaria: isTempOverdue
+            ? `<span class="px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 border border-rose-500/50 text-[10px] font-extrabold animate-pulse">⏰ FORA HÁ ${minsOut} MIN</span>`
+            : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">SAÍDA TEMP.</span>',
           saiu: '<span class="px-2 py-0.5 rounded bg-slate-700 text-slate-300 text-[10px] font-bold">CHECKOUT FINAL</span>',
           nao_compareceu: '<span class="px-2 py-0.5 rounded bg-amber-600/20 text-amber-300 text-[10px] font-bold">NÃO COMPARECEU</span>',
           estorno_pendente: '<span class="px-2 py-0.5 rounded bg-rose-600/30 text-rose-200 border border-rose-500/40 text-[10px] font-extrabold">ESTORNO PENDENTE</span>',
@@ -3149,8 +3640,8 @@
         }
 
         if (t.status === 'temporaria' && t.saidaTempHora) {
-          const minsOut = t.saidaTempTs ? Math.max(1, Math.floor((Date.now() - t.saidaTempTs) / 60000)) : null;
-          timeDetails += ` • <span class="text-amber-300 font-semibold">SAIU: ${t.saidaTempHora}${minsOut ? ` (${minsOut} MIN)` : ''}</span>`;
+          const tempColor = isTempOverdue ? 'text-rose-300 font-extrabold' : 'text-amber-300 font-semibold';
+          timeDetails += ` • <span class="${tempColor}">SAIU: ${t.saidaTempHora}${minsOut ? ` (${minsOut} MIN)` : ''}</span>`;
         }
         if (t.status === 'saiu' && t.saidaHora) {
           timeDetails += ` • <span class="text-rose-300 font-semibold">SAÍDA FINAL: ${t.saidaHora}</span>`;
@@ -3160,15 +3651,16 @@
         if (t.cadastroPendente) {
           actionButtonsHtml = `
             <button onclick="copyTicketLinkOnly('${t.codigo}')" class="flex-1 bg-amber-600/20 hover:bg-amber-600/30 text-amber-300 border border-amber-500/40 py-1.5 rounded-lg">
-              📋 COPIAR LINK P/ CONVIDADO
+              📋 COPIAR LINK
             </button>
+            <button onclick='sendTicketWhatsApp(${JSON.stringify(t)}, "${cli.telefone || ''}")' class="bg-green-600/25 hover:bg-green-600/40 text-green-300 px-2.5 py-1.5 rounded-lg" title="Enviar via WhatsApp">📲 WA</button>
             ${isAdmin ? `<button onclick="deleteTicketAdmin('${t.codigo}')" class="bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 px-2.5 py-1.5 rounded-lg" title="Excluir Ingresso">🗑️</button>` : ''}
           `;
         } else if (t.status === 'aguardando') {
           if (reqFirst) {
             actionButtonsHtml = `
               <button onclick="openScannerModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 py-1.5 rounded-lg">
-                📷 EXIGE VALIDAR QR CODE
+                📷 EXIGE VALIDAR QR
               </button>
             `;
           } else {
@@ -3183,6 +3675,11 @@
               ` : ''}
             `;
           }
+          // Atalhos rápidos de Reimpressão e Reenvio WhatsApp direto no card da Portaria
+          actionButtonsHtml += `
+            <button onclick='sendTicketWhatsApp(${JSON.stringify(t)}, "${cli.telefone || ''}")' class="bg-green-600/25 hover:bg-green-600/40 text-green-300 px-2.5 py-1.5 rounded-lg" title="Reenviar Ingresso no WhatsApp">📲 WA</button>
+            ${isAdmin ? `<button onclick='printThermalTicket(${JSON.stringify(t)})' class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg" title="Reimprimir Térmica">🖨️</button>` : ''}
+          `;
         } else if (t.status === 'estorno_pendente' && isAdmin) {
           actionButtonsHtml = `
             <button onclick="markEstornoDevolvido('${t.codigo}')" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white py-1.5 rounded-lg">
@@ -3203,6 +3700,9 @@
               </button>
             `;
           }
+          if (isAdmin) {
+            actionButtonsHtml += `<button onclick="registerTicketAction('${t.codigo}', 'saiu', false)" class="bg-rose-600/30 hover:bg-rose-600/40 text-rose-300 px-2.5 py-1.5 rounded-lg">CHECKOUT</button>`;
+          }
         } else if (t.status === 'presente') {
           actionButtonsHtml = `
             <button onclick="registerTicketAction('${t.codigo}', 'temporaria', false)" class="flex-1 bg-amber-600/30 hover:bg-amber-600/40 text-amber-300 py-1.5 rounded-lg">SAÍDA TEMP.</button>
@@ -3210,7 +3710,7 @@
           `;
         }
 
-        const borderClass = (cli.restrito || t.status === 'estorno_pendente') ? 'border-rose-500' : (t.cadastroPendente ? 'border-amber-500/60' : 'border-slate-800');
+        const borderClass = (cli.restrito || t.status === 'estorno_pendente' || isTempOverdue) ? 'border-rose-500' : (t.cadastroPendente ? 'border-amber-500/60' : 'border-slate-800');
 
         return `
           <div class="glass rounded-xl p-3.5 flex flex-col justify-between gap-2.5 border ${borderClass}">
@@ -3269,15 +3769,11 @@
         const qtd = parseInt(o.quantidade) || (o.items ? o.items.length : 1);
         const tit = o.titular || (o.items && o.items[0]) || {};
         const total = qtd * Number(o.valorUnitario || 0);
-        const isPagBank = o.status === 'aguardando_pagbank' || o.pagbankEnabled;
         return `
-          <div class="glass rounded-xl p-4 space-y-3 border ${isPagBank ? 'border-sky-500/40' : 'border-amber-500/30'}">
-            <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+          <div class="glass rounded-xl p-4 space-y-3 border border-amber-500/30">
+            <div class="flex justify-between text-xs">
               <span class="font-bold text-amber-300">WHATSAPP: ${o.telefone}</span>
-              <div class="flex items-center gap-1.5">
-                ${isPagBank ? '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-extrabold">💳 PAGBANK</span>' : ''}
-                <span class="text-emerald-300 font-bold">${qtd} ING. • TOTAL R$ ${total.toFixed(2)}</span>
-              </div>
+              <span class="text-emerald-300 font-bold">${qtd} ING. • TOTAL R$ ${total.toFixed(2)}</span>
             </div>
             <div class="flex items-center gap-2.5 bg-slate-900 p-2.5 rounded-lg">
               <img src="${tit.foto || ''}" class="w-12 h-12 rounded-lg object-cover" />
@@ -3287,16 +3783,9 @@
                 ${qtd > 1 ? `<div class="text-[11px] text-amber-300 font-semibold mt-0.5">+ ${qtd - 1} ingresso(s) extra(s) com cadastro pendente</div>` : ''}
               </div>
             </div>
-            <div class="flex gap-2">
-              ${isPagBank ? `
-                <button onclick="checkAdminPagBankOrderStatus('${o.id}')" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-xl text-xs">
-                  🔄 VERIFICAR PAGBANK
-                </button>
-              ` : ''}
-              <button onclick="approveOnlineOrder('${o.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
-                ✅ LIBERAR MANUAL & WHATSAPP
-              </button>
-            </div>
+            <button onclick="approveOnlineOrder('${o.id}')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs">
+              ✅ CONFIRMAR PAGAMENTO E ENVIAR ${qtd} LINK(S) NO WHATSAPP
+            </button>
           </div>
         `;
       }).join('');
@@ -3553,7 +4042,7 @@
         const val = Number(t.valor) || 0;
         byPdv[key].total += val;
         const pag = toUpperClean(t.pagamento);
-        if (pag.includes('PIX') || pag.includes('PAGBANK')) byPdv[key].pix += val;
+        if (pag === 'PIX' || pag === 'PIX ONLINE') byPdv[key].pix += val;
         else if (pag === 'DINHEIRO') byPdv[key].dinheiro += val;
         else if (pag.includes('CARTÃO')) byPdv[key].cartao += val;
       });
@@ -3562,7 +4051,7 @@
         <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 space-y-1">
           <div class="text-xs font-bold text-indigo-300">${pdv}</div>
           <div class="text-lg font-extrabold text-white">R$ ${data.total.toFixed(2)} <span class="text-xs font-normal text-slate-400">(${data.qtd} ING.)</span></div>
-          <div class="text-[10px] text-slate-400">PIX/ONLINE: R$ ${data.pix.toFixed(2)} | DIN: R$ ${data.dinheiro.toFixed(2)} | CARTÃO: R$ ${data.cartao.toFixed(2)}</div>
+          <div class="text-[10px] text-slate-400">PIX: R$ ${data.pix.toFixed(2)} | DIN: R$ ${data.dinheiro.toFixed(2)} | CARTÃO: R$ ${data.cartao.toFixed(2)}</div>
         </div>
       `).join('') || '<p class="text-xs text-slate-500">Nenhuma venda contabilizada neste evento ainda.</p>';
 
@@ -3628,13 +4117,15 @@
       const evMap = {};
       window.state.events.forEach(e => { evMap[e.id] = toUpperClean(e.nome); });
 
-      let csv = 'EVENTO;CODIGO;NOME;GENERO;CPF;PONTO_DE_VENDA;LOTE;VALOR;PAGAMENTO;DATA_EMISSAO;HORA_ENTRADA;STATUS;FREQUENCIA_HISTORICA;RESTRICAO\n';
+      let csv = 'EVENTO;CODIGO;NOME;GENERO;CPF;PONTO_DE_VENDA;LOTE;VALOR;PAGAMENTO;DATA_EMISSAO;HORA_ENTRADA;STATUS;FREQUENCIA_HISTORICA;RESTRICAO
+';
       rows.forEach(t => {
         const cli = window.state.clients[t.cpf] || {};
         const gen = toUpperClean(t.genero || cli.genero || '');
-        csv += `"${evMap[t.eventId] || ''}";${t.codigo};"${toUpperClean(t.nome)}";"${gen}";${t.cpf ? formatCPF(t.cpf) : 'PENDENTE'};"${toUpperClean(t.origem)}";${toUpperClean(t.setor)};${Number(t.valor).toFixed(2)};${toUpperClean(t.pagamento)};"${t.emissao || ''}";"${t.entradaHora || ''}";${toUpperClean(t.cadastroPendente ? 'PENDENTE' : t.status)};${cli.frequencia || 0};${cli.restrito ? 'SIM' : 'NAO'}\n`;
+        csv += `"${evMap[t.eventId] || ''}";${t.codigo};"${toUpperClean(t.nome)}";"${gen}";${t.cpf ? formatCPF(t.cpf) : 'PENDENTE'};"${toUpperClean(t.origem)}";${toUpperClean(t.setor)};${Number(t.valor).toFixed(2)};${toUpperClean(t.pagamento)};"${t.emissao || ''}";"${t.entradaHora || ''}";${toUpperClean(t.cadastroPendente ? 'PENDENTE' : t.status)};${cli.frequencia || 0};${cli.restrito ? 'SIM' : 'NAO'}
+`;
       });
-      const blob = new Blob(["\uFEFF" + csv], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(["﻿" + csv], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `relatorio-completo-show-de-bola.csv`;
@@ -3644,13 +4135,19 @@
     function copyAutoCadastroLink() {
       const base = window.location.href.split('?')[0];
       navigator.clipboard.writeText(`${base}?modo=autocadastro`);
-      alert('LINK DE COMPRA ONLINE COPIADO! COLE NO WHATSAPP DOS CLIENTES.');
+      pcShowToast('🔗 Link de Compra Online copiado!', 'success');
+    }
+
+    function copyMeuIngressoLink() {
+      const base = window.location.href.split('?')[0];
+      navigator.clipboard.writeText(`${base}?modo=meuingresso`);
+      pcShowToast('🎟️ Link "Meu Ingresso" (2ª Via) copiado!', 'success');
     }
 
     function copyRoleLink(perfil) {
       const base = window.location.href.split('?')[0];
       navigator.clipboard.writeText(`${base}?perfil=${perfil}`);
-      alert(`LINK EXCLUSIVO DO PERFIL "${perfil.toUpperCase()}" COPIADO!`);
+      pcShowToast(`🔗 Link exclusivo "${perfil.toUpperCase()}" copiado!`, 'success');
     }
 
     // =========================================================================
@@ -4358,7 +4855,11 @@
       if (g.status === 'aprovado') {
         msg = `Olá *${g.nome}*! ✅ Seu pré-cadastro no *Show de Bola Eventos* foi *APROVADO*! Seu acesso já está agilizado em nosso sistema.`;
       } else if (g.status === 'reprovado') {
-        msg = `Olá *${g.nome}*! ⚠️ Precisamos de um ajuste no seu pré-cadastro do *Show de Bola Eventos*.\n\n*Motivo:* ${g.rejectionReason}\n\nAcesse o link para atualizar sua foto/dados: ${linkEdit}`;
+        msg = `Olá *${g.nome}*! ⚠️ Precisamos de um ajuste no seu pré-cadastro do *Show de Bola Eventos*.
+
+*Motivo:* ${g.rejectionReason}
+
+Acesse o link para atualizar sua foto/dados: ${linkEdit}`;
       } else {
         msg = `Olá *${g.nome}*! Recebemos seu pré-cadastro no *Show de Bola Eventos* (Protocolo ${g.protocolo}). Em breve confirmaremos a aprovação!`;
       }
